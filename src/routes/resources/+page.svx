@@ -6,7 +6,7 @@ description:
 ---
 
 <script lang="ts">
-import ResourceCard from '$lib/reusables/ResourceCard.svelte';
+import ResourceBrowser from '$lib/reusables/ResourceBrowser.svelte';
 
 const resourceColors = {
   Discord: '#5865F2',
@@ -300,6 +300,16 @@ const resources = {
     },
   ],
 } as const;
+
+const sections = [
+  { id: 'communities', title: 'Communities', resources: resources.communities },
+  { id: 'generators', title: 'Generators', resources: resources.generators },
+  { id: 'tools', title: 'Tools', resources: resources.tools },
+  { id: 'templatesreference', title: 'Templates/Reference', resources: resources.reference },
+  { id: 'tutorialscontent-creation', title: 'Tutorials/Content Creation', resources: resources.tutorials },
+  { id: 'libraries', title: 'Libraries', resources: resources.libraries },
+  { id: 'mods', title: 'Mods', resources: resources.mods },
+];
 </script>
 
 # Resources
@@ -316,66 +326,4 @@ Datapacks.
 
 :::
 
-## Communities
-
-<div class="resource-grid not-prose">
-{#each resources.communities as resource}
-  <ResourceCard {...resource} color={resourceColors[resource.type]} />
-{/each}
-</div>
-
-## Generators
-
-<div class="resource-grid not-prose">
-{#each resources.generators as resource}
-  <ResourceCard {...resource} color={resourceColors[resource.type]} />
-{/each}
-</div>
-
-## Tools
-
-<!--
-Easy Map Updater (Tool) remains intentionally hidden until it is ready to be
-relisted: https://github.com/StickyPiston-Hosting/Easy-Map-Updater
-
-A toolset for automatically updating Minecraft maps (including datapacks) to
-the latest version.
--->
-
-<div class="resource-grid not-prose">
-{#each resources.tools as resource}
-  <ResourceCard {...resource} color={resourceColors[resource.type]} />
-{/each}
-</div>
-
-## Templates/Reference
-
-<div class="resource-grid not-prose">
-{#each resources.reference as resource}
-  <ResourceCard {...resource} color={resourceColors[resource.type]} />
-{/each}
-</div>
-
-## Tutorials/Content Creation
-
-<div class="resource-grid not-prose">
-{#each resources.tutorials as resource}
-  <ResourceCard {...resource} color={resourceColors[resource.type]} />
-{/each}
-</div>
-
-## Libraries
-
-<div class="resource-grid not-prose">
-{#each resources.libraries as resource}
-  <ResourceCard {...resource} color={resourceColors[resource.type]} />
-{/each}
-</div>
-
-## Mods
-
-<div class="resource-grid not-prose">
-{#each resources.mods as resource}
-  <ResourceCard {...resource} color={resourceColors[resource.type]} />
-{/each}
-</div>
+<ResourceBrowser {sections} colors={resourceColors} />
