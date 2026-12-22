@@ -2,11 +2,11 @@
 // Use the Bun script if you are using Bun
 
 import { createConsola } from "consola";
-import fg from "fast-glob";
 import matter from "gray-matter";
 import { readFile, writeFile } from "node:fs/promises";
 import { stripHtml } from "string-strip-html";
 import RemoveMarkdown from "remove-markdown";
+import { glob } from "node:fs/promises";
 
 const log = createConsola({
   formatOptions: {
@@ -15,7 +15,7 @@ const log = createConsola({
 });
 
 const posts = [];
-const matchingFiles = fg.stream("**/+page.svx", { dot: true });
+const matchingFiles = glob("**/+page.svx", { dot: true });
 
 // read all routes
 for await (const file of matchingFiles) {
