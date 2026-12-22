@@ -8,15 +8,7 @@ description:
 import ResourceBrowser from "#lib/reusables/ResourceBrowser.svelte";
 
 <script lang="ts">
-  const resourceColors = {
-    Discord: "#5865F2",
-    Website: "#DC2626",
-    Tool: "#C44500",
-    YouTube: "#FF0000",
-    "PMC Guide": "#11A488",
-    Library: "#307342",
-    Mod: "#832161",
-  } as const;
+import ResourceBrowser from '$lib/reusables/ResourceBrowser.svelte';
 
   const resources = {
     communities: [
@@ -336,9 +328,125 @@ import ResourceBrowser from "#lib/reusables/ResourceBrowser.svelte";
       title: "Tutorials/Content Creation",
       resources: resources.tutorials,
     },
-    { id: "libraries", title: "Libraries", resources: resources.libraries },
-    { id: "mods", title: "Mods", resources: resources.mods },
-  ];
+    {
+      title: 'Legitimoose',
+      href: 'https://www.youtube.com/@Legitimoose',
+      type: 'YouTube',
+      description: 'Easy to understand datapack and command tutorials.',
+    },
+    {
+      title: 'Structure Generation Guide',
+      href: 'https://www.planetminecraft.com/blog/custom-structure-gen-documentation/',
+      type: 'PMC Guide',
+      description: '',
+    },
+    {
+      title: 'World Generation Guide',
+      href: 'https://www.planetminecraft.com/blog/custom-world-generation-documentation/',
+      type: 'PMC Guide',
+      description: '',
+    },
+    {
+      title: "MCC's FAQs",
+      href: 'https://minecraftcommands.github.io/wiki/questions',
+      type: 'Website',
+      description: 'A list of common questions along with tutorials for answers.',
+    },
+  ],
+  libraries: [
+    {
+      title: 'TagLib',
+      href: 'https://github.com/HeDeAnTheonlyone/Taglib/',
+      type: 'Library',
+      description: 'A curated list of useful tag files.',
+    },
+    {
+      title: 'Smithed (Libraries)',
+      href: 'https://docs.smithed.dev/libraries/',
+      type: 'Library',
+      description: 'A collection of useful technical and compatibility libraries.',
+    },
+    {
+      title: 'Player Motion',
+      href: 'https://github.com/MulverineX/player_motion',
+      type: 'Library',
+      description: "Allows manipulating player's motion.",
+    },
+    {
+      title: 'Blockstate',
+      href: 'https://github.com/Triton365/BlockState',
+      type: 'Library',
+      description: 'Extracts the BlockState data of any block at given position.',
+    },
+    {
+      title: 'Bookshelf',
+      href: 'https://bookshelf.docs.gunivers.net/en/latest/',
+      type: 'Library',
+      description: 'A user-friendly modular library datapack with lots of useful modules.',
+    },
+    {
+      title: 'Iris',
+      href: 'https://github.com/Aeldrion/Iris',
+      type: 'Library',
+      description: 'A raycasting library with micrometric precision and taking into account individual block geometries.',
+    },
+    {
+      title: 'AjjGUI',
+      href: 'https://github.com/AjjMC/ajjgui',
+      type: 'Library',
+      description: 'A Data-Driven GUI library.',
+    },
+    {
+      title: 'Mcfunction Logger',
+      href: 'https://github.com/MulverineX/mcfunction-logger',
+      type: 'Library',
+      description: 'A library for logging things to the server console.',
+    },
+    {
+      title: "Moxvallix's Library",
+      href: 'https://github.com/moxvallix/moxlib',
+      type: 'Library',
+      description: 'The ultimate Minecraft Datapack Library, constantly updated with new helpful functions.',
+    },
+  ],
+  mods: [
+    {
+      title: 'Datamancer',
+      href: 'https://modrinth.com/mod/datamancer',
+      type: 'Mod',
+      description:
+        'A tool for datapack devs with several features, such as function profiling & benchmarking, marker goggles, datapack autoreloading and more.',
+    },
+    {
+      title: 'Datapack debugger',
+      href: 'https://modrinth.com/mod/datapack-debugger',
+      type: 'Mod',
+      description: 'Set breakpoints in the functions to "freeze" the game when the breakpoint is reached.',
+    },
+    {
+      title: 'Better Suggestions',
+      href: 'https://modrinth.com/mod/better-suggestions',
+      type: 'Mod',
+      description: 'Provides more/better suggestions for Minecraft commands.',
+    },
+    {
+      title: 'NBT Autocomplete',
+      href: 'https://modrinth.com/mod/nbt-autocomplete',
+      type: 'Mod',
+      description: 'Adds suggestions for NBT tags in commands.',
+    },
+  ],
+} as const;
+
+const sections = [
+  { id: 'communities', title: 'Communities', resources: resources.communities },
+  { id: 'generators', title: 'Generators', resources: resources.generators },
+  { id: 'tools', title: 'Tools', resources: resources.tools },
+  { id: 'templatesreference', title: 'Templates/Reference', resources: resources.reference },
+  { id: 'tutorialscontent-creation', title: 'Tutorials/Content Creation', resources: resources.tutorials },
+  { id: 'libraries', title: 'Libraries', resources: resources.libraries },
+  { id: 'mods', title: 'Mods', resources: resources.mods },
+];
 </script>
 
 # Resources
