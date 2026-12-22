@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { windowInfo } from "$lib/stores.svelte";
+  import { windowInfo } from "#lib/stores.svelte.ts";
 
   const { label } = $props();
 </script>

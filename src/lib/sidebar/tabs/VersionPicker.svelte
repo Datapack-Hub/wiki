@@ -1,7 +1,7 @@
 <script lang="ts">
   import { tick } from "svelte";
   import { page as appPage } from "$app/state";
-  import { windowInfo } from "$lib/stores.svelte";
+  import { windowInfo } from "#lib/stores.svelte.ts";
   import IconChevronDown from "~icons/tabler/chevron-down";
   import IconCheck from "~icons/tabler/check";
   import IconLoader from "~icons/tabler/loader-2";

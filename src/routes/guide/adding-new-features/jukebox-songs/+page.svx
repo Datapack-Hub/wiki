@@ -14,7 +14,7 @@ also how to give yourself a custom music disc item and implement custom sounds!
 This will only work in 1.21+, as custom jukebox songs were added in the snapshot
 24w21a.
 
-:::info
+:::note
 
 This guide requires you to have at least a small understanding of datapacks, if
 you don't understand this guide, you can read the
@@ -33,7 +33,7 @@ it has to be in the `.json` file format. For the purposes of this tutorial,
 we're going to call it `example_jukebox_song.json`. Inside, we will put and
 configure this:
 
-```json:example_jukebox_song.json
+```json title="example_jukebox_song.json"
 {
   "comparator_output": 13,
   "description": {
@@ -69,7 +69,7 @@ If you don't want to use a default Minecraft sound, then a resource pack is
 required to add the custom sound (in this case, the music on the disc) to
 Minecraft, so that the datapack can read it.
 
-:::info
+:::tip
 
 Minecraft handles sound in `.ogg` files. There are many different converters you
 can use to convert an MP3, WAV, or other audio file to .ogg.
@@ -85,7 +85,7 @@ Then, if you haven't already, you need to create a `sounds.json` file at the
 position `assets/<namespace>/sounds.json`. This file tells Minecraft what audio
 files map to what IDs. Put this inside:
 
-```json:sounds.json
+```json title="sounds.json"
 {
   "music_disc.<title>": {
     "sounds": [
@@ -101,7 +101,7 @@ files map to what IDs. Put this inside:
 ## See it in action
 
 Once you save the above files, you need to activate the resource pack with the
-keybind **F3 + T** in-game. You will also need to leave and rejoin the world to
+keybind _F3 + T_ in-game. You will also need to leave and rejoin the world to
 update the datapack.
 
 :::warning

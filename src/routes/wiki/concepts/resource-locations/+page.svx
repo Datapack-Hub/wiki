@@ -3,7 +3,7 @@ title: Resource Locations
 description:
   "A resource location is a kind of identified used in Minecraft to point to a
   certain piece of data, such as a function, item, or storage."
-version: 26.2
+version: 26.4.1
 ---
 
 # Resource Locations
@@ -26,8 +26,8 @@ implied by the `/function` command.
 
 ## Resource locations for tags
 
-To reference a tag (e.g. the function tag `#minecraft:load`), you can use the `#`
-symbol before the tag name. For example:
+To reference a tag (e.g. the function tag `#minecraft:load`), you can use the
+`#` symbol before the tag name. For example:
 
 ```mcfunction
 /function #minecraft:load

@@ -3,7 +3,7 @@ title: Using an Eye of Ender for RC detection
 description:
   "An interesting right click detection method for sure, due to the fact that it
   can only be used in worlds without strongholds!"
-version: 26.2
+version: 26.4.1
 ---
 
 # Eye of Ender Right Click Detection
@@ -31,7 +31,7 @@ advancement, and specify the item data you want to trigger the advancement.
 Then, you can specify a reward function which will be run when the advancement
 is triggered.
 
-```json:used_eye_of_ender.json
+```json title="used_eye_of_ender.json"
 {
   "criteria": {
     "requirement": {
@@ -57,9 +57,9 @@ is triggered.
 In the function (in this case,
 `/data/<namespace>/functions/rightclick_run.mcfunction`), you can put commands
 that you want to run when the item is clicked. Make sure that this function also
-**revokes the advancement** so that it can be triggered again next tick.
+_revokes the advancement_ so that it can be triggered again next tick.
 
-```mcfunction:rightclick_run.mcfunction
+```mcfunction title="rightclick_run.mcfunction"
 # Revoke the advancement from the player so it can be used again
 advancement revoke @s only <namespace>:used_eye_of_ender
 

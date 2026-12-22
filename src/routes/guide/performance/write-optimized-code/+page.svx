@@ -1,7 +1,7 @@
 ---
 title: Write Optimized Code
 description: "Learn how to optimize a minecraft datapack."
-version: 26.2
+version: 26.4.1
 ---
 
 # How To Write Optimized Code
@@ -13,12 +13,12 @@ seamless user experience, you should write optimized code.
 
 First step to writing optimized code is to identify the bottlenecks. A
 bottleneck is a specific part of your code that hinders performance. Then, you
-need to replace performance heavy implementations with faster variations.
-Below - we will identify and address every major performance bottleneck.
+need to replace performance heavy implementations with faster variations. Below -
+we will identify and address every major performance bottleneck.
 
 ## Forking
 
-:::info 
+:::tip
 The concept of forking is explained on
 [the execute page](/wiki/command/execute#forking) itself.
 :::
@@ -32,21 +32,21 @@ branch one by one.
 If you want to run multiple commands using the same selector and condition, you
 should avoid writing code in the following way:
 
-```mcfunction:tick.mcfunction
+```mcfunction title="tick.mcfunction"
 execute as @a[tag=!already_acquired_apple] if items entity @s weapon apple run say I acquired my first apple
 execute as @a[tag=!already_acquired_apple] if items entity @s weapon apple run give @s diamond[item_name="Reward"]
 execute as @a[tag=!already_acquired_apple] if items entity @s weapon apple run tag @s add already_acquired_apple
 ```
 
-This code above **forks multiple times** for the same selector and condition.
-This is very inefficient. Instead, you should fork once, and call a function.
-Like this:
+This code above _forks multiple times_ for the same selector and condition. This
+is very inefficient. Instead, you should fork once, and call a function. Like
+this:
 
-```mcfunction:tick.mcfunction
+```mcfunction title="tick.mcfunction"
 execute as @a[tag=!already_acquired_apple] if items entity @s weapon apple run function acquired_apple
 ```
 
-```mcfunction:acquired_apple.mcfunction
+```mcfunction title="acquired_apple.mcfunction"
 say I acquired my first apple
 give @s diamond[item_name="Rewards"]
 tag @s add already_acquired_apple
@@ -98,7 +98,7 @@ Macro functions are very slow, because they have to be re-evaluated every time
 you run them. It is best that you avoid any macro functions, unless absolutely
 necessary.
 
-All [NBT](/wiki/nbt-scoreboards/nbt) operations on **a block** or **an entity**
+All [NBT](/wiki/nbt-scoreboards/nbt) operations on _a block_ or _an entity_
 whether a modifying, copying or using in a condition are slow. You should always
 avoid running block / entity NBT operations every tick.
 
@@ -110,11 +110,11 @@ the slow operation does not get executed all the time, but only when that
 condition is met. For example, if you wanted to modify every pig's `NoAI` data,
 you can do the following.
 
-```mcfunction:tick.mcfunction
+```mcfunction title="tick.mcfunction"
 execute as @e[type=pig] unless entity @s[tag=disabled_ai] run function example:disable_ai
 ```
 
-```mcfunction:example.mcfunction
+```mcfunction title="example.mcfunction"
 data modify entity @s NoAI set value true
 tag @s add disabled_ai
 ```
@@ -135,7 +135,8 @@ detect an event, unlike scoreboards.
 
 ## Recursion
 
-:::info A recursive function is a function that runs itself repeatedly.
+:::note
+A recursive function is a function that runs itself repeatedly.
 
 Any recursive functions, whether a
 [loop](/guide/mcf-vs-code#q-how-do-you-loop-in-mcfunction),
@@ -157,21 +158,25 @@ Avoid the following:
 
 ## Reduce Commands Rate
 
-Not every command needs to run every tick. If you have commands running every 2 ticks instead
-you halve the performance impact since you are running half of the commands in the same amount of time.
-For example, checking if the player is in an area does not need to be done every tick since it's very unlikely
-that the player enters the area for a single tick.
+Not every command needs to run every tick. If you have commands running every 2
+ticks instead you halve the performance impact since you are running half of the
+commands in the same amount of time. For example, checking if the player is in
+an area does not need to be done every tick since it's very unlikely that the
+player enters the area for a single tick.
 
 You can use scheduled functions in order to run commands on a delayed interval.
 
-In this example, the function `example:2_tick` is ran every 2 ticks. This uses the `schedule` command,
-which allows to run a function after a specific number of ticks. On on the load function we schedule this function to run after 2 ticks, and on the `2_tick` function we schedule the same function again, making it loop every 2 game ticks.
+In this example, the function `example:2_tick` is ran every 2 ticks. This uses
+the `schedule` command, which allows to run a function after a specific number
+of ticks. On on the load function we schedule this function to run after 2
+ticks, and on the `2_tick` function we schedule the same function again, making
+it loop every 2 game ticks.
 
-```mcfunction:load.mcfunction
+```mcfunction title="load.mcfunction"
 schedule function example:2_tick 2t
 ```
 
-```mcfunction:2_tick.mcfunction
+```mcfunction title="2_tick.mcfunction"
 schedule function example:2_tick 2t
 say This function runs every 2 ticks
 ```

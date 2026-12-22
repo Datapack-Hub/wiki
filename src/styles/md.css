@@ -58,17 +58,12 @@
   color: var(--text-secondary);
   font-size: 1.03rem;
   line-height: 1.72;
-}
-
-.md :where(h1, h2, h3, h4):not(:where(.not-prose *)) {
-  color: var(--text-primary);
-  font-weight: 660;
-  letter-spacing: var(--heading-letter-spacing);
-  text-wrap: balance;
-}
-
-.md :where(h5, h6):not(:where(.not-prose *)) {
-  letter-spacing: var(--heading-letter-spacing);
+  /* 
+    im sorry who ever is looking at this next, 
+    im too lazy to find the actual setting that changes this, 
+    so its marked as important rn 
+  */
+  @apply prose-headings:prose-a:text-(--text-primary)!;
 }
 
 .md :where(h1):not(:where(.not-prose *)) {
@@ -119,6 +114,17 @@
 .md :where(a):not(:where(.not-prose *)):hover {
   color: var(--link-hover);
   text-decoration-color: currentColor;
+}
+
+.md :where(h1, h2, h3, h4):not(:where(.not-prose *)) {
+  color: var(--text-primary);
+  font-weight: 660;
+  letter-spacing: var(--heading-letter-spacing);
+  text-wrap: balance;
+}
+
+.md :where(h5, h6):not(:where(.not-prose *)) {
+  letter-spacing: var(--heading-letter-spacing);
 }
 
 .md :where(strong):not(:where(.not-prose *)) {
@@ -211,10 +217,10 @@
   font-size: 0.9rem;
 }
 
-.remark-code-title {
+.code-block-title {
   box-sizing: border-box;
   width: 100%;
-  margin: 1.4rem 0 0;
+  margin: 1.4rem 0 -0.5rem 0;
   border: 1px solid var(--code-border);
   border-radius: 0;
   background: var(--code-title-bg);
@@ -227,10 +233,50 @@
   overflow-wrap: anywhere;
 }
 
-.md .remark-code-title + :where(pre):not(:where(.not-prose *)) {
+.md .code-block-title + :where(pre):not(:where(.not-prose *)) {
   margin-top: 0;
   border-top: 0;
   border-radius: 0;
+}
+
+:where(.code-block-body) {
+  position: relative;
+}
+
+:where(.code-block-body > pre) {
+  margin: 0;
+  overflow-x: auto;
+}
+
+:where(.code-block-actions) {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0.375rem;
+  inset-inline-end: 0.375rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+:where(.code-block-status:empty) {
+  display: none;
+}
+
+:where(.code-block-status) {
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  color: var(--code-ui-muted);
+}
+
+:where(.code-block-copy) {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--code-border);
+  border-radius: 0.25rem;
+  background: var(--code-title-bg);
+  color: var(--code-ui-muted);
+  font: inherit;
+  cursor: pointer;
 }
 
 .md :where(th):not(:where(.not-prose *)) {

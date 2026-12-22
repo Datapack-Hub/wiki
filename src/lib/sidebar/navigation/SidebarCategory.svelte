@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import { windowInfo } from "$lib/stores.svelte";
+  import { windowInfo } from "#lib/stores.svelte.ts";
   import type { Snippet } from "svelte";
   import IconExpand from "~icons/tabler/chevron-right";
 

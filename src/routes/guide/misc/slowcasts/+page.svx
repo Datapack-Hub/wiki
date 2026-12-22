@@ -3,7 +3,7 @@ title: Slowcast
 description:
   "Like a raycast but in slow. Useful if simply using tp every tick skips over
   too much when making it fast."
-version: 26.2
+version: 26.4.1
 ---
 
 # Slowcasting
@@ -19,10 +19,10 @@ entities or blocks you might want to detect.
 A slowcast solves this problem by teleporting multiple times within a single
 tick to travel faster but still checking if it hits something on its way.
 
-:::info
+:::note
 
-This tutorial uses a thing called a **_recursive function_**. A recursive
-function is a function that runs itself over and over again.
+This tutorial uses a thing called a __recursive function__. A recursive function
+is a function that runs itself over and over again.
 
 :::
 
@@ -43,7 +43,7 @@ To make a slowcast, you need:
 
 Let's start by creating all the necessary scoreboards in the load function.
 
-```mcfunction:load.mcfunction
+```mcfunction title="load.mcfunction"
 scoreboard objectives add temp dummy
 scoreboard objectives add slowcast.steps dummy
 scoreboard objectives add slowcast.duration dummy
@@ -53,7 +53,7 @@ The next step is to initialize the projectile. This is done by running the
 following function as and at the player. It summons a new marker entity (any
 other entity works too) and runs the setup function as that entity.
 
-```mcfunction:init.mcfunction
+```mcfunction title="init.mcfunction"
 execute anchored eyes positioned ^ ^ ^.3 summon minecraft:marker run function <namespace>:setup
 ```
 
@@ -66,7 +66,7 @@ not hardcoded and can be different for different projectiles without having to
 create a new setup function for each projectile. At the end, we then call the
 temporary loop function.
 
-```mcfunction:setup.mcfunction
+```mcfunction title="setup.mcfunction"
 tag @s add slowcast
 
 scoreboard players operation @s slowcast.steps = maxSteps temp
@@ -79,7 +79,7 @@ The projectile is all set up and the loop function is called. The loop function
 is the part of this whole system that keeps everything running as long as there
 are active slowcast projectiles.
 
-```mcfunction:temp_tick.mcfunction
+```mcfunction title="temp_tick.mcfunction"
 execute as @e[type=marker,tag=slowcast,scores={slowcast.duration=1..}] at @s run function <namespace>:duration
 
 execute if entity @n[type=marker,tag=slowcast] run schedule function <namespace>:temp_tick 1t
@@ -98,7 +98,7 @@ calling the step function for the actual movement.
 4. Kill the projectile should it have a distance score of below 1 at the end of
    the function.
 
-```mcfunction:duration.mcfunction
+```mcfunction title="duration.mcfunction"
 scoreboard players remove @s slowcast.duration 1
 
 scoreboard players operation steps temp = @s slowcast.steps
@@ -123,7 +123,7 @@ target position and check if the projectile has hit something on its way there.
 5. Execute this function again one 0.1 block step forward should the temporary
    step counter still be over 1 _(recursion)_.
 
-```mcfunction:step.mcfunction
+```mcfunction title="step.mcfunction"
 scoreboard players remove steps temp 1
 
 particle flame ~ ~ ~ .1 .1 .1 0 1
@@ -139,7 +139,7 @@ The hit function called in the hit detection does whatever you want it to do
 when hitting an entity. It could spawn an explosion, apply an effect, or simply
 deal some damage.
 
-:::tip
+:::note
 
 When you make the hit function have a successful return value, it will not kill
 the projectile in the step function. You could use this to make a piercing

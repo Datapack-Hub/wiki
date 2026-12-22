@@ -1,6 +1,6 @@
 <script lang="ts">
   import { tick } from "svelte";
-  import { windowInfo } from "$lib/stores.svelte";
+  import { windowInfo } from "#lib/stores.svelte.ts";
   import { createSearchIndex, search } from "../search";
   import IconSearch from "~icons/tabler/search";
 
@@ -79,11 +79,9 @@
       placeholder="Search for a page..."
       bind:this={diagInput}
       bind:value={searchTerm} />
-    <button
-      type="button"
-      class="search-dialog__escape"
-      aria-label="Close search"
-      onclick={() => dialog.close()}>ESC</button>
+    <button type="button" class="search-dialog__escape" aria-label="Close search" onclick={() => dialog.close()}>
+      ESC
+    </button>
   </div>
 
   <div class="search-dialog__results">

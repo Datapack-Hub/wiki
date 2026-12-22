@@ -1,13 +1,13 @@
 ---
 title: Recipes
 description: "Recipes are files which define crafting recipes in-game."
-version: 26.2
+version: 26.4.1
 ---
 
 # Recipes
 
 Recipes are files which define crafting recipes in-game. They can be used to add
-new recipes, or overwrite existing ones.  
+new recipes, or overwrite existing ones.\
 Recipes are JSON files located in the `data/<namespace>/recipe` folder.
 
 ## JSON format
@@ -40,13 +40,13 @@ Determines which type of recipe this is. Possible values:
 ### `category`
 
 Which category the recipe appears in the recipe book. If not provided, defaults
-to `misc`.  
+to `misc`.\
 Possible values: `blocks`, `building`, `equipment`, `food`, `misc`, `redstone`
 
 ### `group`
 
 An identifier to group multiple recipes in the recipe book. For example, recipes
-to craft planks use this.  
+to craft planks use this.\
 Allowed in most recipe types, except: `crafting_decorated_pot`,
 `crafting_special_*`, `smithing_transform`, `smithing_trim`
 
@@ -80,7 +80,7 @@ These fields are present in shaped crafting recipes.
 | `key`     | An object                           | A map of characters to ingredients. Determines what the characters in `pattern` represent. Each key is the character which represents it, and the value being an [ingredient](#ingredient).                                              |
 | `result`  | A [counted result](#counted-result) | The result of the recipe                                                                                                                                                                                                                 |
 
-:::info
+:::tip
 
 If the rows are less than three characters long, or there are fewer than three
 rows, the recipe can be moved around the crafting grid. Recipes with two or
@@ -89,7 +89,7 @@ inventory.
 
 :::
 
-:::tip
+:::note
 
 This can be a bit hard to understand from the description; it may be helpful to
 read the [example](#example) to understand it better.
@@ -108,7 +108,7 @@ These fields are present in shapeless crafting recipes.
 ### `crafting_special_*` fields
 
 The `crafting_special_*` recipes don't have extra fields, but there are many
-possible values of the `type` field which count as special crafting recipes.  
+possible values of the `type` field which count as special crafting recipes.\
 Possible special recipes:
 
 | Recipe Type                           | Description                                         |
@@ -135,7 +135,7 @@ These fields are present in crafting transmute recipes.
 | `material` | An [ingredient](#ingredient)        | The item used to transmute the `input`                                                                       |
 | `result`   | A [counted result](#counted-result) | The id of the resulting item. This will copy the components of the `input` item if they weren't overwritten. |
 
-:::info
+:::tip
 
 If the rows are less than three characters long, or there are fewer than three
 rows, the recipe can be moved around the crafting grid. Recipes with two or
@@ -144,7 +144,7 @@ inventory.
 
 :::
 
-:::tip
+:::note
 
 This can be a bit hard to understand from the description; it may be helpful to
 read the [example](#example) to understand it better.
@@ -183,7 +183,7 @@ Represents possible ingredients for a recipe. Can be an item's
 resource location of an item tag (e.g. `#minecraft:logs`), or an array of valid
 item resource locations.
 
-:::info
+:::warning
 
 Unfortunately, components cannot be detected for recipe ingredients
 
@@ -211,14 +211,14 @@ This file adds a shaped crafting recipe to craft bedrock out of beds and rock
 
 This file should be placed in the `data/<namespace>/recipe` folder.
 
-:::info
+:::tip
 
 `minecraft:beds` is an [item tag](/wiki/files/tags) provided by Minecraft
 containing all colors of beds.
 
 :::
 
-```json:bedrock.json
+```json title="bedrock.json"
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [

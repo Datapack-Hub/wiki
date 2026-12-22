@@ -1,7 +1,7 @@
 ---
 title: Adding Mob Variants
 description: "Learn how to add custom mob variants with Minecraft datapacks"
-version: 26.2
+version: 26.4.1
 ---
 
 # How to add custom mob variants
@@ -10,9 +10,13 @@ By the end of this guide, you will be able to add your own naturally spawning
 mob variants, including custom spawn conditions.
 
 This will only work in 1.21.5+, as data-driven mob variants were added in the
-snapshot 25w04a. :::info This guide requires you to have at least a small
-understanding of datapacks. If you don't understand this guide, you can read the
-[Getting Started guide](/guide/getting-started). :::
+snapshot 25w04a.
+
+:::note
+This guide requires you to have at least a small understanding of datapacks. If
+you don't understand this guide, you can read the
+[Getting Started guide](/guide/getting-started).
+:::
 
 ## Creating a cat variant
 
@@ -27,7 +31,7 @@ has to be in the `.json` file format. For the purposes of this tutorial, we're
 going to call it `example_cat.json`. Inside, we will put and configure these
 settings:
 
-```json:example_cat.json
+```json title="example_cat.json"
 {
   "asset_id": "example:entity/cat/example_cat",
   "baby_asset_id": "example:entity/cat/custom_baby_cat",
@@ -62,8 +66,8 @@ your cat using `/summon minecraft:cat ~ ~ ~ {variant:"example:example_cat"}`
 
 :::warning
 
-For this to work, you will need to leave and rejoin the world, just
-using the `/reload` command won't do the trick here!
+For this to work, you will need to leave and rejoin the world, just using the
+`/reload` command won't do the trick here!
 
 :::
 
@@ -72,7 +76,7 @@ using the `/reload` command won't do the trick here!
 To add more spawn conditions, you can add more entries to the `spawn_conditions`
 field in the .json file you created earlier.
 
-```json:example_cat.json
+```json title="example_cat.json"
 {
   "asset_id": "example:entity/cat/custom",
   "baby_asset_id": "example:entity/cat/custom_baby_cat",
@@ -122,7 +126,7 @@ For example, if you wanted to add a frog variant, you would:
 1. Create a variant file in `data/<namespace>/frog_variant`
 2. Add something like the following to the file:
 
-```json:example_frog.json
+```json title="example_frog.json"
 {
   "asset_id": "example:entity/frog/example_frog",
   "spawn_conditions": [
@@ -140,7 +144,7 @@ For example, if you wanted to add a frog variant, you would:
 If you want to add a chicken, cow, or pig variant, you'll also need to specify
 the `model` field, like this:
 
-```json:example_cow.json
+```json title="example_cow.json"
 {
   "asset_id": "example:entity/cow/example_cow",
   "baby_asset_id": "example:entity/cow/example_cow_baby",
@@ -161,7 +165,7 @@ The `model` field can be:
 
 If you want to add a wolf variant, you'll need to specify 3 textures, like this:
 
-```json:example_wolf.json
+```json title="example_wolf.json"
 {
   "assets": {
     "angry": "example:entity/wolf/example_wolf_angry",

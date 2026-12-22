@@ -96,16 +96,15 @@ this guide do not specify.
 
 ## Dimension Type
 
-**Folders:** `dimension_type`
-**Optional Folders:** `timeline`
+_Folders:_ `dimension_type` _Optional Folders:_ `timeline`
 
 When creating a new dimension, or modifying an existing one, it’s recommended to
 start with the Dimension Type. The Dimension Type is what defines the very broad
 details about the dimension, such as whether water evaporates instantly like the
-Nether (Ultrawarm), whether Beds and/or Respawn Anchors work or explode, and what
-light level Hostile Mobs need to spawn. As of 1.21.11, many of these behaviors
-are defined by environment attributes. Most of these fields are self explanatory,
-and all of them are required.
+Nether (Ultrawarm), whether Beds and/or Respawn Anchors work or explode, and
+what light level Hostile Mobs need to spawn. As of 1.21.11, many of these
+behaviors are defined by environment attributes. Most of these fields are self
+explanatory, and all of them are required.
 
 `dimension_type/overworld.json`
 
@@ -175,7 +174,7 @@ and all of them are required.
 }
 ```
 
-To create this, simply add a .json file to the dimension_type folder, and set
+To create this, simply add a .json file to the dimension\_type folder, and set
 the name to that of the dimension you are creating/modifying. Like all file
 names, it must have no capital letters, and no special characters except
 underscores. Then generate the list of fields with
@@ -188,48 +187,50 @@ determines whether the time affects the light level.
 
 ### Environment Attributes
 
-These are cosmetic or mechanical effects that can be defined in the dimension_type
-file, a dimension’s timeline, or individually per biome.
+These are cosmetic or mechanical effects that can be defined in the
+dimension\_type file, a dimension’s timeline, or individually per biome.
 
-If the same environment attribute is defined in more than one of these locations,
-it is evaluated based on the operations it was defined with. Environment
-attributes in the dimension_type file are considered the default or startingpoint,
-then if that attribute is also present in a biome file, it may be multiplied or
-otherwise combined with that default value, or override it, when in that biome;
-finally, the environment attributes in the timeline apply their operations, either
-merging once again to create the final value, or overriding it. As such, the
-priority order for environment attributes is dimension_type > biome > timeline.
+If the same environment attribute is defined in more than one of these
+locations, it is evaluated based on the operations it was defined with.
+Environment attributes in the dimension\_type file are considered the default or
+startingpoint, then if that attribute is also present in a biome file, it may be
+multiplied or otherwise combined with that default value, or override it, when
+in that biome; finally, the environment attributes in the timeline apply their
+operations, either merging once again to create the final value, or overriding
+it. As such, the priority order for environment attributes is dimension\_type >
+biome > timeline.
 
 Additionally, Weather can apply further operations to particular environment
-attributes, such as cloud opacity or sky_light_level. This is always treated as
-the highest priority, but is not currently configurable by data packs.
-Info: One easily overlooked environment attribute is ambient_light_color. Failing
-to set this attribute will cause unlit areas of the dimension to be pitch-black,
+attributes, such as cloud opacity or sky\_light\_level. This is always treated
+as the highest priority, but is not currently configurable by data packs. Info:
+One easily overlooked environment attribute is ambient\_light\_color. Failing to
+set this attribute will cause unlit areas of the dimension to be pitch-black,
 rather than only dim or grey as in the vanilla dimensions. The vanilla Overworld
 sets this color to “#0a0a0a”.
 
 ### Timelines
 
-In the dimension_type file, you can provide a reference to a timeline or timeline
-tag under the timeline field. A single timeline serves as a list of environment
-attributes, and specifically, how they should change over a particular period. This
-is also where you define the actual period that a particular world_clock loops over
-for the dimension the timeline is used in, and any “anchors” you’d like to use with
-the /time command.
+In the dimension\_type file, you can provide a reference to a timeline or
+timeline tag under the timeline field. A single timeline serves as a list of
+environment attributes, and specifically, how they should change over a
+particular period. This is also where you define the actual period that a
+particular world\_clock loops over for the dimension the timeline is used in,
+and any “anchors” you’d like to use with the /time command.
 
-Most commonly, a timeline is going to contain the environment attributes to control
-the sun and moon’s positions, light levels between day and night, and any other
-behaviors that are controlled globally based on elapsed time in a day or overall.
-Generally, it’s best to copy the vanilla Overworld’s timeline and make your
-adjustments as desired, adding or removing relevant environment attributes.
+Most commonly, a timeline is going to contain the environment attributes to
+control the sun and moon’s positions, light levels between day and night, and
+any other behaviors that are controlled globally based on elapsed time in a day
+or overall. Generally, it’s best to copy the vanilla Overworld’s timeline and
+make your adjustments as desired, adding or removing relevant environment
+attributes.
 
 ## Noise Settings
 
-**Folders:** `noise_settings`  
-**Optional Folders:** `density_function`, `noise`
+_Folders:_ `noise_settings`\
+_Optional Folders:_ `density_function`, `noise`
 
-The Noise Settings are one of the most central files you will create. This single
-file per dimension controls all of the following:
+The Noise Settings are one of the most central files you will create. This
+single file per dimension controls all of the following:
 
 - What base block the dimension’s terrain is made of (Stone, Netherrack, etc.)
 - What base fluid is used for the sea level (Water, Lava, etc. Does not need to
@@ -242,13 +243,13 @@ file per dimension controls all of the following:
     cause all caves below sea level to be flooded with water
 - Noise Router (The shape of the terrain, which is determined by a few further
   fields)
-- Material Rules (What blocks the surface is made up of, typically broken down by
-  biome)
+- Material Rules (What blocks the surface is made up of, typically broken down
+  by biome)
 
-Note that if your sea level is higher than Y=-55 (such as the vanilla Overworld’s
-default of Y=63), then all caves below Y=-55 will be flooded with lava, even if
-your dimension extends deeper than the vanilla Overworld’s Y=-64. If your sea level
-is lower than Y=-55, then there will be no lava flood level.
+Note that if your sea level is higher than Y=-55 (such as the vanilla
+Overworld’s default of Y=63), then all caves below Y=-55 will be flooded with
+lava, even if your dimension extends deeper than the vanilla Overworld’s Y=-64.
+If your sea level is lower than Y=-55, then there will be no lava flood level.
 
 ```json
 {
@@ -424,17 +425,17 @@ is lower than Y=-55, then there will be no lava flood level.
 ### Noise Router (Terrain)
 
 The Noise Router is responsible for most factors relating to the terrain, which
-is to say, whether a given block is air/fluid or the default_block, before
-surface_rules or biome features are added. In addition, the Noise Router
+is to say, whether a given block is air/fluid or the default\_block, before
+surface\_rules or biome features are added. In addition, the Noise Router
 includes several fields that don’t directly influence the terrain, but may
 approximate it for use in making biome distribution conform to the terrain.
 
 The Noise Router contains several fields. All of these fields are density
-functions, which can be defined in-line or referenced from the density_function
+functions, which can be defined in-line or referenced from the density\_function
 folder. These are essentially formulas of variable length and complexity, that
 use a variety of functions to determine a value between -1 and 1 for every
 coordinate. For density functions that affect terrain, this determines whether
-the block is air/fluid (respecting sea level), or the default_block,
+the block is air/fluid (respecting sea level), or the default\_block,
 respectively.
 
 Let’s look at what each of these density functions are responsible for.
@@ -451,50 +452,50 @@ Correspond to the “continentalness,” “erosion,” “depth”, and “weir
 parameters in the dimension’s biome source, respectively. Like the temperature
 and vegetation density functions, whatever is put in these fields will not
 directly affect terrain, and ostensibly just create noise maps for the biome
-source to use. However, in the vanilla overworld, the density functions referenced
-here are also referenced by other density functions that are responsible for
-creating the terrain, which allows those areas of the noise map used for biome
-distribution to precisely match where those density function values influence
-terrain.
+source to use. However, in the vanilla overworld, the density functions
+referenced here are also referenced by other density functions that are
+responsible for creating the terrain, which allows those areas of the noise map
+used for biome distribution to precisely match where those density function
+values influence terrain.
 
 For example, high erosion parameter values match up with where the terrain is
 more flat, because of how it gets referenced by other density functions that
 impact terrain.
 
-:::tip
+:::note
 
-Temperature and vegetation are also capable of behaving more like
-continents, erosion, ridges, and depth, but it’s generally not necessary to have so many
+Temperature and vegetation are also capable of behaving more like continents,
+erosion, ridges, and depth, but it’s generally not necessary to have so many
 parameters that conform to terrain, and can in fact make biome distribution
 harder and more time consuming.
 
 :::
 
-#### chunk_surface_level
+#### chunk\_surface\_level
 
-Used for aquifers and material_rules, in order to more accurately determine where
-the surface of the world is so that neither can generate above that surface. In
-vanilla, this uses a find_top_surface density function to evaluate the density
-functions most responsible for the shape of the surface, with some offset to take
-into account slight noise variation. Similar to the above few functions, it does
-not directly affect terrain.
+Used for aquifers and material\_rules, in order to more accurately determine
+where the surface of the world is so that neither can generate above that
+surface. In vanilla, this uses a find\_top\_surface density function to evaluate
+the density functions most responsible for the shape of the surface, with some
+offset to take into account slight noise variation. Similar to the above few
+functions, it does not directly affect terrain.
 
-#### final_density
+#### final\_density
 
 This is the density function that actually creates the bulk of the terrain. It
 controls not only the surface, including hills, mountains, valleys, and oceans,
-but also the large noise caves and noodle caves introduced in the Caves and Cliffs
-update. As alluded to above, it will need to use the density functions listed by
-the continents and erosion fields of the noise router in order to make particular
-terrain regions able to be populated by appropriate biomes, such as Ocean biomes
-only where terrain dips below sea level.
+but also the large noise caves and noodle caves introduced in the Caves and
+Cliffs update. As alluded to above, it will need to use the density functions
+listed by the continents and erosion fields of the noise router in order to make
+particular terrain regions able to be populated by appropriate biomes, such as
+Ocean biomes only where terrain dips below sea level.
 
 In the
 [vanilla Overworld](https://github.com/misode/mcmeta/blob/data/data/minecraft/worldgen/noise_settings/overworld.json),
-the final_density is split into two distinct parts: The part that handles the
+the final\_density is split into two distinct parts: The part that handles the
 shape of the surface, including mountains, hills, rivers, and oceans; and the
 part that handles the large noise caves underground. These are separated by an
-in-line range_choice density function.
+in-line range\_choice density function.
 
 Density functions are very complex, and being very math-heavy, difficult to dive
 into and learn about; an in-depth understanding of them and how to apply them is
@@ -510,12 +511,12 @@ of course
 [Misode’s generator](https://misode.github.io/worldgen/noise-settings/) to help
 visualize individual density functions or chains of them. However, as a brief
 introduction, this guide will attempt to describe, roughly, how the vanilla
-overworld's final_density applies important density functions to shape the
+overworld's final\_density applies important density functions to shape the
 world's surface.
 
-#### sloped_cheese
+#### sloped\_cheese
 
-Used as the input in the aforementioned range_choice density function to
+Used as the input in the aforementioned range\_choice density function to
 distinguish between the surface and underground (for noise caves), as well as
 the main density function that gets applied to the surface. It adds the depth
 and the jaggedness density functions to the factor density function, combining
@@ -529,42 +530,54 @@ a value of 0, and ascends towards 1 as the world height decreases.
 
 #### offset
 
-This is the density function most responsible for the actual shape of the surface,
-and it does so by way of a spline, which makes up the bulk of the function. A
-spline takes in a noise map, allows you to list a series values on that noise map,
-and for each of those values, define what value should be output. The vanilla offset
-density function uses the continents noise map as its main input, and thus the bulk
-of the spline could be described as defining continental regions, from low islands at
-the very lowest values (where Mushroom Fields biomes will inevitably be placed) to
-low terrain that dips below sea level for inevitable oceans, then back up to beaches
-and so on. At a certain point, this spline also starts using more splines as the
-output values for particular points, taking in the erosion and ridges (or
-ridges_folded) noises as inputs to define more granular regions.
+This is the density function most responsible for the actual shape of the
+surface, and it does so by way of a spline, which makes up the bulk of the
+function. A spline takes in a noise map, allows you to list a series values on
+that noise map, and for each of those values, define what value should be
+output. The vanilla offset density function uses the continents noise map as its
+main input, and thus the bulk of the spline could be described as defining
+continental regions, from low islands at the very lowest values (where Mushroom
+Fields biomes will inevitably be placed) to low terrain that dips below sea
+level for inevitable oceans, then back up to beaches and so on. At a certain
+point, this spline also starts using more splines as the output values for
+particular points, taking in the erosion and ridges (or ridges\_folded) noises
+as inputs to define more granular regions.
 
 #### jaggedness
 
-This is another spline, this is used to add some jaggedness or spikiness to certain
-parts of the terrain. In the sloped_cheese density function, this is added to the depth
-density function, and itself has some multipliers applied to it to control how much it
-actually affects the final shape.
+This is another spline, this is used to add some jaggedness or spikiness to
+certain parts of the terrain. In the sloped\_cheese density function, this is
+added to the depth density function, and itself has some multipliers applied to
+it to control how much it actually affects the final shape.
 
 #### factor
 
-Another spline like offset and jaggedness, and is used to inform the degree to which
-some base 3D noise is applied to terrain. By and large, it adds some noise to all
-terrain, but the effect is made more extreme in regions where windswept biomes will
-inevitably be placed. In the sloped_cheese density function, this is multiplied with
-the sum of depth and jaggedness.
+Another spline like offset and jaggedness, and is used to inform the degree to
+which some base 3D noise is applied to terrain. By and large, it adds some noise
+to all terrain, but the effect is made more extreme in regions where windswept
+biomes will inevitably be placed. In the sloped\_cheese density function, this
+is multiplied with the sum of depth and jaggedness.
 
 ### Material Rules
 
-**Optional Folders:** material_rule, material_condition
+_Optional Folders:_ material\_rule, material\_condition
 
-Material Rules (formerly surface rules) apply changes to the solid blocks of the terrain before biome features start generating. This is highly-configurable, but at its most basic level, it’s what decides that the ground in Forests is made up of Grass Blocks and Dirt, and that Deserts have Sand and Sandstone. Material Rules can also allow for different blocks to make up the ground depending on height, steepness, or even based on random noise.
+Material Rules (formerly surface rules) apply changes to the solid blocks of the
+terrain before biome features start generating. This is highly-configurable, but
+at its most basic level, it’s what decides that the ground in Forests is made up
+of Grass Blocks and Dirt, and that Deserts have Sand and Sandstone. Material
+Rules can also allow for different blocks to make up the ground depending on
+height, steepness, or even based on random noise.
 
-Notably, the Material Rule also places the Bedrock on the bottom (or top) of the world, handles the transition from Stone to Deepslate at Y=0, and as of 26.3, is responsible for Large Ore Veins. This means all of these features can be edited or removed, and in fact it’s fairly easy to do so compared to handling the actual surface.
+Notably, the Material Rule also places the Bedrock on the bottom (or top) of the
+world, handles the transition from Stone to Deepslate at Y=0, and as of 26.3, is
+responsible for Large Ore Veins. This means all of these features can be edited
+or removed, and in fact it’s fairly easy to do so compared to handling the
+actual surface.
 
-Creating material rules is relatively easy. They can be in-lined in your noise_settings file, or referenced via a material_rule file. Generally, your topmost material rule is going to be a Sequence type, like so:
+Creating material rules is relatively easy. They can be in-lined in your
+noise\_settings file, or referenced via a material\_rule file. Generally, your
+topmost material rule is going to be a Sequence type, like so:
 
 ```json
 {
@@ -576,15 +589,17 @@ Creating material rules is relatively easy. They can be in-lined in your noise_s
 Inside the sequence brackets, you can add yet more objects. There are four
 different types:
 
-- **Sequence:** Allows you to add a new nested list. Generally, it’s good
-  practice to nest sequences inside of a condition that will apply to multiple
-  child conditions or blocks.
-- **Block:** Defines the block that gets placed. Usually used at the end of a
+- _Sequence:_ Allows you to add a new nested list. Generally, it’s good practice
+  to nest sequences inside of a condition that will apply to multiple child
+  conditions or blocks.
+- _Block:_ Defines the block that gets placed. Usually used at the end of a
   series of conditions.
-- **Bandlands:** Not a typo. Just places the hardcoded Badlands terracotta
+- _Bandlands:_ Not a typo. Just places the hardcoded Badlands terracotta
   pattern, and doesn’t have any additional fields.
-- **Ore Vein:** Allows you to define the block states to use for the filler, ore, and raw ore blocks of the Ore Vein, and several density functions to determine the shape, size, and location of the vein.
-- **Condition:** This is the most prominent part of Surface Rules. There are
+- _Ore Vein:_ Allows you to define the block states to use for the filler, ore,
+  and raw ore blocks of the Ore Vein, and several density functions to determine
+  the shape, size, and location of the vein.
+- _Condition:_ This is the most prominent part of Surface Rules. There are
   multiple kinds of conditions, including biome, Y level, steep, and more.
   Regardless of the condition you select, it will always have the additional
   field “then run”, which just accepts another object type from the above list.
@@ -593,15 +608,15 @@ You may find yourself using combinations of conditions, with or without
 sequences, to get a satisfying surface. This guide won't go over every surface
 rule condition, but here are some common ones and how they are often used.
 
-#### above_preliminary_surface
+#### above\_preliminary\_surface
 
-Uses the initial_density_without_jaggedness density function to determine where
-the surface of the world is. Not using this would just mean that the surface
-rule would apply in noise caves as well. If you’re not using an
-initial_density_without_jaggedness density function, there’s no other real harm
-in choosing not to use this condition.
+Uses the initial\_density\_without\_jaggedness density function to determine
+where the surface of the world is. Not using this would just mean that the
+surface rule would apply in noise caves as well. If you’re not using an
+initial\_density\_without\_jaggedness density function, there’s no other real
+harm in choosing not to use this condition.
 
-#### stone_depth
+#### stone\_depth
 
 This condition finds the blocks that are actually on the surface via heightmap,
 ignoring water, and works even if there was no preliminary surface condition
@@ -616,35 +631,38 @@ One for the top surface, and one for the secondary surface.
 Can be used to have its child conditions apply based on the fluid level at that
 location, including not being in fluid. The vanilla Overworld surface rule uses
 this a lot, and it’s a great way to alleviate the impact of an earlier
-stone_depth condition.
+stone\_depth condition.
 
 #### biome
 
 Specifies which biome(s) to apply the rest of the rule to.
 
-#### y_above
+#### y\_above
 
 Causes the rest of the rule to only apply to blocks above the specified Y value.
 You can add an optional multiplier for this value, or choose to add the
-stone_depth from previous conditions to this calculation.
+stone\_depth from previous conditions to this calculation.
 
 It’s best to look at how the Overworld’s material rule uses combinations of
 conditions to produce a surface of, for example, Grass Blocks with 2-4 layers of
 Dirt underneath.
 
-Note that each individual block coordinate can only be affected by a material rule one time, so the order that you sequence your material rules matters. Bedrock is generally always listed first so that it cannot be overwritten later, such as by the vanilla Ore Veins.
+Note that each individual block coordinate can only be affected by a material
+rule one time, so the order that you sequence your material rules matters.
+Bedrock is generally always listed first so that it cannot be overwritten later,
+such as by the vanilla Ore Veins.
 
 ## Dimension
 
-**Folders:** `dimension`
+_Folders:_ `dimension`
 
 The Dimension file is where you reference both the Dimension Type and Noise
 Settings you would like this dimension to use by their namespaced ID. The name
 of this file is also what will become the namespaced ID of this dimension for
-commands such as `/execute` in, regardless of the names of the noise_settings or
-dimension_type files referenced. Lastly, this is where you will list all of the
-biomes you want to appear in the world, using parameters to define which biomes
-can appear where on several noise maps.
+commands such as `/execute` in, regardless of the names of the noise\_settings
+or dimension\_type files referenced. Lastly, this is where you will list all of
+the biomes you want to appear in the world, using parameters to define which
+biomes can appear where on several noise maps.
 
 ### Biome Source
 
@@ -657,16 +675,34 @@ more approachable than terrain in terms of configurability, but making them work
 hand-in-hand in this way can be time consuming.
 
 To put things in perspective, you may have noticed above that the vanilla
-Overworld’s Dimension file is over 200,000 lines long. Every biome has dozens of repeat entries, because this whole file is generated by the game rather than handwritten, in order to handle the degree of precision and variety needed. As such, if you’re creating a dimension that has biomes intended to conform to terrain, it’s recommended you generate this too using [Snowcapped](https://snowcapped.jacobsjo.eu/) by jacobsjo.
+Overworld’s Dimension file is over 200,000 lines long. Every biome has dozens of
+repeat entries, because this whole file is generated by the game rather than
+handwritten, in order to handle the degree of precision and variety needed. As
+such, if you’re creating a dimension that has biomes intended to conform to
+terrain, it’s recommended you generate this too using
+[Snowcapped](https://snowcapped.jacobsjo.eu/) by jacobsjo.
 
-Snowcapped has its own documentation, but at a very basic level, it simply breaks down all of the parameters used by biomes into a series of grids for ease of manipulation and understanding.
+Snowcapped has its own documentation, but at a very basic level, it simply
+breaks down all of the parameters used by biomes into a series of grids for ease
+of manipulation and understanding.
 
-As Snowcapped organizes it, the world first gets broken up into ranges of Ridges/Weirdness to differentiate Slices that should occur near Rivers from slices near Peaks, and to add variety in biome placement, like where Pale Gardens or Sulfur Caves can generate instead of a more “normal” biome. Then, each slice represents a range on the continentalness noise from very inland (the bottom) to very out at sea (the top, where Mushroom Fields happen to generate), and arranges some layouts on that scale based on the erosion (relative flatness). Finally, the Layouts mostly arrange hot and cold biomes, with a little bit of variety for the arbitrarily-named "humidity"
+As Snowcapped organizes it, the world first gets broken up into ranges of
+Ridges/Weirdness to differentiate Slices that should occur near Rivers from
+slices near Peaks, and to add variety in biome placement, like where Pale
+Gardens or Sulfur Caves can generate instead of a more “normal” biome. Then,
+each slice represents a range on the continentalness noise from very inland (the
+bottom) to very out at sea (the top, where Mushroom Fields happen to generate),
+and arranges some layouts on that scale based on the erosion (relative
+flatness). Finally, the Layouts mostly arrange hot and cold biomes, with a
+little bit of variety for the arbitrarily-named "humidity"
 
-For dimensions that do not need biomes to conform to terrain, such as The Nether, writing by hand is much easier, as generally each biome has only one entry, and can get away with using the temperature, humidity, and offset parameters almost exclusively.
+For dimensions that do not need biomes to conform to terrain, such as The
+Nether, writing by hand is much easier, as generally each biome has only one
+entry, and can get away with using the temperature, humidity, and offset
+parameters almost exclusively.
 
 The End’s biome source is hardcoded; this is because Mojang needs to ensure that
-the central End Island is always the default “minecraft:the_end” biome, which
+the central End Island is always the default “minecraft:the\_end” biome, which
 cannot be guaranteed with current tools. However, if you don’t mind making the
 central End Island a different biome, you can approach a custom biome layout
 similarly to how you would the Nether.
@@ -754,8 +790,8 @@ differs from the vanilla Overworld.
 
 ## Biomes
 
-**Folders:** `biome`  
-**Optional Folders**: `carver`, `placed_feature`,
+_Folders:_ `biome`\
+_Optional Folders_: `carver`, `placed_feature`,
 `feature`
 
 This is where the most configurability and excitement, and least limitations,
@@ -774,8 +810,8 @@ following things defined:
 - Cave and canyon (ravine) types
 - Features
 
-Not all of these need to be defined, but most need to be present, even if
-empty. As always, it’s best to use
+Not all of these need to be defined, but most need to be present, even if empty.
+As always, it’s best to use
 [Misode’s generator](https://misode.github.io/worldgen/biome/) to ensure all
 required fields are accounted for. It also has useful tools for selecting
 colors, where appropriate.
@@ -791,15 +827,21 @@ you want to use both in the same world.
 
 :::
 
-### Natural  Mob Spawns
+### Natural Mob Spawns
 
-As of 26.3, mob spawning is handled by the natural_mob_spawns environment attribute, which is broken up into two parts: spawns_by_category, and spawn_costs. This environment attribute does not need to be exclusive to biomes, but this is the case in vanilla.
+As of 26.3, mob spawning is handled by the natural\_mob\_spawns environment
+attribute, which is broken up into two parts: spawns\_by\_category, and
+spawn\_costs. This environment attribute does not need to be exclusive to
+biomes, but this is the case in vanilla.
 
-#### spawns_by_category
+#### spawns\_by\_category
 
-This determines the actual mobs that will attempt to spawn here, broken down into a few categories. Each category represents a list of mob types, with the weight chance that that mob type will be selected from that list, and the number of mobs that it can attempt to spawn per cycle.
+This determines the actual mobs that will attempt to spawn here, broken down
+into a few categories. Each category represents a list of mob types, with the
+weight chance that that mob type will be selected from that list, and the number
+of mobs that it can attempt to spawn per cycle.
 
-:::info
+:::note
 
 This does not dictate those mobs’ spawning conditions–for the most part, we
 can’t change that. Passive Mobs will always need Grass Blocks and light to
@@ -810,7 +852,14 @@ they can spawn anywhere in the biome, even if it doesn’t make sense.
 
 :::
 
-There are several categories to choose from, such as Monster, Creature, Water Ambient, or Axolotl. You can make mobs spawn in whatever category you want, but if you put it in the wrong category than it belongs (generally, Creature for passive mobs, Monster for hostile mobs, etc.), they may either fail to spawn entirely, or overspawn and exceed that particular mobcap. For this reason, it is advised that you only spawn mobs in their correct category; if you don’t know which it belongs to, refer to a vanilla biome that spawns that mob and see where it’s placed.
+There are several categories to choose from, such as Monster, Creature, Water
+Ambient, or Axolotl. You can make mobs spawn in whatever category you want, but
+if you put it in the wrong category than it belongs (generally, Creature for
+passive mobs, Monster for hostile mobs, etc.), they may either fail to spawn
+entirely, or overspawn and exceed that particular mobcap. For this reason, it is
+advised that you only spawn mobs in their correct category; if you don’t know
+which it belongs to, refer to a vanilla biome that spawns that mob and see where
+it’s placed.
 
 ```json
 {
@@ -826,7 +875,7 @@ There are several categories to choose from, such as Monster, Creature, Water Am
 }
 ```
 
-#### spawn_costs
+#### spawn\_costs
 
 Spawn Costs are an optional field within the biome file, and are used to limit
 the frequency of spawns around mobs of a certain type, within that biome only.
@@ -844,7 +893,15 @@ Forests, and Skeletons that appear in Soul Sand Valleys.
 }
 ```
 
-A Spawn Cost for an individual mob consists of an energy_budget, and a charge, which are both float values. The “charge” represents the maximum value that mob applies at its current position, which decays the further away from that mob a given coordinate is. When a mob attempts to spawn at a coordinate, it checks to see if the value at that position is higher than the “energy_budget”, such as if a mob with a charge is too close, and if so, fails to spawn. Generally, the charge will be higher than the energy budget, so that it takes a greater distance for a coordinate to be below the threshold for a new mob to successfully spawn.
+A Spawn Cost for an individual mob consists of an energy\_budget, and a charge,
+which are both float values. The “charge” represents the maximum value that mob
+applies at its current position, which decays the further away from that mob a
+given coordinate is. When a mob attempts to spawn at a coordinate, it checks to
+see if the value at that position is higher than the “energy\_budget”, such as
+if a mob with a charge is too close, and if so, fails to spawn. Generally, the
+charge will be higher than the energy budget, so that it takes a greater
+distance for a coordinate to be below the threshold for a new mob to
+successfully spawn.
 
 If you’d like to learn more about how this works, see the wiki entry relating to
 it [here](https://minecraft.wiki/w/Spawn#Spawn_costs).
@@ -855,8 +912,9 @@ This is where the legacy caves and ravines are defined for the biome. They are
 split into two steps: air and liquid, which behave as you would expect; either
 producing regular air caves, or flooded caves.
 
-You can define custom caves or canyons with a configured_carver, including , their frequency, size, and other values. To explore this
-fully, it’s recommended to mess with the various fields using
+You can define custom caves or canyons with a configured\_carver, including ,
+their frequency, size, and other values. To explore this fully, it’s recommended
+to mess with the various fields using
 [Misode’s generator](https://misode.github.io/worldgen/carver/).
 
 ### Features
@@ -944,12 +1002,14 @@ the shape, as flexibility may be necessary.
 ```
 
 Best practice is to have the “features” section of your biome consist of 11
-lists (defined with square brackets: [ ]), called “steps”, but you can have any
-number of steps, fewer or greater. Generally, features will be placed in order
-based on which step they appear in, from top to bottom. So, if you want to place
-Tree features with leaves made of Stone, and then place Ore features that get
-placed in the stone, you would put those features in separate steps, with the
-Ore feature in a later step from the Tree. However this can appear to occur “out of order” if a feature that begins generating in a new chunk happens to spread outside and into a chunk that has already generated.
+lists (defined with square brackets: \[ \]), called “steps”, but you can have
+any number of steps, fewer or greater. Generally, features will be placed in
+order based on which step they appear in, from top to bottom. So, if you want to
+place Tree features with leaves made of Stone, and then place Ore features that
+get placed in the stone, you would put those features in separate steps, with
+the Ore feature in a later step from the Tree. However this can appear to occur
+“out of order” if a feature that begins generating in a new chunk happens to
+spread outside and into a chunk that has already generated.
 
 Other parts of the game refer to these steps by name, representative of the
 order they generate in, specifically for things like Custom Structure Generation
@@ -958,28 +1018,27 @@ themselves are arbitrary and just reflect which steps vanilla chooses to put its
 features in; any feature type can go in any step. For interest’s sake, these
 designations are, in order from first step to last:
 
-1. **RAW_GENERATION:** Where End biomes place the small circular endstone
-   islands
-2. **LAKES:** Where Overworld biomes place lava lakes, and used to place water
+1. _RAW\_GENERATION:_ Where End biomes place the small circular endstone islands
+2. _LAKES:_ Where Overworld biomes place lava lakes, and used to place water
    lakes
-3. **LOCAL_MODIFICATIONS:** Where Overworld Biomes place Amethyst Geodes, and
-   the Frozen Ocean biome places Icebergs
-4. **UNDERGROUND_STRUCTURES:** Where Overworld Biomes place Dungeons and Fossils
-5. **SURFACE_STRUCTURES:** Where the Desert biome places Desert Wells
-6. **STRONGHOLDS:** No vanilla biomes place features here, but you can and it’ll
+3. _LOCAL\_MODIFICATIONS:_ Where Overworld Biomes place Amethyst Geodes, and the
+   Frozen Ocean biome places Icebergs
+4. _UNDERGROUND\_STRUCTURES:_ Where Overworld Biomes place Dungeons and Fossils
+5. _SURFACE\_STRUCTURES:_ Where the Desert biome places Desert Wells
+6. _STRONGHOLDS:_ No vanilla biomes place features here, but you can and it’ll
    work fine
-7. **UNDERGROUND_ORES:** Where all Overworld biomes place ores (which includes
+7. _UNDERGROUND\_ORES:_ Where all Overworld biomes place ores (which includes
    actual ore blocks, as well as the blobs of Dirt, Gravel, and Stone variants),
    as well as discs that generate on the floor underwater
-8. **UNDERGROUND_DECORATION:** Where all Nether biomes place ores (which
-   includes actual ore blocks, as well as the blobs of Gravel and Blackstone),
-   and where Overworld mountain biomes place blobs of Infested Stone
-9. **FLUID_SPRINGS:** Where all Overworld and Nether biomes place water and/or
+8. _UNDERGROUND\_DECORATION:_ Where all Nether biomes place ores (which includes
+   actual ore blocks, as well as the blobs of Gravel and Blackstone), and where
+   Overworld mountain biomes place blobs of Infested Stone
+9. _FLUID\_SPRINGS:_ Where all Overworld and Nether biomes place water and/or
    lava springs (individual fluid blocks that may or may not spill out of walls
    or ceilings)
-10. **VEGETAL_DECORATION:** Where all biomes place features such as trees,
+10. _VEGETAL\_DECORATION:_ Where all biomes place features such as trees,
     flowers, cacti, Huge Fungi, Chorus Plants and similar features
-11. **TOP_LAYER_MODIFICATION:** Where all Overworld biomes place a feature that
+11. _TOP\_LAYER\_MODIFICATION:_ Where all Overworld biomes place a feature that
     causes snow or ice to cover the top blocks if the temperature is
     sufficiently low at that altitude
 
@@ -990,27 +1049,38 @@ in a later step.
 
 :::warning
 
-If you have two or more features that both appear in multiple biomes (regardless of which step it is), they must always be in the same order, or the game will throw an error and fail to load. They don’t necessarily need to be one after the other -- other features can be listed between them in one biome but not another -- but for all cases, they need to be in the same order in each biome they are in. For the same reason, you can't repeat a feature in the same step, even one after the other, if that feature is used in a different biome.
+If you have two or more features that both appear in multiple biomes (regardless
+of which step it is), they must always be in the same order, or the game will
+throw an error and fail to load. They don’t necessarily need to be one after the
+other -- other features can be listed between them in one biome but not another --
+but for all cases, they need to be in the same order in each biome they are in.
+For the same reason, you can't repeat a feature in the same step, even one after
+the other, if that feature is used in a different biome.
 
 :::
 
-The broad term of “Feature” is composed of two other file types: a placed_feature, and feature (formerly configured_feature). The feature defines what type of feature it is, physically, such as an ore or a tree. The placed_feature determines under what conditions it spawns, such as in or on what blocks, at what Y level, or other factors. 
-Biome files reference placed features, which then reference features.
-Technically, the feature file can be defined in-line in the placed_feature, however it’s good practice to separate them. This allows easier delineation when creating and editing -- as some feature types include in-line placements like a placed_feature -- and also makes it easier to reuse a feature in multiple placed_features.
-
+The broad term of “Feature” is composed of two other file types: a
+placed\_feature, and feature (formerly configured\_feature). The feature defines
+what type of feature it is, physically, such as an ore or a tree. The
+placed\_feature determines under what conditions it spawns, such as in or on
+what blocks, at what Y level, or other factors. Biome files reference placed
+features, which then reference features. Technically, the feature file can be
+defined in-line in the placed\_feature, however it’s good practice to separate
+them. This allows easier delineation when creating and editing -- as some
+feature types include in-line placements like a placed\_feature -- and also
+makes it easier to reuse a feature in multiple placed\_features.
 
 #### Feature files
 
-There are many feature types, each with different required fields.
-Listing each in detail would be unhelpful, outside the scope of this guide, and
-a duplication of efforts --
-[the wiki](https://minecraft.wiki/w/Configured_feature) serves as a great
-reference to become familiar with the available feature types. As always,
-utilizing [Misode](https://misode.github.io/worldgen/feature/) to keep track of
-required fields is highly recommended. Furthermore, if you do have an idea of a
-vanilla feature that looks similar to what you want to create, referencing it or
-starting from it as a base, and then modifying it, is a completely valid
-strategy.
+There are many feature types, each with different required fields. Listing each
+in detail would be unhelpful, outside the scope of this guide, and a duplication
+of efforts -- [the wiki](https://minecraft.wiki/w/Configured_feature) serves as
+a great reference to become familiar with the available feature types. As
+always, utilizing [Misode](https://misode.github.io/worldgen/feature/) to keep
+track of required fields is highly recommended. Furthermore, if you do have an
+idea of a vanilla feature that looks similar to what you want to create,
+referencing it or starting from it as a base, and then modifying it, is a
+completely valid strategy.
 
 Instead, what this section of the guide will go over is point out which features
 are best for what purpose, and which features are surprisingly difficult to work
@@ -1055,14 +1125,14 @@ that you can’t figure out how to do something that is, in fact, not possible.
 }
 ```
 
-As mentioned above, some configured_features, like trees, offer a lot of control
-and flexibility. Trees have several different shapes to choose from for their
-trunks and leaves, as well as optional roots (such as what Mangroves have),
-options for decorations on any face of leaves, and can accept one or multiple
-different blocks to make up each of these facets.
+As mentioned above, some configured\_features, like trees, offer a lot of
+control and flexibility. Trees have several different shapes to choose from for
+their trunks and leaves, as well as optional roots (such as what Mangroves
+have), options for decorations on any face of leaves, and can accept one or
+multiple different blocks to make up each of these facets.
 
 The Ore feature type does not have quite as many fields, but still presents a
-good deal of configurability. Making a new ore configured_feature entails
+good deal of configurability. Making a new ore configured\_feature entails
 determining what the block being placed is (the state) and what blocks it tries
 to get placed in (the target), which can be a block tag. As you can see in the
 below example for Coal, you can also list multiple state and target pairs in one
@@ -1103,29 +1173,42 @@ stone variant.
 The size is self-explanatory but is not indicative of the actual quantity of the
 state blocks that will be placed. More info on that relationship can be found on
 the [wiki](<https://minecraft.wiki/w/Ore_(feature)>).
-Discard_chance_on_air_exposure is a chance between 0.0 and 1.0 to intentionally
-fail to spawn the feature if it touches air, such as in a cave. This is used in
-vanilla for so-called “buried” ore features like Iron and Diamonds, to encourage
-other forms of mining than just caving.
+Discard\_chance\_on\_air\_exposure is a chance between 0.0 and 1.0 to
+intentionally fail to spawn the feature if it touches air, such as in a cave.
+This is used in vanilla for so-called “buried” ore features like Iron and
+Diamonds, to encourage other forms of mining than just caving.
 
 The Ore feature type is also what is used for the blobs of dirt, gravel,
 granite, tuff, and other blocks in the Overworld.
 
-Recent updates have also given us some incredibly powerful features in the form of Template, Sequence, and Overlay.
+Recent updates have also given us some incredibly powerful features in the form
+of Template, Sequence, and Overlay.
 
-The Sequence and Overlay features allow you to list a series of placed_features, which will then all attempt to be placed, one after the other, at the origin of the parent sequence or overlay (as determined by the placed_feature that placed it). This allows you to “stack” multiple types of features in the same place, or otherwise position them relative to one another, with considerable ease. The difference between Sequence and Overlay features is that, if a placed_feature in the Sequence type fails to place for whatever reason, all successive features in the list will be cancelled; whereas an overlay feature type will attempt to place every feature in its list regardless of success.
+The Sequence and Overlay features allow you to list a series of
+placed\_features, which will then all attempt to be placed, one after the other,
+at the origin of the parent sequence or overlay (as determined by the
+placed\_feature that placed it). This allows you to “stack” multiple types of
+features in the same place, or otherwise position them relative to one another,
+with considerable ease. The difference between Sequence and Overlay features is
+that, if a placed\_feature in the Sequence type fails to place for whatever
+reason, all successive features in the list will be cancelled; whereas an
+overlay feature type will attempt to place every feature in its list regardless
+of success.
 
-The Template feature type allows you to place a single structure NBT file during worldgen. This can include entities and block entities, lets you define what rotations are valid for each template, and can apply a processor to the templates it places. However, because these are not being placed by structure generation, Jigsaw Blocks will not function here.
-
+The Template feature type allows you to place a single structure NBT file during
+worldgen. This can include entities and block entities, lets you define what
+rotations are valid for each template, and can apply a processor to the
+templates it places. However, because these are not being placed by structure
+generation, Jigsaw Blocks will not function here.
 
 #### Placed Features
 
-A placed_feature typically references a feature file, and determines how
-it gets placed in the world. For some features, like Trees, they will obey
-wherever your placements happen to define as valid. For other features, like Ice
-Spikes, they need to adhere to hardcoded conditions of the feature type, which
-are not always obvious. Ice Spikes for example can only spawn on Snow Blocks,
-regardless of what the placed_feature says.
+A placed\_feature typically references a feature file, and determines how it
+gets placed in the world. For some features, like Trees, they will obey wherever
+your placements happen to define as valid. For other features, like Ice Spikes,
+they need to adhere to hardcoded conditions of the feature type, which are not
+always obvious. Ice Spikes for example can only spawn on Snow Blocks, regardless
+of what the placed\_feature says.
 
 As with the previous section, this guide will not go over every type of
 placement that can be included, nor every field they contain. These are all
@@ -1171,20 +1254,20 @@ Generally, placements are calculated in order from first to last. For some
 placement types, this is irrelevant, while for others, being listed before or
 after another placement can dramatically alter the spawning behavior. The
 following placement types are the most commonly used; a majority of
-placed_features will use some combination of these placements:
+placed\_features will use some combination of these placements:
 
 ##### count
 
 The number of spawn attempts this feature will make per chunk. Accepts a
 constant, or other number providers like uniform or trapezoid. If excluded, the
-placed_feature will make only 1 spawn attempt per chunk.
+placed\_feature will make only 1 spawn attempt per chunk.
 
-##### count_on_every_layer
+##### count\_on\_every\_layer
 
 An alternative to count. A little hard to explain, but essentially includes some
 random X and Z distribution, and Y distribution based on layers of air or fluid.
 
-##### rarity_filter
+##### rarity\_filter
 
 Accepts a positive integer. Essentially divides any previous count-type
 placements by this value. For example, a rarity of 1 will cause no change, a
@@ -1192,56 +1275,59 @@ rarity of 2 will make the feature half as common, a rarity of 5 will make it 5
 times less common, etc. If no count-type placement was specified before this
 placement, the count is assumed to be 1.
 
-##### in_square
+##### in\_square
 
 This is used to include some random distribution within the chunk. Without this
 placement, all of the spawn attempts would be made at the chunk’s 0x, 0z
-coordinate. If you are using count_on_every_layer, you do not need to use
-in_square.
+coordinate. If you are using count\_on\_every\_layer, you do not need to use
+in\_square.
 
 ##### offset
 
-Moves the placement attempt position on the x, y, and/or z axes. If you use a count-type placement before this, and define a range for one or more of the number providers, each of those duplicated placement attempts will be offset differently within that range.
+Moves the placement attempt position on the x, y, and/or z axes. If you use a
+count-type placement before this, and define a range for one or more of the
+number providers, each of those duplicated placement attempts will be offset
+differently within that range.
 
-##### height_range
+##### height\_range
 
 Determines the height this feature will try to spawn in. Accepts a constant, or
 other number providers like uniform or trapezoid. Whether using a constant or a
 number provider, each value must also be defined as “absolute” (this exact Y
-level), “above_bottom” (this many blocks above the lowest Y level of this
-dimension) or “below_top” (this many blocks below the highest Y level of this
+level), “above\_bottom” (this many blocks above the lowest Y level of this
+dimension) or “below\_top” (this many blocks below the highest Y level of this
 dimension, always a positive number). This allows some flexibility for
 situations such as if the height of the dimension may change or is unknown.
 
 ##### heightmap
 
-Accepts one of a few different heightmaps, including MOTION_BLOCKING,
-OCEAN_FLOOR, and WORLD_SURFACE_WG. This causes the feature to attempt to spawn
-at the highest block in the chosen X and Z coordinate, according to the selected
-heightmap. Unsurprisingly, this can cause undesired behavior if the dimension
-has a roof, like the Nether.
+Accepts one of a few different heightmaps, including MOTION\_BLOCKING,
+OCEAN\_FLOOR, and WORLD\_SURFACE\_WG. This causes the feature to attempt to
+spawn at the highest block in the chosen X and Z coordinate, according to the
+selected heightmap. Unsurprisingly, this can cause undesired behavior if the
+dimension has a roof, like the Nether.
 
 ##### biome
 
 Doesn’t have any other fields. Ensures that this feature won’t be allowed to
 spawn if the spawn attempt would be inside a biome that does not contain this
-placed_feature in its listed features. Without it, if a chunk contains two
+placed\_feature in its listed features. Without it, if a chunk contains two
 biomes, the feature would be allowed to “bleed” into the neighboring biome, even
 if it doesn’t belong there, as long as all other conditions are met (for
 example, a Desert’s Cactus feature spawning in an adjacent Beach biome).
 
-##### block_predicate_filter
+##### block\_predicate\_filter
 
 Can be used to apply one or more conditions based on nearby blocks, including
 the block that has been selected for the spawn attempt. This can include details
 like if the block below is solid or in a block tag, whether it has a sturdy
 face, or is a valid location for a sapling or mushroom to be placed.
 
-One of the most important things to keep in mind when creating placed_features
+One of the most important things to keep in mind when creating placed\_features
 in particular is performance. More than anything else in worldgen, the
-placed_features are going to have the greatest impact on the speed of your chunk
-generation. Features that have a high count, or hyper-specific
-block_predicate_filters, can cause chunks to load more slowly. Similarly,
+placed\_features are going to have the greatest impact on the speed of your
+chunk generation. Features that have a high count, or hyper-specific
+block\_predicate\_filters, can cause chunks to load more slowly. Similarly,
 including a height range for a feature that includes a lot of space that the
 feature can’t spawn in can impact this chunk generation, as all of those failed
 spawn attempts still have to be calculated.

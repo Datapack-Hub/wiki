@@ -6,34 +6,54 @@ description:
 ---
 
 <script lang="ts">
-import IconArrowRight from '~icons/tabler/arrow-right';
-import IconArrowUpRight from '~icons/tabler/arrow-up-right';
-import IconBrandGithub from '~icons/tabler/brand-github';
-import IconPencil from '~icons/tabler/pencil';
-import IconShieldCheck from '~icons/tabler/shield-check';
-import IconUsers from '~icons/tabler/users';
+  import IconArrowRight from "~icons/tabler/arrow-right";
+  import IconArrowUpRight from "~icons/tabler/arrow-up-right";
+  import IconBrandGithub from "~icons/tabler/brand-github";
+  import IconPencil from "~icons/tabler/pencil";
+  import IconShieldCheck from "~icons/tabler/shield-check";
+  import IconUsers from "~icons/tabler/users";
 
-const administrators = [
-  { name: 'Silabear', href: 'https://silabear.carrd.co' },
-  { name: 'Cobblestone', href: 'https://madefrom.rocks' },
-  { name: 'Aandeel', href: 'https://x.com/aandeel_' },
-];
+  const administrators = [
+    { name: "Silabear", href: "https://silabear.carrd.co" },
+    { name: "Cobblestone", href: "https://madefrom.rocks" },
+    { name: "Aandeel", href: "https://x.com/aandeel_" },
+  ];
 
-const editors = [
-  { name: 'Gears', href: 'https://gearsdatapacks.github.io/' },
-];
+  const editors = [
+    { name: "Gears", href: "https://gearsdatapacks.github.io/" },
+  ];
 
-const contributors = [
-  { name: 'Diamond' },
-  { name: 'HeDeAn' },
-  { name: 'SuperAnt_' },
-  { name: 'SwitchedCube' },
-  { name: 'Kraggle09' },
-  { name: 'Amandin' },
-  { name: 'Subzeroditto' },
-  { name: 'TheBlackSwitch' },
-  { name: 'Ericristian_bros' },
-];
+  const contributors = [
+    { name: "Diamond" },
+    { name: "HeDeAn" },
+    { name: "FoxedDev" },
+    { name: "SuperAnt_" },
+    { name: "SwitchedCube" },
+    { name: "PilkeySEK" },
+    { name: "BigChicken" },
+    { name: "Kraggle09" },
+    { name: "InfinityI" },
+    { name: "PuckiSilver" },
+    { name: "Amandin" },
+    { name: "SnaveSutit" },
+    { name: "Flyrr" },
+    { name: "Kanokarob" },
+    { name: "PlasmaFrog385" },
+    { name: "Dexterity" },
+    { name: "Hatchibombotar" },
+    { name: "LuGiHu" },
+    { name: "Indigo" },
+    { name: "Blryface" },
+    { name: "JustJabka" },
+    { name: "JasonBenfrin" },
+    { name: "Kedor" },
+    { name: "Boid" },
+    { name: "Bluffcon" },
+    { name: "Pennrose" },
+    { name: "Subzeroditto" },
+    { name: "TheBlackSwitch" },
+    { name: "Ericristian_bros" },
+  ];
 </script>
 
 <div class="credits-page not-prose">
@@ -69,13 +89,13 @@ const contributors = [
         </dd>
       </div>
     </dl>
+
   </header>
 
   <div class="credits-role-grid">
     <section
       class="credits-group credits-group--administrators"
-      aria-labelledby="credits-administrators"
-    >
+      aria-labelledby="credits-administrators">
       <header class="credits-group__header">
         <span class="credits-group__icon">
           <IconShieldCheck aria-hidden="true" />
@@ -103,8 +123,7 @@ const contributors = [
 
     <section
       class="credits-group credits-group--editors"
-      aria-labelledby="credits-editors"
-    >
+      aria-labelledby="credits-editors">
       <header class="credits-group__header">
         <span class="credits-group__icon">
           <IconPencil aria-hidden="true" />
@@ -131,8 +150,7 @@ const contributors = [
 
     <section
       class="credits-group credits-group--contributors"
-      aria-labelledby="credits-contributors"
-    >
+      aria-labelledby="credits-contributors">
       <header class="credits-group__header">
         <span class="credits-group__icon">
           <IconUsers aria-hidden="true" />
@@ -143,8 +161,8 @@ const contributors = [
         </div>
       </header>
       <p class="credits-group__description">
-        These community members have written or edited pages across the wiki
-        and guides.
+        These community members have written or edited pages across the wiki and
+        guides.
       </p>
       <ul class="credits-members credits-members--contributors">
         {#each contributors as member}
@@ -156,34 +174,32 @@ const contributors = [
         {/each}
       </ul>
     </section>
+
   </div>
 
   <section
     class="credits-contribute"
-    aria-labelledby="credits-contribute-title"
-  >
+    aria-labelledby="credits-contribute-title">
     <div class="credits-contribute__copy">
       <p class="credits-kicker">Join the list</p>
       <h2 id="credits-contribute-title">
         Leave the next page better than you found it.
       </h2>
       <p>
-        Fix a typo, improve an example, review a change, or write something
-        new. Use the <strong>Edit</strong> button on any page to get started,
-        and add your name here when you contribute.
+        Fix a typo, improve an example, review a change, or write something new.
+        Use the <strong>Edit</strong> button on any page to get started, and add
+        your name here when you contribute.
       </p>
     </div>
     <div class="credits-contribute__actions">
       <a
         class="credits-action credits-action--primary"
-        href="/contribute/formatting"
-      >
+        href="/contribute/formatting">
         Start contributing <IconArrowRight aria-hidden="true" />
       </a>
       <a
         class="credits-action credits-action--secondary"
-        href="https://github.com/Datapack-Hub/wiki/graphs/contributors"
-      >
+        href="https://github.com/Datapack-Hub/wiki/graphs/contributors">
         <IconBrandGithub aria-hidden="true" /> View GitHub contributors
       </a>
     </div>

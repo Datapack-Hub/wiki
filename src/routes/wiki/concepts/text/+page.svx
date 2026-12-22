@@ -41,7 +41,7 @@ such as NBT or scoreboard. Every object requires one of the following:
 - `score:{name:"<player>",objective:"<objective>"}`: The score of a player in an
   objective. In some cases, `name` can be set to `"*"`, which will access the
   score of the player viewing the text.
-- **NBT**: This will display the value of an NBT tag. If `nbt` is used in a text
+- _NBT_: This will display the value of an NBT tag. If `nbt` is used in a text
   component, then one of `storage`, `entity`, or `block` is also required. The
   following properties should be used:
   - `nbt:"<path>"`: The path to the NBT value. This is required - it should be a
@@ -64,7 +64,7 @@ such as NBT or scoreboard. Every object requires one of the following:
   example, `key.jump` would show the text `Space`, assuming the player has not
   changed the keybind).
 
-**Example**: This text component will display the value of the path
+_Example_: This text component will display the value of the path
 `ShopData.Name` in the NBT storage `minecraft:xyz`:
 
 ```json
@@ -73,7 +73,7 @@ such as NBT or scoreboard. Every object requires one of the following:
 
 ### Style properties
 
-The following properties can be used in a text component to change the **style**
+The following properties can be used in a text component to change the _style_
 of the text:
 
 - `color`: The colour of the text. This can be one of the 16 standard colours
@@ -86,7 +86,7 @@ of the text:
 - `obfuscated`: Whether the text is obfuscated. Obfuscated text applies a
   special glitch effect to the text. This can be `true` or `false`.
 
-**Example**: This text will be "Hello World", in red, bold, and strikethrough:
+_Example_: This text will be "Hello World", in red, bold, and strikethrough:
 
 ```json
 { "text": "Hello World", "color": "red", "bold": true, "strikethrough": true }
@@ -94,8 +94,8 @@ of the text:
 
 ### Interactivity properties
 
-The following properties can be used in a text component to add
-**interactivity** to the text:
+The following properties can be used in a text component to add _interactivity_
+to the text:
 
 - `insertion`: Can be used to specify text to be inserted into the chat when the
   text is shift-clicked. This should be a string value.
@@ -127,8 +127,8 @@ The following properties can be used in a text component to add
   - `value` or `uuid` + `id` or `id` + `components`: These fields should be
     added to `hover_event` alongside `action` depending on which action you use.
 
-**Example**: This text will be "Click me", in blue, and when clicked, it will
-run the command `/say Hello`:
+_Example_: This text will be "Click me", in blue, and when clicked, it will run
+the command `/say Hello`:
 
 ```json
 {

@@ -6,7 +6,7 @@ description:
   `data/<namespace>/function` folder. Functions can be called (ran) using the
   `function` command. (See [/function](/wiki/command/function) for more
   information)"
-version: 26.2
+version: 26.4.1
 ---
 
 # Functions
@@ -26,7 +26,7 @@ When a function is run, the commands within it are executed in order. If the
 `return` command is run, the function stops executing immediately and any
 commands after the return are ignored.
 
-Any line in a function which starts with a `#` is a **comment**, and the game
+Any line in a function which starts with a `#` is a _comment_, and the game
 ignores it. Any other line is interpreted as a command
 
 ### Example
@@ -57,12 +57,12 @@ In traditional programming, this is best represented as `someFunction(foo, bar)`
 In this example, we write a function that gives the player a number of diamonds
 using a macro.
 
-```mcfunction:macro.mcfunction
+```mcfunction title="macro.mcfunction"
 # When called, $(count) will be replaced with some number, producing a valid command
 $give @s diamond $(count)
 ```
 
-```mcfunction:give.mcfunction
+```mcfunction title="give.mcfunction"
 function example:macro {count: 7}
 
 # This also works

@@ -1,8 +1,8 @@
 <script lang="ts">
   // Page imports
-  import SidebarPage from "$lib/sidebar/navigation/SidebarPage.svelte";
-  import SidebarCategory from "$lib/sidebar/navigation/SidebarCategory.svelte";
-  import SidebarHeading from "$lib/sidebar/navigation/SidebarHeading.svelte";
+  import SidebarPage from "#lib/sidebar/navigation/SidebarPage.svelte";
+  import SidebarCategory from "#lib/sidebar/navigation/SidebarCategory.svelte";
+  import SidebarHeading from "#lib/sidebar/navigation/SidebarHeading.svelte";
 
   // Icon imports
   // https://tabler-icons.io

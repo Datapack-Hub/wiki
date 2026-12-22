@@ -1,13 +1,13 @@
 ---
 title: "Page Structure & Formatting"
 description:
-  "How to create, structure, format, illustrate, and add a Datapack Wiki page
-  to the site navigation."
+  "How to create, structure, format, illustrate, and add a Datapack Wiki page to
+  the site navigation."
 tags: contribution, writing, formatting, images
 ---
 
 <script lang="ts">
-  import { Highlight } from "$lib/reusables";
+  import { Highlight } from "#lib/reusables/index.ts";
 </script>
 
 # Page Structure & Formatting
@@ -15,8 +15,8 @@ tags: contribution, writing, formatting, images
 This guide explains how to structure a wiki page, add its metadata, include
 images and links, format its content, and place it in the sidebar.
 
-If you are new to Git or pull requests, read [Git Practices](/contribute/git-practices)
-alongside this page.
+If you are new to Git or pull requests, read
+[Git Practices](/contribute/git-practices) alongside this page.
 
 :::note
 
@@ -30,13 +30,13 @@ amount of MDsveX syntax are enough for almost all contributions.
 Every page is a `+page.svx` file inside `src/routes`. Its folders become the
 page's URL:
 
-| Page type   | File                                                      | URL                            |
-| ----------- | --------------------------------------------------------- | ------------------------------ |
-| Wiki        | `src/routes/wiki/<category>/<page-slug>/+page.svx`        | `/wiki/<category>/<page-slug>` |
-| Guide       | `src/routes/guide/<category>/<page-slug>/+page.svx`       | `/guide/<category>/<page-slug>` |
+| Page type | File                                                | URL                             |
+| --------- | --------------------------------------------------- | ------------------------------- |
+| Wiki      | `src/routes/wiki/<category>/<page-slug>/+page.svx`  | `/wiki/<category>/<page-slug>`  |
+| Guide     | `src/routes/guide/<category>/<page-slug>/+page.svx` | `/guide/<category>/<page-slug>` |
 
-Use lowercase, descriptive, kebab-case folder names such as
-`custom-worldgen` or `installing-a-datapack`.
+Use lowercase, descriptive, kebab-case folder names such as `custom-worldgen` or
+`installing-a-datapack`.
 
 For example:
 
@@ -54,9 +54,9 @@ That file is served at `/guide/getting-started`.
 
 A page has three parts:
 
-1. **Frontmatter** containing metadata such as its title and description.
-2. **Content** written primarily in Markdown.
-3. **Optional components** for features Markdown cannot provide by itself.
+1. _Frontmatter_ containing metadata such as its title and description.
+2. _Content_ written primarily in Markdown.
+3. _Optional components_ for features Markdown cannot provide by itself.
 
 Use this as a starting point:
 
@@ -66,12 +66,12 @@ title: "Example Page"
 description:
   "A short, plain-language summary of what readers will learn on this page."
 tags: guide, example
-version: "26.2"
+version: "26.4.1"
 ---
 
 <script lang="ts">
   // Import only components used by this page.
-  import { Discord, Highlight } from "$lib/reusables";
+  import { Discord, Highlight } from "#lib/reusables/index.ts";
 </script>
 
 # Example Page
@@ -89,8 +89,8 @@ Frontmatter sits between the two `---` lines at the very top of the file.
 
 - `title` is required and is used in browser and search metadata.
 - `description` is required and should briefly explain what the page covers.
-- `version` is optional. Use the latest Minecraft Java version against which
-  the page was checked, and quote it as a string, such as `"26.2"`.
+- `version` is optional. Use the latest Minecraft Java version against which the
+  page was checked, and quote it as a string, such as `"26.4.1"`.
 - `tags` is optional. Write it as one comma-separated line, not a YAML list.
 
 The frontmatter title, page `# Heading`, and sidebar label should closely match.
@@ -135,9 +135,9 @@ Add another route folder when it helps avoid ambiguous names. For example:
 static/images/guides/smithing-trims/example-template.png
 ```
 
-Files inside `static` are served from the root of the website. The file above
-is therefore referenced as `/images/guides/smithing-trims/example-template.png`.
-Do not include `static` in the URL, use `../` paths, or link to a path on your
+Files inside `static` are served from the root of the website. The file above is
+therefore referenced as `/images/guides/smithing-trims/example-template.png`. Do
+not include `static` in the URL, use `../` paths, or link to a path on your
 computer.
 
 ### File Names and Formats
@@ -174,9 +174,9 @@ alt text (`![](...)`) only when an image is genuinely decorative.
 Import `ArticleImage` only when an image needs additional properties, such as a
 controlled width:
 
-```md
+```svelte
 <script lang="ts">
-  import ArticleImage from "$lib/reusables/ArticleImage.svelte";
+  import ArticleImage from "#lib/reusables/ArticleImage.svelte";
 </script>
 
 <ArticleImage
@@ -186,13 +186,13 @@ controlled width:
 />
 ```
 
-Omit `width` for normal screenshots so they can use the available article
-width. Do not set a fixed height; the shared component preserves the image's
-aspect ratio.
+Omit `width` for normal screenshots so they can use the available article width.
+Do not set a fixed height; the shared component preserves the image's aspect
+ratio.
 
 For genuine Minecraft pixel art, add pixelated rendering:
 
-```md
+```svelte
 <ArticleImage
   src="/images/guides/smithing-trims/example-template.png"
   alt="Grayscale example texture for a humanoid smithing trim"
@@ -218,14 +218,14 @@ src/lib/sidebar/tabs/pre-1_21_11/Guides.svelte
 ```
 
 Add a page to both version trees when it applies to both. If a feature only
-exists in the latest version, add it only to the latest tree. Contribution
-pages are shared and are added directly in `src/lib/sidebar/Sidebar.svelte`.
+exists in the latest version, add it only to the latest tree. Contribution pages
+are shared and are added directly in `src/lib/sidebar/Sidebar.svelte`.
 
 Import an icon from [Tabler Icons](https://tabler.io/icons), then add a
 `SidebarPage` to the appropriate category:
 
-```md
-import IconExample from "~icons/tabler/file-description";
+```svelte
+<!-- import IconExample from "~icons/tabler/file-description"; -->
 
 <SidebarCategory
   name="Concepts"
@@ -240,11 +240,11 @@ import IconExample from "~icons/tabler/file-description";
 </SidebarCategory>
 ```
 
-The category's `activePath` keeps it open while one of its pages is selected
-and highlights its icon when the sidebar is collapsed. It can be one route
-prefix or an array when a category contains unrelated routes:
+The category's `activePath` keeps it open while one of its pages is selected and
+highlights its icon when the sidebar is collapsed. It can be one route prefix or
+an array when a category contains unrelated routes:
 
-```md
+```svelte
 activePath={["/guide/installing-a-datapack", "/guide/choosing-a-server"]}
 ```
 
@@ -263,31 +263,31 @@ their first language.
 - Prefer active voice. For example, write “The command teleports the pig”
   instead of “The pig is teleported by the command.”
 - Explicitly name the subject instead of relying on vague words such as “it”.
-- Avoid words such as _obvious_, _simple_, _basic_, _easy_, and _just_ when
-  they could dismiss a reader's difficulty.
+- Avoid words such as _obvious_, _simple_, _basic_, _easy_, and _just_ when they
+  could dismiss a reader's difficulty.
 - Use the [Oxford comma](https://simple.wikipedia.org/wiki/Serial_comma).
 - Check spelling and grammar before submitting the page.
 
-Use bold and italics sparingly. Put commands, identifiers, file paths, and
-short code values in inline code. Use tables only for genuinely tabular data.
+Use bold and italics sparingly. Put commands, identifiers, file paths, and short
+code values in inline code. Use tables only for genuinely tabular data.
 
 ## Formatting Reference
 
-The site uses MDsveX, which combines Markdown with Svelte components. Most
-pages need only the following features.
+The site uses MDsveX, which combines Markdown with Svelte components. Most pages
+need only the following features.
 
 ### Admonitions
 
 Use an admonition for supporting information that should stand apart from the
 main explanation. Available types are `note`, `tip`, `warning`, and `info`.
 
-````md
-:::info
+```md
+:::note
 
 Supporting information goes here.
 
 :::
-````
+```
 
 Do not use an admonition for every paragraph; it should remain a meaningful
 visual interruption.
@@ -298,7 +298,7 @@ Fenced code blocks support syntax highlighting for `mcfunction`, `json`, `md`,
 and `javascript`. Add a filename after the language to give the block a title:
 
 ````md
-```json:pack.mcmeta
+```json pack.mcmeta
 {
   "pack": {
     "pack_format": 107.1,
@@ -311,6 +311,47 @@ and `javascript`. Add a filename after the language to give the block a title:
 Use an unlabelled code fence if the language is not supported. Keep examples
 focused and explain the important lines in the surrounding text.
 
+You can also use transformer syntax such as `// [!code highlight]` to highlight
+lines of code:
+
+````md
+```mcfunction title="example.mcfunction"
+execute as @a run say hello world # [!code highlight]
+```
+````
+
+:::note
+Use the comment syntax of the language when using transformers, for example,
+mcfunction's would be `# [!code highlight]`
+:::
+
+Optionally, you can also use the "meta syntax" by adding curly braces and a list
+of ranges of lines to highlight:
+
+````md
+```mcfunction title="example.mcfunction" {1,3-4}
+execute as @a run say 1
+execute as @a run say 2 # this line would NOT be highlighted
+execute as @a run say 3
+execute as @a run say 4
+```
+````
+
+Or highlight every word with `[!code word:<word here>]`
+
+````md
+```mcfunction title="example.mcfunction"
+# [!code word:run]
+execute as @a run say 1
+execute as @a run say 2 # this line would NOT be highlighted
+execute as @a run say 3
+execute as @a run say 4
+```
+````
+
+Other transformers that are included with this repo include: `[!code focus]`
+(blurs lines not listed as focus)
+
 ### Highlighted Text
 
 The `Highlight` component can associate a short label with a colour when the
@@ -318,9 +359,9 @@ colour itself carries meaning:
 
 <Highlight color="#DC2626">Website</Highlight>
 
-```md
+```svelte
 <script lang="ts">
-  import { Highlight } from "$lib/reusables";
+  import { Highlight } from "#lib/reusables/index.ts";
 </script>
 
 <Highlight color="#DC2626">Website</Highlight>
@@ -336,7 +377,7 @@ For standard command notation, follow the examples on the
 Check the page in the site, including at a narrow screen width, then run:
 
 ```
-npx prettier --write path/to/changed/files
+npm run format
 git diff --check
 npm run check
 npm run build

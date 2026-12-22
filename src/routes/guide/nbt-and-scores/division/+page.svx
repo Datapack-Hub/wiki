@@ -1,10 +1,17 @@
 ---
 title: Floating Point Division
 description: Learn how to divide numbers in Minecraft which have decimal points.
-version: 26.2
+version: 26.4.1
 ---
 
 # Division with floating points
+
+:::warning
+As of 26.3, this guide is largely irrelevant for most cases, as the addition of
+`/compute` allows developers to use floating points directly. However, we
+understand that there is still a use case in older packs and that division with
+scoreboards may still be used for whatever reason.
+:::
 
 Typically, we can use `scoreboard players operation` to divide two numbers in
 Minecraft. However, this command will only output an integer. If the result of

@@ -4,7 +4,7 @@ description:
   "Target Selectors are used as an argument in commands to select entities and
   players in the world. We use target selectors to find players or mobs and do
   things to them."
-version: 26.2
+version: 26.4.1
 ---
 
 # Target Selectors
@@ -18,7 +18,7 @@ All target selectors start with an `@` symbol, followed by a base selector (see
 the table below), and optionally any other criteria which will narrow down the
 selection further.
 
-**Example:** `tellraw @a[distance=..10] "You're within 10 blocks of me"`. The
+_Example:_ `tellraw @a[distance=..10] "You're within 10 blocks of me"`. The
 target selector is `@a[distance=..10]`, and tells the game to only send the
 message to players within 10 blocks.
 
@@ -26,14 +26,14 @@ message to players within 10 blocks.
 
 In Java Edition, there are 6 base target selectors:
 
-| Target Selector | Description                                                                                                                                                                |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| @**e**          | **All Entities** - By itself, this selector will select every single entity which is currently loaded in the world                                                         |
-| @**s**          | **This Entity** - This selector will select the entity which is currently running the command. For example, if I run a command as @s, then it will run the commands as me. |
-| @**a**          | **All Players** - This selects all currently online players. (All players are always loaded in the world).                                                                 |
-| @**r**          | **Random Player** - This selects one random player.                                                                                                                        |
-| @**p**          | **Nearest Player** - This selects the nearest player to the position this command is ran from.                                                                             |
-| @**n**          | **Nearest Entity** - This selects the nearest entity (player or non-player) to the position this command is ran from.                                                      |
+| Target Selector | Description                                                                                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| @_e_            | _All Entities_ - By itself, this selector will select every single entity which is currently loaded in the world                                                         |
+| @_s_            | _This Entity_ - This selector will select the entity which is currently running the command. For example, if I run a command as @s, then it will run the commands as me. |
+| @_a_            | _All Players_ - This selects all currently online players. (All players are always loaded in the world).                                                                 |
+| @_r_            | _Random Player_ - This selects one random player.                                                                                                                        |
+| @_p_            | _Nearest Player_ - This selects the nearest player to the position this command is ran from.                                                                             |
+| @_n_            | _Nearest Entity_ - This selects the nearest entity (player or non-player) to the position this command is ran from.                                                      |
 
 :::warning
 
@@ -50,21 +50,21 @@ selector arguments are contained within square brackets after the base selector
 (`@e[...]`) and are written as
 `[<argument_name>:<argument_value>,<argument_name>=<argument_value>,...]`
 
-**Example**: In our previous example (`@a[distance=..10]`), we use the argument
+_Example_: In our previous example (`@a[distance=..10]`), we use the argument
 `distance=..10` to specify that we only want to target entities which are less
 than 10 blocks away.
 
-:::tip
+:::note
 
 Most target selectors can be inverted by using =! meaning it will only select
-entities who do not match the argument. (E.g. @e[type=!minecraft:creeper] will
+entities who do not match the argument. (E.g. @e\[type=!minecraft:creeper\] will
 select every entity that is NOT a creeper)
 
 :::
 
 | Argument           | Example                                                    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ------------------ | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`             | `@e[type=minecraft:pig]`                                   | Filters to only include entities of a certain type or entity_type tag. Valid with `@e`, `@s` and `@n`. `type` can be any entity ID or entity_type tag.                                                                                                                                                                                                                                                                                                                                        |
+| `type`             | `@e[type=minecraft:pig]`                                   | Filters to only include entities of a certain type or entity\_type tag. Valid with `@e`, `@s` and `@n`. `type` can be any entity ID or entity\_type tag.                                                                                                                                                                                                                                                                                                                                      |
 | `name`             | `@e[name=Aron]`                                            | Filters to include entities with a specific name. `name` is a string - it cannot be JSON text.                                                                                                                                                                                                                                                                                                                                                                                                |
 | `distance`         | `@e[distance=6]`                                           | Filters to include entities within a certain distance or range. `..` is used to represent "greater/less than" operations - for example, `..6` means less than 6 and, `8..` means more than 8.                                                                                                                                                                                                                                                                                                 |
 | `nbt`              | `@a[nbt={SelectedItem:{id:"minecraft:stone"}}]`            | Filters to include entities with specific [NBT data](/wiki/nbt-scoreboards/nbt). NBT data will be partially matched - as long as the specified data exists on the entity, it doesn't matter what other data it has.                                                                                                                                                                                                                                                                           |
@@ -84,12 +84,12 @@ More information about the arguments:
 ### `type` argument
 
 The `type=<entity_type>` argument will filter the selection to only include
-entities of a certain type, or those in an entity_type tag.
+entities of a certain type, or those in an entity\_type tag.
 
-`<entity_type>` must be a valid entity ID or entity_type tag ID. This argument
+`<entity_type>` must be a valid entity ID or entity\_type tag ID. This argument
 can only be used with `@e`, `@s` or `@n`.
 
-**Examples**:
+_Examples_:
 
 - `@e[type=minecraft:pig]`: Selects all pigs
 - `@e[type=#minecraft:aquatic]`: Selects all aquatic animals
@@ -103,12 +103,12 @@ entities who have a specific name.
 `name=Freddie` would still match a styled name like
 `{"text":"Freddie","color":"blue"}` or similar.
 
-**Examples**:
+_Examples_:
 
 - `@e[name=Aaron]`: Selects all entities named `Aaron`
 - `@e[name="Aaron Aaronson"]`: Selects entities named `Aaron Aaronson`
 
-:::tip
+:::note
 
 Note that names with more than one word need to be surrounded by quotes.
 
@@ -122,7 +122,7 @@ include entities who are within a distance range.
 `<value_or_range>` can either be a value (such as `7`) or a range (such as `..8`
 or `21..`)
 
-**Examples**:
+_Examples_:
 
 - `@e[distance=6]`: Selects all entities which are exactly 6 blocks away from
   the execution position.
@@ -141,7 +141,7 @@ which have or do not have specific NBT data.
 `<object>` is an [NBT compound](/wiki/nbt-scoreboards/nbt). The entity must
 match everything within the compound.
 
-**Examples**:
+_Examples_:
 
 - `@a[nbt={SelectedItem:{id:"minecraft:stone"}}]`: Selects all players who are
   holding stone
@@ -163,7 +163,7 @@ it will select and will select entities based on the priority defined in
 
 `<value>` can be any integer.
 
-**Examples**:
+_Examples_:
 
 - `@e[limit=1,sort=nearest]`: Selects the nearest entity to the position of
   execution
@@ -179,7 +179,7 @@ used alongside other arguments to specify a starting position to work from.
 This argument(s) will affect the arguments `distance`, `dx`/`dy`/`dz` and
 `sort`/`limit`.
 
-**Examples**:
+_Examples_:
 
 - `@e[x=10,y=9,z=-5,distance=..5]`: Selects all entities less than 5 blocks away
   from the position `X=10/Y=9/Z=-5`
@@ -195,20 +195,20 @@ Any entity fully or partially inside the cuboid will be selected.
 You can mix and match `dx`, `dy`, and `dz` however you want. To create the
 cuboid at least 1 of the three has to be there.
 
-:::info
+:::note
 
 The generated cuboid does not snap to the block grid
 
 :::
 
-:::info
+:::note
 
 The base cuboid that gets generated with dx/dz/dz=0 will always stretch from the
 command origin to positive x/y/z
 
 :::
 
-**Examples**:
+_Examples_:
 
 - `@e[x=10,y=13,z=87,dx=10,dy=20,dz=5]`: Selects any entities if any part of
   their hit box is within the cuboid `w=11,h=21,l=6` starting from the position
@@ -225,7 +225,7 @@ Entities do not naturally have tags - these are separate from `entity_type` tags
 such as that used in the `type` argument. Instead, these select entities based
 on the [tags](/wiki/files/tags) added with the `/tag` command or `Tags[]` NBT.
 
-**Examples**:
+_Examples_:
 
 - `@a[tag=CustomTag]`: Selects all players with the tag `CustomTag`
 - `@e[tag=!ignore]`: Selects all entities which do not have the `ignore` tag.
@@ -238,7 +238,7 @@ more than once, however you can duplicate negated team arguments (`team=!`).
 
 `<team_name>` is any tag string (no spaces).
 
-**Examples**:
+_Examples_:
 
 - `@a[team=red]`: Selects all players in the `red` team
 - `@e[team=Bears]`: Selects all entities in the `Bears` team
@@ -252,7 +252,7 @@ their value on a scoreboard.
 `<objective>` is a scoreboard objective which must exist already. `<value>` can
 be either an integer or a range.
 
-**Examples**:
+_Examples_:
 
 - `@e[scores={foo=10}]`: Selects all entities with a score of exactly `10` on
   the `foo` scoreboard.
@@ -266,7 +266,7 @@ be either an integer or a range.
 The `predicate=<predicate>` argument will select entities based on whether they
 pass a predicate check. `<predicate>` is a predicate ID.
 
-**Examples**:
+_Examples_:
 
 - `@e[predicate=namespace:my_predicate]`: Selects all entities who pass the
   predicate in `data/namespace/predicates/my_predicate`.
@@ -278,7 +278,7 @@ pass a predicate check. `<predicate>` is a predicate ID.
 The `gamemode=(survival|creative|adventure|spectator)` argument will select
 players who are in a specific game mode.
 
-**Examples**:
+_Examples_:
 
 - `@a[gamemode=creative]`: Selects all players in creative mode
 
@@ -288,7 +288,7 @@ The `advancements={<advancement_name>=(true/false)}` argument will select
 players based on whether they've unlocked an advancement. `<advancement_name>`
 is an advancement ID.
 
-**Examples**:
+_Examples_:
 
 - `@a[advancements={minecraft:story/follow_ender_eye=true}]`: Selects all
   players who have unlocked the `follow_ender_eye` advancement.
@@ -301,7 +301,7 @@ The `advancements={<advancement_name>=(true/false)}` argument will select
 players based on whether they've unlocked an advancement. `<advancement_name>`
 is an advancement ID.
 
-**Examples**:
+_Examples_:
 
 - `@a[advancements={minecraft:story/follow_ender_eye=true}]`: Selects all
   players who have unlocked the `follow_ender_eye` advancement.
@@ -315,7 +315,7 @@ The `level=<value>` argument selects players based on their current XP level
 
 `<value>` can be an integer or range.
 
-**Examples**:
+_Examples_:
 
 - `@a[level=10]`: Selects all players who have an XP level of exactly 10.
 - `@a[level=4..]`: Selects all players who have an XP level of 4 or more.
@@ -327,7 +327,7 @@ rotation (pitch).
 
 `<value>` can be a floating point value or float range from -90 to 90
 
-**Examples**:
+_Examples_:
 
 - `@a[x_rotation=0..90]`: Selects all players who are looking below the horizon
   or directly at the horizon.
@@ -340,7 +340,7 @@ rotation (yaw).
 
 `<value>` can be a floating point value or float range from -180 to 180
 
-**Examples**:
+_Examples_:
 
 - `@a[y_rotation=-180]`: Selects all players who are facing exactly due north.
 - `@a[y_rotation=-180..-90]`: Selects all players who are looking between north

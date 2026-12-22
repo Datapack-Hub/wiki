@@ -3,7 +3,7 @@ title: Creating Custom Item Models and Textures
 description:
   "Learn how to make custom item models and textures with Minecraft Java
   resource packs"
-version: 26.2
+version: 26.4.1
 ---
 
 # Creating Custom Item Models and Textures
@@ -15,10 +15,10 @@ goes over
 
 :::warning
 
-Before Minecraft version 1.21.4, `CustomModelData` was used to change the look of
-items. The addition of `item_model` in Minecraft version 1.21.4 made it easier to modify
-and ensure compatibility with other resource packs. Item Models use a **completely different method**
-compared to Custom Model Data.
+Before Minecraft version 1.21.4, `CustomModelData` was used to change the look
+of items. The addition of `item_model` in Minecraft version 1.21.4 made it
+easier to modify and ensure compatibility with other resource packs. Item Models
+use a _completely different method_ compared to Custom Model Data.
 
 :::
 
@@ -33,7 +33,7 @@ For that, create an empty folder in your `minecraft/resourcepacks` directory.
 Create a new file in that folder called `pack.mcmeta` and add the following
 text:
 
-```json:minecraft/resourcepacks/my_pack/pack.mcmeta
+```json title="minecraft/resourcepacks/my_pack/pack.mcmeta"
 {
   "pack": {
     "pack_format": 88,
@@ -43,8 +43,8 @@ text:
 ```
 
 Add a new folder named `assets`, and a folder inside with the name of your
-**namespace**. This should be the name of your resource pack, in small letters
-and with underscores (**\_**) as spaces.
+_namespace_. This should be the name of your resource pack, in small letters and
+with underscores (_\__) as spaces.
 
 Now to the fun part.
 
@@ -54,9 +54,9 @@ You will now have to decide it you want a simple,
 [2d item](#adding-custom-2d-items) (like for example a Totem of Undying) or a
 custom [3d model](#adding-custom-3d-models).
 
-### Adding custom **2d** items
+### Adding custom _2d_ items
 
-To add a custom texture, make sure it's a **png** and place it in the
+To add a custom texture, make sure it's a _png_ and place it in the
 `assets/namespace/textures/item` directory. You can give it any name, but it
 makes sense to keep it lowercase and without spaces. Your texture will also have
 to have a 16x16 size.
@@ -65,7 +65,7 @@ Now, you will add the default Minecraft model for 2-dimensional items to your
 custom item. To do that, create a file in
 `assets/namespace/models/item/your_item.json` with the following contents:
 
-```json:assets/namespace/models/item/your_item.json
+```json title="assets/namespace/models/item/your_item.json"
 {
   "parent": "item/generated",
   "textures": {
@@ -87,21 +87,30 @@ model as a `Block/Item model`.
 When you have your model and texture file, you will have to place your model in
 the `assets/namespace/models/item/your_model.json` folder and your texture in
 `assets/namespace/textures/item/your_item.json`. You can use any name, but it
-makes sense to keep it lowercase and with underscores (**\_**) instead of
-spaces.
+makes sense to keep it lowercase and with underscores (_\__) instead of spaces.
 
 - Textures
 
 Your model file will now probably look like this:
 
-![JSON of the model file](/images/guides/models/model-file-json.png)
+```json title="assets/namespace/models/item/your_model.json"
+{
+  "format_version":"1.21.11",
+  "credit":"Made with Blockbench",
+  "texture_size": [16, 16],
+  "textures": {
+    "0": "texture", // [!code highlight]
+    "particle": "texture" // [!code highlight]
+  }
+}
+```
 
 Replace all the values inside the `textures` bracket with
 `namespace:item/your_texture`.
 
 :::warning
 
-Do **not** add `.png`!
+Do _not_ add `.png`!
 
 :::
 
@@ -110,7 +119,7 @@ Do **not** add `.png`!
 Next, you'll have to make the item available in Minecraft. To do this, you
 create this file in `assets/namespace/items/your_item.json`:
 
-```json:assets/namespace/items/your_item.json
+```json title="assets/namespace/items/your_item.json"
 {
   "model": {
     "type": "minecraft:model",
@@ -127,7 +136,7 @@ You can now add your texture to any item using this command:
 /give @s <any_item> [item_model="namespace:your_item"]
 ```
 
-:::info
+:::tip
 
 This command can also be used to change the texture of any item to another
 vanilla item texture without a resource pack nor a data pack using a command
@@ -141,8 +150,8 @@ like this:
 
 ## Spawning the items as entities in-game
 
-You can spawn your created models in-game using an entity called an **Item
-Display**. An item display does what the name suggests: It displays items. And
+You can spawn your created models in-game using an entity called an _Item
+Display_. An item display does what the name suggests: It displays items. And
 since you can change the model and texture of an item, you can also change them
 on an item display. You can spawn an item displays with your custom
 model/texture like this:
@@ -151,6 +160,8 @@ model/texture like this:
 /summon item_display ~ ~ ~ {item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"namespace:your_item"}}}
 ```
 
-:::info In Minecraft: Java Edition, there is no good or simple way to animate
-your models. The best you can do is using multiple item displays and teleporting
-them/changing their `transformation` data. :::
+:::note
+In Minecraft: Java Edition, there is no good or simple way to animate your
+models. The best you can do is using multiple item displays and teleporting
+them/changing their `transformation` data.
+:::
