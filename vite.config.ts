@@ -20,8 +20,8 @@ import {
 } from "@shikijs/transformers";
 
 const highlighter = await createHighlighter({
-  langs: ["json", "md", "javascript", "svelte", mcfunction],
-  themes: [theme, "vitesse-light"],
+  langs: ["json", "md", "javascript", "svelte", mcfunction as any],
+  themes: [theme as any, "vitesse-light"],
 });
 
 export default defineConfig({
