@@ -7,29 +7,30 @@ version: 26.2
 # List of breaking changes
 
 This is a list of breaking changes to datapacks. Resource-pack changes are
-included when they affect a pack's format or data files. Special thanks to [Conure's How To
-Upgrade Your Datapacks Series](https://www.youtube.com/playlist?list=PLgbPk8f9bw9rtYmnIpcd0__q9cjVqmx1l),
-[Misode's Technical Changelog](https://misode.github.io/changelog/) and the
-[Minecraft Wiki](https://minecraft.wiki/) for the source of earlier sections.
+included when they affect a pack's format or data files. Special thanks to
+[Conure's How To
+Upgrade Your Datapacks Series](https://www.youtube.com/playlist?list=PLgbPk8f9bw9rtYmnIpcd0__q9cjVqmx1l), [Misode's Technical Changelog](https://misode.github.io/changelog/)
+and the [Minecraft Wiki](https://minecraft.wiki/) for the source of earlier
+sections.
 
 ## 26.2
 
 The data pack format is now `107.1`, and the resource pack format is now `88.0`.
 
-**Commands**
+_Commands_
 
 - Team colour arguments for `/team modify <team> color` and
-  `/waypoint modify <waypoint> color` now accept only lowercase names with underscores, such as
-  `dark_purple`.
+  `/waypoint modify <waypoint> color` now accept only lowercase names with
+  underscores, such as `dark_purple`.
 - `/execute on owner` now treats Vexes as owned by their Evoker.
 
-**Entity and block entity data**
+_Entity and block entity data_
 
 - The `HurtByTimestamp` tag was removed from living entities. Use
   `ticks_since_last_hurt_by_mob` instead.
 - The `minecraft:bed` block entity was removed.
 
-**Entity predicates**
+_Entity predicates_
 
 - Predicate keys now use namespaced IDs. The `type` field was renamed to
   `minecraft:entity_type`.
@@ -40,18 +41,18 @@ The data pack format is now `107.1`, and the resource pack format is now `88.0`.
   Magma Cubes and Sulfur Cubes.
 - Unknown predicate components are now rejected instead of ignored.
 
-**World generation**
+_World generation_
 
 - The configured feature types `pointed_dripstone` and `dripstone_cluster` were
   renamed to `speleothem` and `speleothem_cluster`; their related fields were
   renamed as well.
-- `minecraft:weird_scaled_sampler` was removed. Use
-  `minecraft:interval_select` instead.
+- `minecraft:weird_scaled_sampler` was removed. Use `minecraft:interval_select`
+  instead.
 - `minecraft:multiface_growth` now requires its `block` field.
 - `large_dripstone.column_radius` is limited to 16 instead of 19.
 - The `#concrete_powder` block tag was renamed to `#concrete_powders`.
 
-**Resource packs**
+_Resource packs_
 
 - Beds, signs, and hanging signs now use block models instead of built-in entity
   models. The `minecraft:beds` and `minecraft:signs` texture atlases were
@@ -59,75 +60,138 @@ The data pack format is now `107.1`, and the resource pack format is now `88.0`.
 
 ## [26.1](https://minecraft.wiki/w/Java_Edition_26.1)
 
-**Other**
-- The default value of the `rotation` property on banners and signs has been changed from `0` to `8`.
-  - To fix this, just add a `[rotation=0]`.
-- The `villager.*` slots have been removed. You can now access them using `mob.inventory.*`.
-- The field `ignore_fall_damage_from_current_explosion` field on players has been removed.
-- The `minecraft:post_piercing_attack` no longer requires the player to have 7+ hunger to work. If you want it to retain its previous functionality, you must now add a predicate testing for the player's hunger.
-- A new required field `has_ender_dragon_fight` has been added to Dimension Type files.
+_Other_
 
-**Time**
+- The default value of the `rotation` property on banners and signs has been
+  changed from `0` to `8`.
+  - To fix this, just add a `[rotation=0]`.
+- The `villager.*` slots have been removed. You can now access them using
+  `mob.inventory.*`.
+- The field `ignore_fall_damage_from_current_explosion` field on players has
+  been removed.
+- The `minecraft:post_piercing_attack` no longer requires the player to have 7+
+  hunger to work. If you want it to retain its previous functionality, you must
+  now add a predicate testing for the player's hunger.
+- A new required field `has_ender_dragon_fight` has been added to Dimension Type
+  files.
+
+_Time_
+
 - There have been multiple changes to the `/time`.
-  - The `time` command now affects time per dimension, as there is now no universal time for all dimensions. Previously, it affected the time of the overworld, no matter where it was ran from.
-    - To fix this, add `of minecraft:overworld` to all `time` commands. (e.g. `/time of minecraft:overworld set 1500`). This only applies if the command is not being run from the overworld.
-  - `/time (of minecraft:overworld) set <day|night|noon|midnight>` now advanced the time to the next day/night/moon/midnight, instead of setting it to a constant value (e.g. 18000 was previous midnight)
+  - The `time` command now affects time per dimension, as there is now no
+    universal time for all dimensions. Previously, it affected the time of the
+    overworld, no matter where it was ran from.
+    - To fix this, add `of minecraft:overworld` to all `time` commands. (e.g.
+      `/time of minecraft:overworld set 1500`). This only applies if the command
+      is not being run from the overworld.
+  - `/time (of minecraft:overworld) set <day|night|noon|midnight>` now advanced
+    the time to the next day/night/moon/midnight, instead of setting it to a
+    constant value (e.g. 18000 was previous midnight)
   - `/time query daytime` is now `/time query minecraft:day`
   - `/time query day` is now `/time query minecraft:day repetition`
-- A new field `default_clock` has been added to Dimension Type files, and while it isn't required, omitting it will result in there being no time in that dimension.
-  - You can just set `default_clock` to `minecraft:overworld` to restore its previous behaviour.
-- The `time_check` predicate condition, [Timelines](https://minecraft.wiki/w/Timeline) and `time_of_day` [Game Test environments](https://minecraft.wiki/w/GameTest#Test_environment) now have a required field `clock`.
-  - You can just set `clock` to `minecraft:overworld` to restore its previous behaviour.
+- A new field `default_clock` has been added to Dimension Type files, and while
+  it isn't required, omitting it will result in there being no time in that
+  dimension.
+  - You can just set `default_clock` to `minecraft:overworld` to restore its
+    previous behaviour.
+- The `time_check` predicate condition,
+  [Timelines](https://minecraft.wiki/w/Timeline) and `time_of_day`
+  [Game Test environments](https://minecraft.wiki/w/GameTest#Test_environment)
+  now have a required field `clock`.
+  - You can just set `clock` to `minecraft:overworld` to restore its previous
+    behaviour.
 
-**Mob Variations**
-- For cats, chickens, cows and pigs, a new field `baby_asset_id` is now required.
-- For wolfs, a new field `baby_asset` is now required. It has the same format as the `asset` field.
-- Wolf sound variants in `wolf_sound_variant` have been moved into a new field `adult_sounds`, as a new field `baby_sounds` was added.
+_Mob Variations_
 
-**Worldgen**
-- Several [worldgen features](/wiki/worldgen/custom-worldgen#features) have been renamed and are now configurable
+- For cats, chickens, cows and pigs, a new field `baby_asset_id` is now
+  required.
+- For wolfs, a new field `baby_asset` is now required. It has the same format as
+  the `asset` field.
+- Wolf sound variants in `wolf_sound_variant` have been moved into a new field
+  `adult_sounds`, as a new field `baby_sounds` was added.
+
+_Worldgen_
+
+- Several [worldgen features](/wiki/worldgen/custom-worldgen#features) have been
+  renamed and are now configurable
   - The `forest_rock` configured feature has been renamed to `block_blob`.
     - Has a new required block predicate field `can_place_on`.
   - The `ice_spike` configured feature has been renamed to `spike`.
     - Has new required block state provider field `state`.
     - Has new required block predicate fields `can_place_on` and `can_replace`.
-  - The `huge_red_mushroom` and `huge_brown_mushroom` configured features have a new required block predicate field `can_place_on`.
-  - In the `tree` feature the `force_dirt` and `dirt_provider` parameters were replaced with a `below_trunk_provider` rule-based block state provider.
-  - The `state_provider` under the `disk` feature is now a block state provider. This means you must add a `"type": "minecraft:rule_based_state_provider"` to it. 
-  - Features spawned from Bone Meal are no longer restricted to the flower feature type, and instead controlled by the `#can_spawn_from_bone_meal` configured feature tag.
-  - The `flower`, `flower_no_bonemeal`, and `random_patch` feature types have been removed, instead patches can now be expressed as a sequence of `count` and `random_offset` placement modifiers.
-- The `alter_ground` tree decorator configuration has changed so that provider is now a rule-based block state provider.
+  - The `huge_red_mushroom` and `huge_brown_mushroom` configured features have a
+    new required block predicate field `can_place_on`.
+  - In the `tree` feature the `force_dirt` and `dirt_provider` parameters were
+    replaced with a `below_trunk_provider` rule-based block state provider.
+  - The `state_provider` under the `disk` feature is now a block state provider.
+    This means you must add a `"type": "minecraft:rule_based_state_provider"` to
+    it.
+  - Features spawned from Bone Meal are no longer restricted to the flower
+    feature type, and instead controlled by the `#can_spawn_from_bone_meal`
+    configured feature tag.
+  - The `flower`, `flower_no_bonemeal`, and `random_patch` feature types have
+    been removed, instead patches can now be expressed as a sequence of `count`
+    and `random_offset` placement modifiers.
+- The `alter_ground` tree decorator configuration has changed so that provider
+  is now a rule-based block state provider.
 
-**Block Tags**
+_Block Tags_
+
 - `#dry_vegetation_may_place_on` has been renamed to `#supports_dry_vegetation`
 - `#bamboo_plantable_on` has been renamed to `#supports_bamboo`
 - `#small_dripleaf_placeable` has been renamed to `#supports_small_dripleaf`
 - `#big_dripleaf_placeable` has been renamed to `#supports_big_dripleaf`
-- `#mushroom_grow_block` has been renamed to `#overrides_mushroom_light_requirement` (Mushrooms cannot survive without a light level below 13 if not in the above tag.)
-- `#snow_layer_can_survive_on` has been renamed to `#support_override_snow_layer` (Snow layers can be placed on blocks in this tag even if they do not have a top full face.)
-- `#snow_layer_cannot_survive_on` has been renamed to `#cannot_support_snow_layer`
-- `#dirt` has been split into multiple other tags, and now only contains dirt blocks. To keep its previous functionality, use the new `#substrate_overworld` block tag.
+- `#mushroom_grow_block` has been renamed to
+  `#overrides_mushroom_light_requirement` (Mushrooms cannot survive without a
+  light level below 13 if not in the above tag.)
+- `#snow_layer_can_survive_on` has been renamed to
+  `#support_override_snow_layer` (Snow layers can be placed on blocks in this
+  tag even if they do not have a top full face.)
+- `#snow_layer_cannot_survive_on` has been renamed to
+  `#cannot_support_snow_layer`
+- `#dirt` has been split into multiple other tags, and now only contains dirt
+  blocks. To keep its previous functionality, use the new `#substrate_overworld`
+  block tag.
 
-**Item Tags**
-- The `#dyeable` item tag has been removed, as it's now controlled by the `crafting_dye` recipe type.
+_Item Tags_
 
-**Enchantment Tags**
-- Removed the `#trades/desert_special`, `#trades/jungle_special`, `#trades/plains_special`, `#trades/savanna_special`, `#trades/snow_special`, `#trades/swamp_special`, `#trades/taiga_special`.
-  - These only exist if you are using the "Villager Trade Rebalance" experimental datapack.
+- The `#dyeable` item tag has been removed, as it's now controlled by the
+  `crafting_dye` recipe type.
 
-**Recipes**
-- Renamed the following stonecutter recipes, alongside their relevant advancements
-  - `minecraft:chiseled_stone_bricks_stone_from_stonecutting` → `minecraft:chiseled_stone_bricks_from_stone_stonecutting`
-  - `minecraft:end_stone_brick_slab_from_end_stone_brick_stonecutting` → `minecraft:end_stone_brick_slab_from_end_stone_bricks_stonecutting`
-  - `minecraft:end_stone_brick_stairs_from_end_stone_brick_stonecutting` → `minecraft:end_stone_brick_stairs_from_end_stone_bricks_stonecutting`
-  - `minecraft:end_stone_brick_wall_from_end_stone_brick_stonecutting` → `minecraft:end_stone_brick_wall_from_end_stone_bricks_stonecutting`
-  - `minecraft:mossy_stone_brick_slab_from_mossy_stone_brick_stonecutting` → `minecraft:mossy_stone_brick_slab_from_mossy_stone_bricks_stonecutting`
-  - `minecraft:mossy_stone_brick_stairs_from_mossy_stone_brick_stonecutting` → `minecraft:mossy_stone_brick_stairs_from_mossy_stone_bricks_stonecutting`
-  - `minecraft:mossy_stone_brick_wall_from_mossy_stone_brick_stonecutting` → `minecraft:mossy_stone_brick_wall_from_mossy_stone_bricks_stonecutting`
-  - `minecraft:prismarine_brick_slab_from_prismarine_stonecutting` → `minecraft:prismarine_brick_slab_from_prismarine_bricks_stonecutting`
-  - `minecraft:prismarine_brick_stairs_from_prismarine_stonecutting` → `minecraft:prismarine_brick_stairs_from_prismarine_bricks_stonecutting`
-  - `minecraft:quartz_slab_from_stonecutting` → `minecraft:quartz_slab_from_quartz_block_stonecutting`
-  - `minecraft:stone_brick_walls_from_stone_stonecutting` → `minecraft:stone_brick_wall_from_stone_stonecutting`
+_Enchantment Tags_
+
+- Removed the `#trades/desert_special`, `#trades/jungle_special`,
+  `#trades/plains_special`, `#trades/savanna_special`, `#trades/snow_special`,
+  `#trades/swamp_special`, `#trades/taiga_special`.
+  - These only exist if you are using the "Villager Trade Rebalance"
+    experimental datapack.
+
+_Recipes_
+
+- Renamed the following stonecutter recipes, alongside their relevant
+  advancements
+  - `minecraft:chiseled_stone_bricks_stone_from_stonecutting` →
+    `minecraft:chiseled_stone_bricks_from_stone_stonecutting`
+  - `minecraft:end_stone_brick_slab_from_end_stone_brick_stonecutting` →
+    `minecraft:end_stone_brick_slab_from_end_stone_bricks_stonecutting`
+  - `minecraft:end_stone_brick_stairs_from_end_stone_brick_stonecutting` →
+    `minecraft:end_stone_brick_stairs_from_end_stone_bricks_stonecutting`
+  - `minecraft:end_stone_brick_wall_from_end_stone_brick_stonecutting` →
+    `minecraft:end_stone_brick_wall_from_end_stone_bricks_stonecutting`
+  - `minecraft:mossy_stone_brick_slab_from_mossy_stone_brick_stonecutting` →
+    `minecraft:mossy_stone_brick_slab_from_mossy_stone_bricks_stonecutting`
+  - `minecraft:mossy_stone_brick_stairs_from_mossy_stone_brick_stonecutting` →
+    `minecraft:mossy_stone_brick_stairs_from_mossy_stone_bricks_stonecutting`
+  - `minecraft:mossy_stone_brick_wall_from_mossy_stone_brick_stonecutting` →
+    `minecraft:mossy_stone_brick_wall_from_mossy_stone_bricks_stonecutting`
+  - `minecraft:prismarine_brick_slab_from_prismarine_stonecutting` →
+    `minecraft:prismarine_brick_slab_from_prismarine_bricks_stonecutting`
+  - `minecraft:prismarine_brick_stairs_from_prismarine_stonecutting` →
+    `minecraft:prismarine_brick_stairs_from_prismarine_bricks_stonecutting`
+  - `minecraft:quartz_slab_from_stonecutting` →
+    `minecraft:quartz_slab_from_quartz_block_stonecutting`
+  - `minecraft:stone_brick_walls_from_stone_stonecutting` →
+    `minecraft:stone_brick_wall_from_stone_stonecutting`
 
 ## [1.21.11](https://minecraft.wiki/w/Java_Edition_1.21.11)
 
@@ -135,86 +199,130 @@ You can also watch this video from Conure covering the breaking datapack
 changes:
 [Why Your Datapack Broke in 1.21.11](https://www.youtube.com/watch?v=9QuRZOP3Gcw&list=PLgbPk8f9bw9rtYmnIpcd0__q9cjVqmx1l&index=7)
 
-**Commands**
-- All gamerules have been moved to a registry, this mainly means that they now use the `minecraft:` prefix and are now in `snake_case`, though some have been renamed.
-  - <details><summary>There are some exceptions to the generic renames. Click to see them all.</summary>
-      <ul>
-        <li><code>disableElytraMovementCheck</code> → <code>minecraft:elytra_movement_check</code> (the value was inverted)</li>
-        <li><code>disablePlayerMovementCheck</code> → <code>minecraft:player_movement_check</code> (the value was inverted)</li>
-        <li><code>disableRaids</code> → <code>minecraft:raids</code> (the value was inverted)</li>
-        <li><code>command_modification_block_limit</code> → <code>minecraft:max_block_modifications</code></li>
-        <li><code>doDaylightCycle</code> → <code>minecraft:advance_time</code></li>
-        <li><code>doMobLoot</code> → <code>minecraft:mob_drops</code></li>
-        <li><code>announceAdvancements</code> → <code>minecraft:show_advancement_messages</code></li>
-        <li><code>commandBlocksEnabled</code> → <code>minecraft:command_blocks_work</code></li>
-        <li><code>doEntityDrops</code> → <code>minecraft:entity_drops</code></li>
-        <li><code>doImmediateRespawn</code> → <code>minecraft:immediate_respawn</code></li>
-        <li><code>doInsomnia</code> → <code>minecraft:spawn_phantoms</code></li>
-        <li><code>doLimitedCrafting</code> → <code>minecraft:limited_crafting</code></li>
-        <li><code>doMobSpawning</code> → <code>minecraft:spawn_mobs</code></li>
-        <li><code>doPatrolSpawning</code> → <code>minecraft:spawn_patrols</code></li>
-        <li><code>doTileDrops</code> → <code>minecraft:block_drops</code></li>
-        <li><code>doTraderSpawning</code> → <code>minecraft:spawn_wandering_traders</code></li>
-        <li><code>doVinesSpread</code> → <code>minecraft:spread_vines</code></li>
-        <li><code>doWardenSpawning</code> → <code>minecraft:spawn_wardens</code></li>
-        <li><code>doWeatherCycle</code> → <code>minecraft:advance_weather</code></li>
-        <li><code>maxCommandChainLength</code> → <code>minecraft:max_command_sequence_length</code></li>
-        <li><code>maxCommandForkCount</code> → <code>minecraft:max_command_forks</code></li>
-        <li><code>naturalRegeneration</code> → <code>minecraft:natural_health_regeneration</code></li>
-        <li><code>snowAccumulationHeight</code> → <code>minecraft:max_snow_accumulation_height</code></li>
-        <li><code>spawnRadius</code> → <code>minecraft:respawn_radius</code></li>
-        <li><code>spawnerBlocksEnabled</code> → <code>minecraft:spawner_blocks_work</code></li>
-      </ul></details>
-  - <details><summary>Some gamerules now have a limited value range. Click to see them all.</summary>
-      <ul>
-        <li><code>max_block_modifications</code> - Minimum 1</li>
-        <li><code>max_command_forks</code> - Minimum 1</li>
-        <li><code>max_command_sequence_length</code> - Minimum 0</li>
-        <li><code>max_entity_cramming</code> - Minimum 0</li>
-        <li><code>max_snow_accumulation_height</code> - Minimum 0 | Maximum 8</li>
-        <li><code>players_nether_portal_creative_delay</code> - Minimum 0</li>
-        <li><code>players_nether_portal_default_delay</code> - Minimum 0</li>
-        <li><code>players_sleeping_percentage</code> - Minimum 0</li>
-        <li><code>random_tick_speed</code> - Minimum 0</li>
-        <li><code>respawn_radius</code> - Minimum 0</li>
-      </ul>
+_Commands_
+
+- All gamerules have been moved to a registry, this mainly means that they now
+  use the `minecraft:` prefix and are now in `snake_case`, though some have been
+  renamed.
+  - <details><summary>
+      There are some exceptions to the generic renames. Click to see them all.
+    </summary>
+    <ul>
+      <li><code>disableElytraMovementCheck</code> → <code>minecraft:elytra_movement_check</code> (the value was inverted)</li>
+      <li><code>disablePlayerMovementCheck</code> → <code>minecraft:player_movement_check</code> (the value was inverted)</li>
+      <li><code>disableRaids</code> → <code>minecraft:raids</code> (the value was inverted)</li>
+      <li><code>command_modification_block_limit</code> → <code>minecraft:max_block_modifications</code></li>
+      <li><code>doDaylightCycle</code> → <code>minecraft:advance_time</code></li>
+      <li><code>doMobLoot</code> → <code>minecraft:mob_drops</code></li>
+      <li><code>announceAdvancements</code> → <code>minecraft:show_advancement_messages</code></li>
+      <li><code>commandBlocksEnabled</code> → <code>minecraft:command_blocks_work</code></li>
+      <li><code>doEntityDrops</code> → <code>minecraft:entity_drops</code></li>
+      <li><code>doImmediateRespawn</code> → <code>minecraft:immediate_respawn</code></li>
+      <li><code>doInsomnia</code> → <code>minecraft:spawn_phantoms</code></li>
+      <li><code>doLimitedCrafting</code> → <code>minecraft:limited_crafting</code></li>
+      <li><code>doMobSpawning</code> → <code>minecraft:spawn_mobs</code></li>
+      <li><code>doPatrolSpawning</code> → <code>minecraft:spawn_patrols</code></li>
+      <li><code>doTileDrops</code> → <code>minecraft:block_drops</code></li>
+      <li><code>doTraderSpawning</code> → <code>minecraft:spawn_wandering_traders</code></li>
+      <li><code>doVinesSpread</code> → <code>minecraft:spread_vines</code></li>
+      <li><code>doWardenSpawning</code> → <code>minecraft:spawn_wardens</code></li>
+      <li><code>doWeatherCycle</code> → <code>minecraft:advance_weather</code></li>
+      <li><code>maxCommandChainLength</code> → <code>minecraft:max_command_sequence_length</code></li>
+      <li><code>maxCommandForkCount</code> → <code>minecraft:max_command_forks</code></li>
+      <li><code>naturalRegeneration</code> → <code>minecraft:natural_health_regeneration</code></li>
+      <li><code>snowAccumulationHeight</code> → <code>minecraft:max_snow_accumulation_height</code></li>
+      <li><code>spawnRadius</code> → <code>minecraft:respawn_radius</code></li>
+      <li><code>spawnerBlocksEnabled</code> → <code>minecraft:spawner_blocks_work</code></li>
+    </ul></details>
+  - <details><summary>
+      Some gamerules now have a limited value range. Click to see them all.
+    </summary>
+    <ul>
+      <li><code>max_block_modifications</code> - Minimum 1</li>
+      <li><code>max_command_forks</code> - Minimum 1</li>
+      <li><code>max_command_sequence_length</code> - Minimum 0</li>
+      <li><code>max_entity_cramming</code> - Minimum 0</li>
+      <li><code>max_snow_accumulation_height</code> - Minimum 0 | Maximum 8</li>
+      <li><code>players_nether_portal_creative_delay</code> - Minimum 0</li>
+      <li><code>players_nether_portal_default_delay</code> - Minimum 0</li>
+      <li><code>players_sleeping_percentage</code> - Minimum 0</li>
+      <li><code>random_tick_speed</code> - Minimum 0</li>
+      <li><code>respawn_radius</code> - Minimum 0</li>
+    </ul>
     </details>
-  - The gamerule `doFireTick` and `allowFireTicksAwayFromPlayer` have been removed and replaced with `minecraft:fire_spread_radius_around_player`, which controls the maximum distance in blocks that fire can spread around the player.
+  - The gamerule `doFireTick` and `allowFireTicksAwayFromPlayer` have been
+    removed and replaced with `minecraft:fire_spread_radius_around_player`,
+    which controls the maximum distance in blocks that fire can spread around
+    the player.
     - Setting it to `0` disables fire spreading.
     - Setting it to `-1` will allow fire to spread even without players around.
-  - In [Game Tests](https://minecraft.wiki/w/GameTest), in the `game_rules` test environment the `bool_rule` and `int_rule` have been replaced with a single `rules` field.
-    - The `rules` field is a list of key-value pairs with the key being the gamerule's name and the value being the value (bool or int). (`"minecraft:random_tick_speed": 62`)
-- Many fields from Biome and Dimension Type files have been removed and replaced by [Environment Attributes](https://minecraft.wiki/w/Environment_attribute).
-  - Because this change is so huge, and covers so many fields, I won't list out all the changes here. I recommend just reading the wiki page about them.
-- If you were using the world border to track real time, it won't work now, as it uses game time now.
-  - You can now get the real time using the (`/stopwatch`)[https://minecraft.wiki/w/Commands/stopwatch] command.
-- The `/worldborder` command is now specified in ticks by default, rather than the previous seconds.
-  - To restore its previous functionality, add an `s` suffix to the end. (`/worldborder set 620 20s`)
+  - In [Game Tests](https://minecraft.wiki/w/GameTest), in the `game_rules` test
+    environment the `bool_rule` and `int_rule` have been replaced with a single
+    `rules` field.
+    - The `rules` field is a list of key-value pairs with the key being the
+      gamerule's name and the value being the value (bool or int).
+      (`"minecraft:random_tick_speed": 62`)
+- Many fields from Biome and Dimension Type files have been removed and replaced
+  by [Environment Attributes](https://minecraft.wiki/w/Environment_attribute).
+  - Because this change is so huge, and covers so many fields, I won't list out
+    all the changes here. I recommend just reading the wiki page about them.
+- If you were using the world border to track real time, it won't work now, as
+  it uses game time now.
+  - You can now get the real time using the
+    (`/stopwatch`)\[<https://minecraft.wiki/w/Commands/stopwatch>\] command.
+- The `/worldborder` command is now specified in ticks by default, rather than
+  the previous seconds.
+  - To restore its previous functionality, add an `s` suffix to the end.
+    (`/worldborder set 620 20s`)
 
-**Items**
-- The `spear` animation in the `consumable` item component has been renamed to `trident`, the `spear` animation still exists, but now uses a different animation. (the same as vanilla spears)
-- If you are using the `filtered` item modifier, rename the field `modifier` with `on_pass`. (as a new `on_fail` field was also added)
+_Items_
 
-**Tags**
+- The `spear` animation in the `consumable` item component has been renamed to
+  `trident`, the `spear` animation still exists, but now uses a different
+  animation. (the same as vanilla spears)
+- If you are using the `filtered` item modifier, rename the field `modifier`
+  with `on_pass`. (as a new `on_fail` field was also added)
+
+_Tags_
+
 - Renamed item tag `#enchantable/sword` to `#enchantable/sweeping`.
-  - This only controls enchantability for the sweeping edge enchant. May be preferable to use the `#minecraft:enchantable/meele_weapon`, which includes spears and swords.
-- Removed some biome tags, depending on your use for them, follow the steps below:
+  - This only controls enchantability for the sweeping edge enchant. May be
+    preferable to use the `#minecraft:enchantable/meele_weapon`, which includes
+    spears and swords.
+- Removed some biome tags, depending on your use for them, follow the steps
+  below:
   - If you were only referencing them in your code, and not editing them:
     - Create these tags yourself with their previous values.
-    - If you were using them to edit biome properties, this funcionality has been replaced with new [Environment Attributes](https://minecraft.wiki/w/Environment_attribute).
-      - Removed `#snow_golem_melts` biome tag - replaced by `gameplay/snow_golem_melts` environment attribute.
-      - Removed `#increased_fire_burnout` biome tag - replaced by `gameplay/increased_fire_burnout` environment attribute.
-      - Removed `#plays_underwater_music` biome tag - replaced by `only_underwater` field in the `audio/background_music` environment Attribute.
-      - Removed `#has_closer_water_fog` biome tag - replaced by `visual/water_fog_radius` environment Attribute.
-      - Removed `#without_patrol_spawns` biome tag - replaced by `gameplay/can_pillager_patrol_spawn` environment Attribute.
+    - If you were using them to edit biome properties, this funcionality has
+      been replaced with new
+      [Environment Attributes](https://minecraft.wiki/w/Environment_attribute).
+      - Removed `#snow_golem_melts` biome tag - replaced by
+        `gameplay/snow_golem_melts` environment attribute.
+      - Removed `#increased_fire_burnout` biome tag - replaced by
+        `gameplay/increased_fire_burnout` environment attribute.
+      - Removed `#plays_underwater_music` biome tag - replaced by
+        `only_underwater` field in the `audio/background_music` environment
+        Attribute.
+      - Removed `#has_closer_water_fog` biome tag - replaced by
+        `visual/water_fog_radius` environment Attribute.
+      - Removed `#without_patrol_spawns` biome tag - replaced by
+        `gameplay/can_pillager_patrol_spawn` environment Attribute.
 
-**Entity Data**
+_Entity Data_
+
 - The `AngryAt` field has been renamed to `angry_at`.
-- The `AngerTime` field has been removed, as it has been replaced by an `anger_end_time` field, stored as a long, which is the number of the tick the anger ends at.
-  - If you NEED to only make the mob angry for a certain amount of time, you will have to get the game's tick number with `/time query gametime`, store that, add to it the amount of ticks you want and then set the `anger_end_time` to that.
+- The `AngerTime` field has been removed, as it has been replaced by an
+  `anger_end_time` field, stored as a long, which is the number of the tick the
+  anger ends at.
+  - If you NEED to only make the mob angry for a certain amount of time, you
+    will have to get the game's tick number with `/time query gametime`, store
+    that, add to it the amount of ticks you want and then set the
+    `anger_end_time` to that.
 
-**Other**
-- The minecraft texture atlas `minecraft:blocks` no longer stores blocks & items, as items are now stored in the `minecraft:items` atlas.
+_Other_
+
+- The minecraft texture atlas `minecraft:blocks` no longer stores blocks &
+  items, as items are now stored in the `minecraft:items` atlas.
 
 ## [1.21.9 - 10](https://minecraft.wiki/w/Java_Edition_1.21.9)
 
@@ -222,27 +330,49 @@ You can also watch this video from Conure covering the breaking datapack
 changes:
 [Why Your Datapack Broke in 1.21.9](https://www.youtube.com/watch?v=9bpM26PXsj0&list=PLgbPk8f9bw9rtYmnIpcd0__q9cjVqmx1l&index=6)
 
-**Other**
-- The `pack.mcmeta` format has been completely changed. Pack versions now have major and minor changes. Based on which versions you plan to support, folow the steps below to update it. (also applied to resource packs)
+_Other_
+
+- The `pack.mcmeta` format has been completely changed. Pack versions now have
+  major and minor changes. Based on which versions you plan to support, folow
+  the steps below to update it. (also applied to resource packs)
   - If you only plan to support 1.21.9 and newer:
-    - The `supported_formats` field has been removed and replaced by `min_format` and `max_format`, which are specified as a list of two integers ([major, minor]) or one integer (makes it support any minor version).
-    - The same applies for the `formats` field in the overlay section, it has also been replaced by `min_format` and `max_format`
+    - The `supported_formats` field has been removed and replaced by
+      `min_format` and `max_format`, which are specified as a list of two
+      integers (\[major, minor\]) or one integer (makes it support any minor
+      version).
+    - The same applies for the `formats` field in the overlay section, it has
+      also been replaced by `min_format` and `max_format`
   - If you plan to support older versions too (1.21.8 and below):
-    - You must keep the `supported_formats` field in addition to the new `min_format` and `max_format`, which are specified as a list of two integers ([major, minor]) or one integer (makes it support any minor version).
-    - The same applies for the `formats` field in the overlay section, which you must also keep in addition to the new `min_format` and `max_format`.
+    - You must keep the `supported_formats` field in addition to the new
+      `min_format` and `max_format`, which are specified as a list of two
+      integers (\[major, minor\]) or one integer (makes it support any minor
+      version).
+    - The same applies for the `formats` field in the overlay section, which you
+      must also keep in addition to the new `min_format` and `max_format`.
 - The `flash` particle now requires a `color` parameter.
-  - To fix this, and restore its original white, just add `{color:[1.000,1.000,1.000,1.00]}` to the end, like any other particle parameter.
-- The item and block `minecarft:chain` has been renamed to `minecraft:iron_chain`
-- The field `respawn.angle` on the player has been renamed to `respawn.yaw` (now you can also get `respawn.pitch`)
+  - To fix this, and restore its original white, just add
+    `{color:[1.000,1.000,1.000,1.00]}` to the end, like any other particle
+    parameter.
+- The item and block `minecarft:chain` has been renamed to
+  `minecraft:iron_chain`
+- The field `respawn.angle` on the player has been renamed to `respawn.yaw` (now
+  you can also get `respawn.pitch`)
 
-**Commands**
-- The gamerule `spawnChunkRadius` has been removed, as "loaded" spawn chunks no longer exist.
-- The `spawnpoint` and `setworldspawn` commands require an additional pitch parameter, IF you also specified the yaw parameter.
-  - If you didn't specify any, you can just ignore this, if you did have yaw, just add a 0 to the end of the command.
+_Commands_
 
-**Worldgen**
-- The `initial_density_without_jaggednes`s field in `noise_settings` definitions has been replaced with a `preliminary_surface_level` field.
-  - The `minecraft:find_top_surface` density function can be used to replicate the previous scanning.
+- The gamerule `spawnChunkRadius` has been removed, as "loaded" spawn chunks no
+  longer exist.
+- The `spawnpoint` and `setworldspawn` commands require an additional pitch
+  parameter, IF you also specified the yaw parameter.
+  - If you didn't specify any, you can just ignore this, if you did have yaw,
+    just add a 0 to the end of the command.
+
+_Worldgen_
+
+- The `initial_density_without_jaggednes`s field in `noise_settings` definitions
+  has been replaced with a `preliminary_surface_level` field.
+  - The `minecraft:find_top_surface` density function can be used to replicate
+    the previous scanning.
 
 ## [1.21.6 - 8](https://minecraft.wiki/w/Java_Edition_1.21.6#Technical)
 
@@ -250,7 +380,7 @@ You can also watch this video from Conure covering the breaking datapack
 changes:
 [Why Your Datapack Broke in 1.21.6-8](https://www.youtube.com/watch?v=w26d8BGp404&list=PLgbPk8f9bw9rtYmnIpcd0__q9cjVqmx1l&index=6)
 
-**Other**
+_Other_
 
 - If you are using an item which renders bigger than its inventory size is (most
   likely for a barrel/custom GUI), it will break with this version. You can
@@ -265,17 +395,17 @@ changes:
   permissions higher than 0. This is not a breaking change, just a warning which
   shows to the player.
 
-**Item Componenents**
+_Item Componenents_
 
 - The `painting/variant` component no longer accepts inline variants
 
-**Entity Data**
+_Entity Data_
 
 - The `Particle` field in the `area_effect_cloud` entity has been renamed to
   `custom_particle`, and now always functions as an exact override for the
   default colored `entity_effect` particle
 
-**Tags**
+_Tags_
 
 - Renamed `#plays_ambient_desert_block_sounds` block tag to
   `#triggers_ambient_desert_sand_block_sounds`
@@ -286,7 +416,7 @@ You can also watch this video from Conure covering the breaking datapack
 changes:
 [Why Your Datapack Broke in 1.21.5](https://www.youtube.com/watch?v=sE7P3QYFniM&list=PLgbPk8f9bw9rtYmnIpcd0__q9cjVqmx1l&index=4&ab_channel=Conure)
 
-**Other**
+_Other_
 
 - Trim pattern and trim material items are no longer specified in the trim
   registries, but instead in the recipes and items respectively
@@ -312,7 +442,7 @@ changes:
   - Added field `spawn_conditions`, which describes where the variant can spawn.
     See more in the changelog under "Spawn conditions".
 
-**Data Types**
+_Data Types_
 
 - The data format of Text Components was changed from [JSON](/wiki/info/json) to
   [SNBT](/wiki/nbt-scoreboards/nbt#snbt-format).
@@ -323,119 +453,131 @@ changes:
     `/tellraw @s ""text":"Hello world""` is now
     `/tellraw @s {text:'Hello world'}`
 
-**Tags**
+_Tags_
 
 - Removed `#default_spawns` and `#full_moon_spawns` in cat variant tags
 - Renamed `#dead_bush_may_place_on` block tag to `#dry_vegetation_may_place_on`
 
-**Entities & Entity Data**
+_Entities & Entity Data_
 
 - The `potion` entity type has been split into `splash_potion` and
   `lingering_potion`
 
 - A lot of fields will no longer be preserved, or have been removed (You can see
-  them all on https://www.minecraft.net/en-us/article/minecraft-snapshot-25w07a)
+  them all on
+  <https://www.minecraft.net/en-us/article/minecraft-snapshot-25w07a>)
+
 - The `ArmorDropChances`, `HandDropChances`, and `body_armor_drop_chance` fields
   have been merged into a `drop_chances` field.
   - The format is a list of `equipment_slot:value` variables. E.g.
     `drop_chances:{chest:0.1,feet:1.0}`
   - And drop chances with a default value are no longer stored. The
     `drop_chances` field is removed entirely if all defaults.
+
 - The `ArmorItems`, `HandItems`, and `body_armor_item` fields have been merged
   into an `equipment` field
   - The format is a list of `equipment_slot:item_stack` variables. E.g.
     `equipment:{chest:{id:'minecraft:diamond_chestplate'}}`.
   - This affects all mobs and Armor Stands, but not players.
+
 - The format of saddles has been unified between mobs, becoming a new equipment
   slot, stored in the `equipment.saddle` field.
   - This is a pure rename from the previous `SaddleItem` in horse-like mobs. In
     striders and pigs this replaces the old `Saddle` boolean.
   - The Saddle dropping on death is now affected by the `drop_chances` field.
+
 - The `FallDistance` field has been changed from float to double and is now
   called `fall_distance`
+
 - The armor and off-hand equipment of Players is now also stored in the
   `equipment` field _(although items written into the Inventory using armor and
   off-hand slot numbers still work)_
+
 - `Pos`, `Motion`, and `Rotation` values without the correct number of
   components (3, 3, and 2 respectively) will now be fully discarded, instead of
   only selecting the specified components
+
 - The `SleepingX`, `SleepingY`, and `SleepingZ` fields have been merged into a
   single `sleeping_pos` field (e.g. `sleeping_pos: [I;1,2,3]`)
+
 - Block States in the entity data of Arrows, Minecarts, Block Displays,
   Endermen, Falling Blocks, Primed TNT, or Piston Moving Blocks are no longer
   allowed to be specified as an empty object
 
-<details><summary>Lots of entity and block entity data fields now have a new default value. Click to see them all</summary>
+<details><summary>
+  Lots of entity and block entity data fields now have a new default value.
+  Click to see them all
+</summary>
 
-**Entity Data**
+_Entity Data_
 
-- `creeper` - `Fuse` defaults to 30; `ExplosionRadius` defaults to 3; <br>
-- `tnt` - `block_state` defaults to `tnt`; `fuse` defaults to 80;
+    - `creeper` - `Fuse` defaults to 30; `ExplosionRadius` defaults to 3; <br>
+    * `tnt` - `block_state` defaults to `tnt`; `fuse` defaults to 80;
   `explosion_power` defaults to 4; <br>
-- `goat` - `HasLeftHorn` and `HasRightHorn` fields default to true; <br>
-- `interaction` - `width` and `height` fields default to 1; <br>
-- `allay` - `CanDuplicate` field removed (now controlled by
+    - `goat` - `HasLeftHorn` and `HasRightHorn` fields default to true; <br>
+    * `interaction` - `width` and `height` fields default to 1; <br>
+* `allay` - `CanDuplicate` field removed (now controlled by
   `DuplicationCooldown`); <br>
-- `cat` - `CollarColor` defaults to 14 (red); <br>
-- `dolphin` - `TreasurePosX`, `TreasurePosY`, `TreasurePosZ` fields removed;
+* `cat` - `CollarColor` defaults to 14 (red); <br>
+* `dolphin` - `TreasurePosX`, `TreasurePosY`, `TreasurePosZ` fields removed;
   `Moistness` defaults to 2400; <br>
-- `falling_block` - `BlockState` defaults to sand; `HurtEntities` defaults to
+* `falling_block` - `BlockState` defaults to sand; `HurtEntities` defaults to
   false (or true if BlockState is anvil); `FallHurtAmount` defaults to 0;
   `FallHurtMax` defaults to 40; `DropItem` defaults to true; <br>
-- `fox` - `Trusted` field defaults to empty; <br>
-- `phantom` - `Size` renamed to `size`; `AX`, `AY`, and `AZ` fields collected
+* `fox` - `Trusted` field defaults to empty; <br>
+* `phantom` - `Size` renamed to `size`; `AX`, `AY`, and `AZ` fields collected
   into a single `anchor_pos` field; <br>
-- `player` - `SpawnX`, `SpawnY`, `SpawnZ`, `SpawnAngle`, `SpawnDimension`, and
+* `player` - `SpawnX`, `SpawnY`, `SpawnZ`, `SpawnAngle`, `SpawnDimension`, and
   `SpawnForced` fields collected into a single `respawn` field;
   `enteredNetherPosition` renamed to `entered_nether_pos`; <br>
-- `turtle` - `HomePosX`, `HomePosY`, and `HomePosZ` fields collected into a
+* `turtle` - `HomePosX`, `HomePosY`, and `HomePosZ` fields collected into a
   single `home_pos` field; `HasEgg` renamed to `has_egg`; <br>
-- `vex` - `LifeTicks` renamed to `life_ticks`; `BoundX`, `BoundY`, and `BoundZ`
+* `vex` - `LifeTicks` renamed to `life_ticks`; `BoundX`, `BoundY`, and `BoundZ`
   fields collected into a single `bound_pos` field; <br>
-- `wolf` - `CollarColor` defaults to 14 (red); <br>
-- `area_effect_cloud` - `Duration` defaults to -1 (infinite); <br>
-- `ender_dragon` - `DragonDeathTime` defaults to 0; <br>
-- `firework_rocket` - `ShotAtAngle` defaults to false; <br>
-- `ghast` - `ExplosionPower` defaults to 1; <br>
-- `item` - `Health` defaults to 5; `PickupDelay` defaults to 0; `Age` defaults
+* `wolf` - `CollarColor` defaults to 14 (red); <br>
+* `area_effect_cloud` - `Duration` defaults to -1 (infinite); <br>
+* `ender_dragon` - `DragonDeathTime` defaults to 0; <br>
+* `firework_rocket` - `ShotAtAngle` defaults to false; <br>
+* `ghast` - `ExplosionPower` defaults to 1; <br>
+* `item` - `Health` defaults to 5; `PickupDelay` defaults to 0; `Age` defaults
   to 0; <br>
-- `item_frame` and `glow_item_frame` - `ItemDropChance` defaults to 1.0; <br>
-- `shulker` - `Color` defaults to 16 (no color); <br>
-- `skeleton` - `StrayConversionTime` field removed; <br>
-- `spectral_arrow` - `Duration` defaults to 200; <br>
-- `snow_golem` - `Pumpkin` defaults to true; <br>
-- `tnt_minecart` - `fuse` defaults to 80; `explosion_power` defaults to 4;
+* `item_frame` and `glow_item_frame` - `ItemDropChance` defaults to 1.0; <br>
+* `shulker` - `Color` defaults to 16 (no color); <br>
+* `skeleton` - `StrayConversionTime` field removed; <br>
+* `spectral_arrow` - `Duration` defaults to 200; <br>
+* `snow_golem` - `Pumpkin` defaults to true; <br>
+* `tnt_minecart` - `fuse` defaults to 80; `explosion_power` defaults to 4;
   `explosion_speed_factor` defaults to 1; <br>
-- `trader_llama` - `DespawnDelay` defaults to 47999; <br>
-- `villager` - `FoodLevel` and `Xp` fields default to 0; <br>
-- `wandering_trader` - `DespawnDelay` defaults to 0; <br>
-- `zombie` - `DrownedConversionTime` field removed; <br>
-- `zombie_villager` - `Xp` defaults to 0; <br>
-- `arrow`, `spectral_arrow`, `trident` - `damage` defaults to 2; <br>
-- `dragon_fireball`, `wind_charge`, `breeze_wind_charge`, `wither_skull`,
+* `trader_llama` - `DespawnDelay` defaults to 47999; <br>
+* `villager` - `FoodLevel` and `Xp` fields default to 0; <br>
+* `wandering_trader` - `DespawnDelay` defaults to 0; <br>
+* `zombie` - `DrownedConversionTime` field removed; <br>
+* `zombie_villager` - `Xp` defaults to 0; <br>
+* `arrow`, `spectral_arrow`, `trident` - `damage` defaults to 2; <br>
+* `dragon_fireball`, `wind_charge`, `breeze_wind_charge`, `wither_skull`,
   `small_fireball`, and `large_fireball` - `acceleration_power` defaults to 0.1;
   <br>
-- `small_fireball` and `large_fireball` - `ExplosionPower` defaults to 1; <br>
-- `block_display`, `item_display`, and `text_display` -
+* `small_fireball` and `large_fireball` - `ExplosionPower` defaults to 1; <br>
+* `block_display`, `item_display`, and `text_display` -
   `interpolation_duration`, `teleport_duration`, and `start_interpolation`
   fields default to 0; `view_range` defaults to 1; `shadow_radius` defaults to
   0; `shadow_strength` defaults to 1; `width` and `height` fields default to 0;
   <br>
 
-**Block Entity Data**
+_Block Entity Data_
 
-- `campfire` - `CookingTimes` and `CookingTotalTimes` fields removed; <br>
-- `chiseled_bookshelf` - `last_interacted_slot` defaults to -1; <br>
-- `hopper` - `TransferCooldown` defaults to -1; <br>
-- `jigsaw` - `name`, `target`, and `pool` fields default to `minecraft:empty`;
-  `final_state` defaults to `minecraft:air`; <br>
-- `sculk_shrieker` - `warning_level` defaults to 0; <br>
-- `structure_block` - `ignoreEntities` and `showboundingbox` fields default to
+    - `campfire` - `CookingTimes` and `CookingTotalTimes` fields removed; <br>
+    * `chiseled_bookshelf` - `last_interacted_slot` defaults to -1; <br>
+    - `hopper` - `TransferCooldown` defaults to -1; <br>
+    * `jigsaw` - `name`, `target`, and `pool` fields default to
+  `minecraft:empty`; `final_state` defaults to `minecraft:air`; <br>
+* `sculk_shrieker` - `warning_level` defaults to 0; <br>
+* `structure_block` - `ignoreEntities` and `showboundingbox` fields default to
   true; `posY` defaults to 1;
 
 </details>
 
-**Commands**
+_Commands_
 
 - The `horse.saddle` item slot has been renamed to `saddle`, and now supports
   any entity that can equip a Saddle.
@@ -450,7 +592,7 @@ changes:
   - The operation is now successful if either the block state changed or the
     block entity data changed
 
-**Item Componenents**
+_Item Componenents_
 
 - Entities now have a set of components fro changing variants and other
   apperance like stuff.
@@ -490,7 +632,7 @@ changes:
   inlined to top-level (e.g. `enchantments={levels:{sharpness:2}}` →
   `enchantments={sharpness:2}`)
 
-**Recipes**
+_Recipes_
 
 - The `base` ingredient field is no longer optional in the
   [`smithing_transform`](/wiki/files/recipes#smithing-fields) recipe type.
@@ -500,7 +642,7 @@ changes:
 - Added a new field `pattern` in the
   [`smithing_trim`](/wiki/files/recipes#smithing-fields) recipe type.
 
-**Predicates**
+_Predicates_
 
 - Some entity sub-predicates have been removed and replaced by a combination of
   `components` predicate and variant entity components
@@ -517,7 +659,7 @@ You can also watch this video from Conure covering the breaking datapack
 changes:
 [Why Your Datapack Broke in 1.21.4](https://www.youtube.com/watch?v=N2rU-3_2txc&list=PLgbPk8f9bw9rtYmnIpcd0__q9cjVqmx1l&index=3&ab_channel=Conure)
 
-**Item Components**
+_Item Components_
 
 - Field `model` in
   [`equippable`](https://minecraft.wiki/w/Data_component_format#equippable)
@@ -532,16 +674,16 @@ changes:
   component will now set block entity data only if id tag matches type of placed
   block entity
 
-**Renames**
+_Renames_
 
 - The `TNTFuse` field of TNT Minecarts has been renamed to `fuse`
 - Changed some Furnace, Smoker and Blast Furnace data. From camelCase to
-  snake_case.
+  snake\_case.
   - Renamed `CookTime` to `cooking_time_spent`
   - Renamed `CookTimeTotal` to `cooking_total_time`
   - Renamed `BurnTime` to `lit_time_remaining`
 
-**Other**
+_Other_
 
 - Removed `#tall_flowers` block tag. And also removed the `#flowers` and
   `#tall_flowers` item tags.
@@ -556,7 +698,7 @@ You can also watch this video from Conure covering the breaking datapack
 changes:
 [Why Your Datapack Broke in 1.21.2](https://www.youtube.com/watch?v=Xqj4EAebj80&list=PLgbPk8f9bw9rtYmnIpcd0__q9cjVqmx1l&index=2&ab_channel=Conure)
 
-**Item Components**
+_Item Components_
 
 - The [`food`](https://minecraft.wiki/w/Data_component_format#food) item
   component no longer automatically allows for consumption of food, and now only
@@ -578,7 +720,7 @@ changes:
     with this component will be resistant to the damage types included in the
     tag.
 
-**Loot Tables**
+_Loot Tables_
 
 - The `/loot` command now returns an error when trying to drop from block
   without loot table (like air)
@@ -586,7 +728,7 @@ changes:
 - Sheep now always use a single loot table `entities/sheep`, but wool drops are
   still defined in sub-tables in `entities/sheep/<color>`
 
-**Other**
+_Other_
 
 - Attribute IDs now don't have the `generic.`, `player.` or `zombie.` prefixes
   anymore (`generic.scale` → `scale`).
@@ -611,7 +753,7 @@ You can also watch this video from Conure covering the breaking datapack
 changes:
 [Why Your Datapack Broke in 1.21](https://www.youtube.com/watch?v=QiSoehiXV_c&list=PLgbPk8f9bw9rtYmnIpcd0__q9cjVqmx1l&index=1&ab_channel=Conure)
 
-**General Renames**
+_General Renames_
 
 - All folders which previously had plural names (except `tags`) now have
   singular names. A list of all changed folders can be found below:
@@ -634,7 +776,7 @@ changes:
     would now look like
     `attribute ... modifier add <namespace:id> 0.5 add_value`
 
-**Entity NBT**
+_Entity NBT_
 
 - Entity attribute format has changed:
   - `Attributes` → `attributes`
@@ -665,11 +807,11 @@ changes:
   - 🛠️ For example: `@e[type=arrow,nbt={ShotFromCrossbow:1b}]` would now look
     like `@e[type=arrow,nbt={weapon:{id:"minecraft:crossbow"}}]`
 
-**Tags**
+_Tags_
 
 - Removed the `#minecraft:music_discs` item tag
 
-**Predicates**
+_Predicates_
 
 - Some predicate fields have been renamed:
   - `killer` → `attacker`
@@ -690,7 +832,7 @@ changes:
   `enchantments`. Can be either an Enchantment, a list of Enchantments or an
   #Enchantment Tag.
 
-**Item Modifiers**
+_Item Modifiers_
 
 - The `looting_enchant` field has been replaced by `enchanted_count_increase`.
   This has a new field `enchantment` (specifies which enchantment).
@@ -714,12 +856,12 @@ changes:
     - `HiddenEffect` → `hidden_effect`
     - `FactorCalculationData` → `factor_calculation_data`
   - For others:
-    - `CustomPotionEffects` → `custom_potion_effects` (potion, lingering_potion,
-      splash_potion, tipped_arrow, arrow)
-    - `Effects` → `effects` (suspicious_stew, area_effect_cloud)
-    - `EffectId` → id` (suspicious_stew)
-    - `EffectDuration` → `duration` (suspicious_stew)
-    - `EffectId` and `EffectDuration` → stew_effects (mooshroom)
-    - `ActiveEffects` → `active_effects` (player, armor_stand, mobs)
+    - `CustomPotionEffects` → `custom_potion_effects` (potion,
+      lingering\_potion, splash\_potion, tipped\_arrow, arrow)
+    - `Effects` → `effects` (suspicious\_stew, area\_effect\_cloud)
+    - `EffectId` → id\` (suspicious\_stew)
+    - `EffectDuration` → `duration` (suspicious\_stew)
+    - `EffectId` and `EffectDuration` → stew\_effects (mooshroom)
+    - `ActiveEffects` → `active_effects` (player, armor\_stand, mobs)
     - `Primary` → `primary_effect` (beacon)
     - `Secondary` → `secondary_effect` (beacon)

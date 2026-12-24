@@ -2,7 +2,7 @@
 title: MCFunction vs Coding
 description:
   "Learn the differences between using MCFunctions and traditional coding."
-version: 26.2
+version: 26.4.1
 ---
 
 # MCFunction vs Traditional Coding
@@ -82,9 +82,9 @@ data modify storage example:main compound.array append value 42
 
 Looping in most cases is done with 1 of 2 methods, depending on the use case:
 
-1. **Recursive Function Calls:** This is when a function calls itself which will
+1. _Recursive Function Calls:_ This is when a function calls itself which will
    loop until some end condition is met, or forever, if one is never met.
-2. **Tick Functions** (`#minecraft:tick`): This is a special tag you can declare
+2. _Tick Functions_ (`#minecraft:tick`): This is a special tag you can declare
    that will run every function declared in it every tick, it is best practice
    to only have one of these function in a datapack at a time.
 
@@ -110,13 +110,21 @@ match/are equal. You can learn more about `execute if` on the
 
 ## Q: How do you do math/expressions?
 
-MCFunction does math in an interesting way; it uses scoreboard operations in
-order to do math. Using the `scoreboard players operation` subcommand, you can
-do a
+MCFunction uses scoreboard operations and the `/compute` command in order to do
+math. Using the `scoreboard players operation` subcommand, you can do a
 [variety of math operations](https://minecraft.wiki/w/Scoreboard#Score_operations).
+Scoreboards do not provide complex math operations like trig functions,
+absolutes, a pre-defined Pi, square root or even floating point numbers! These
+all must be emulated either by hand or with a third-party library.
+
+As of 26.3, you can now use
+[number providers](/wiki/files/predicates#number-providers) with the `/compute`
+command to do operations such as average (`minecraft:avg`), trigonometry, and
+float division and operations.
 
 :::note
-MCFunction does not come with complex math operations like trig functions, absolutes, a
-pre-defined Pi, or even square root! These all must be implemented either by
-hand or with a third-party library.
+There are some limitations that exist with `/compute`, and using it will not
+allow you to store floating point values in a scoreboard.
 :::
+
+<!-- TODO: improve this section -->

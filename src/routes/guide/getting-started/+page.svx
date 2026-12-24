@@ -6,11 +6,11 @@ description:
   step-by-step tutorial will help you understand the basics of datapack
   creation, even if you have little coding knowledge. Start enhancing your
   Minecraft experience today!
-version: 26.2
+version: 26.4.1
 ---
 
 <script lang="ts">
-import { Discord } from '$lib/reusables';
+  import { Discord } from "#lib/reusables/index.ts";
 </script>
 
 # How to make a Minecraft Datapack
@@ -21,7 +21,7 @@ features and mechanics by using Minecraft commands, advancements, worldgen, and
 more! This guide will walk you through the process of creating your first
 Minecraft datapack from scratch in the latest version.
 
-:::info
+:::note
 
 If you don't know what datapacks are, then take this explanation. Datapacks are
 essentially add-ons to Minecraft which can change the game, whether by adding a
@@ -33,29 +33,29 @@ that they're really easy to create, even if you have little coding knowledge
 This guide will help you to create your first datapack, whether you've never
 tried coding before or if you've got loads of experience. The process of coding
 a datapack is a bit different to other typical programs. By the end of this
-tutorial, you'll have made a simple datapack which makes **arrows explode when
-they land!**
+tutorial, you'll have made a simple datapack which makes _arrows explode when
+they land!_
 
 ## Prerequisites
 
 Minecraft Datapacks basically just consist of text files inside folders. For
 this reason, you can _technically_ make a datapack with just the default text
-editor and a file explorer. However, if you are able to, we **highly suggest**
+editor and a file explorer. However, if you are able to, we _highly suggest_
 downloading a code editor such as Visual Studio Code.
 
 With VS Code, you will be able to view errors in your datapack, autocomplete
 commands, and highlight syntax with different colors so that making datapacks
 isn't as painful as using Notepad.
 
-- Download Visual Studio Code: https://code.visualstudio.com/download
+- Download Visual Studio Code: <https://code.visualstudio.com/download>
 - Get the VS Code extensions for datapack development:
-  https://marketplace.visualstudio.com/items?itemName=amandin.dpc-pack
+  <https://marketplace.visualstudio.com/items?itemName=amandin.dpc-pack>
 
-:::info
+:::tip
 
 If you prefer not to download programs, then you can use a web version of Visual
 Studio Code which essentially has all the same features, except it can be slower
-or more difficult to work with. https://vscode.dev/
+or more difficult to work with. <https://vscode.dev/>
 
 :::
 
@@ -63,9 +63,9 @@ or more difficult to work with. https://vscode.dev/
 
 <!-- <b style="color: #2563eb;">Learn:</b> How to set up an empty datapack to start working in -->
 
-The first step when creating a datapack is to **make a new world** to test it
-in. Go ahead and do that now - make sure that your world has **commands enabled**
-and it is set to **creative mode**. In the world, you will need to run the
+The first step when creating a datapack is to _make a new world_ to test it in.
+Go ahead and do that now - make sure that your world has _commands enabled_ and
+it is set to _creative mode_. In the world, you will need to run the
 `/datapack create` command - it will create your datapack folder as well as the
 necessary metadata for you, which saves you a bunch of time.
 
@@ -104,7 +104,7 @@ containing the basic information about the pack, such as what versions it works
 in. `/datapack create` made this file automatically, but you can open the file
 like normal and view it if you want:
 
-```json:pack.mcmeta
+```json title="pack.mcmeta"
 {
   "pack": {
     "description": "This is an example datapack",
@@ -133,7 +133,7 @@ create `pack.mcmeta` (as shown above) and the `data` folder.
 
 ## Writing your first function
 
-:::info
+:::note
 
 What are functions? In short, functions are the majority of what makes up most
 datapacks. A function is a file containing Minecraft commands. When a function
@@ -146,12 +146,12 @@ Let's get started by writing one simple function. In traditional programming
 fashion, let's make a function which sends "Hello World" to chat.
 
 1. Open your empty `data` folder.
-2. In the `data` folder, create a new folder. This folder is your
-   **namespace** - it will contain all the data specific to your datapack.
-   Usually this needs to have a **unique name** (one which other people would
-   not have picked), but for this tutorial just call it `example`.
+2. In the `data` folder, create a new folder. This folder is your _namespace_ -
+   it will contain all the data specific to your datapack. Usually this needs to
+   have a _unique name_ (one which other people would not have picked), but for
+   this tutorial just call it `example`.
 3. In the `example` folder, create a folder called `function`. This folder will
-   contain all the **.mcfunction** files.
+   contain all the _.mcfunction_ files.
 
 You should now have a folder structure that looks something like this:
 
@@ -174,7 +174,7 @@ Visual Studio Code)
 
 Inside `hello_world.mcfunction`, put the following:
 
-```mcfunction:hello_world.mcfunction
+```mcfunction title="hello_world.mcfunction"
 # Show the player Hello World on their screen
 title @s title "Hello World!"
 
@@ -182,7 +182,7 @@ title @s title "Hello World!"
 give @s diamond
 ```
 
-:::info
+:::note
 
 Commands in functions shouldn't have the default slash `/` symbol which in-world
 commands have! Having the `/` before a command will make the mcfunction invalid
@@ -190,8 +190,8 @@ and fail when it tries to run
 
 :::
 
-It's that simple! Once you **save that file**, and then run `/reload` (or if
-that doesn't work, rejoin your world), you should be able to use the following
+It's that simple! Once you _save that file_, and then run `/reload` (or if that
+doesn't work, rejoin your world), you should be able to use the following
 command to run the function:
 
 ```mcfunction
@@ -208,12 +208,12 @@ won't be too difficult.
 Let's break down the idea into smaller steps. Remember, we want to create a
 datapack which makes arrows explode.
 
-1. **Detect when an arrow lands on the ground**. We can do this by running a
+1. _Detect when an arrow lands on the ground_. We can do this by running a
    command on a loop which will select any arrow on the ground and then run a
    function.
-2. **Create an explosion**. This is as simple as summoning a TNT at the position
+2. _Create an explosion_. This is as simple as summoning a TNT at the position
    of the arrow.
-3. **Remove the arrow**. If you don't do this, then it will keep on exploding
+3. _Remove the arrow_. If you don't do this, then it will keep on exploding
    forever.
 
 The next steps of this guide will guide you through the typical process of each
@@ -250,13 +250,13 @@ The final path would look like this:
 /world/datapacks/example_datapack/data/minecraft/tags/function/tick.json
 ```
 
-**`tick.json` is NOT a function**. In `tick.json`, we are going to put a **list
-of functions** which we want to run every tick. If you put any commands in
+_`tick.json` is NOT a function_. In `tick.json`, we are going to put a _list
+of functions_ which we want to run every tick. If you put any commands in
 tick.json, it will break your pack.
 
 In `tick.json`, put the following:
 
-```json:tick.json
+```json title="tick.json"
 {
   "values": ["example:loop"]
 }
@@ -275,8 +275,8 @@ that the chat is being spammed with "Hi" over and over again!
 Now we've created a function which will run infinitely on a loop, we can move on
 to detecting when an arrow is in the ground.
 
-As far as the game is concerned, an arrow is an **entity**, just like a pig, cow
-or zombie. Minecraft gives us a special way to **select** any types of entities
+As far as the game is concerned, an arrow is an _entity_, just like a pig, cow
+or zombie. Minecraft gives us a special way to _select_ any types of entities
 with [target selectors](/wiki/concepts/target-selectors). Once we've selected an
 entity, we can use the [/execute](/wiki/command/execute) command to run a
 command as the entity.
@@ -293,14 +293,14 @@ you only want the code, scroll past this section.
 Target selectors are a special bit of code we can use to find an entity in the
 world. They all start with an `@` symbol. There are 6 base target selectors:
 
-| Target Selector | Description                                                                                                                                                                |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@e`            | **All Entities** - By itself, this selector will select every single entity which is currently loaded in the world.                                                        |
-| `@s`            | **This Entity** - This selector will select the entity which is currently running the command. For example, if I run a command as @s, then it will run the commands as me. |
-| `@a`            | **All Players** - This selects all currently online players. (All players are always loaded in the world).                                                                 |
-| `@r`            | **Random Player** - This selects one random player.                                                                                                                        |
-| `@p`            | **Nearest Player** - This selects the nearest player to the position this command is ran from.                                                                             |
-| `@n`            | **Nearest Entity** - This selects the nearest entity (player or non-player) to the position this command is ran from.                                                      |
+| Target Selector | Description                                                                                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@e`            | _All Entities_ - By itself, this selector will select every single entity which is currently loaded in the world.                                                        |
+| `@s`            | _This Entity_ - This selector will select the entity which is currently running the command. For example, if I run a command as @s, then it will run the commands as me. |
+| `@a`            | _All Players_ - This selects all currently online players. (All players are always loaded in the world).                                                                 |
+| `@r`            | _Random Player_ - This selects one random player.                                                                                                                        |
+| `@p`            | _Nearest Player_ - This selects the nearest player to the position this command is ran from.                                                                             |
+| `@n`            | _Nearest Entity_ - This selects the nearest entity (player or non-player) to the position this command is ran from.                                                      |
 
 On its own, a base target selector (like in the table) does not do much. We can
 narrow down the selection even more by using criteria. Criteria are put in
@@ -314,12 +314,12 @@ I'm not going to explain every single criteria you can use - you can view a list
 [here](/wiki/concepts/target-selectors#additional-arguments). These are the
 basic ones which you might see quite often:
 
-| Criteria                 | Description                                                                                                                                                                                                                                                      |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `[type=minecraft:arrow]` | **Entity Type** - This criteria will narrow down the selection to only include entities of a certain type. For good pack optimization, you should use this often.                                                                                                |
-| `[distance=..5]`         | **Distance to entity** - This criteria will only include entities based on their distance to their distance to the current position. `..` can be used to represent a greater/less than symbol - for example, `..5` means less than 5 blocks away.                |
-| `[limit=2]`              | **Limit selection** - Using the `limit` criteria, you can make specify a max amount of entities to be selected. This is often used in conjunction with the `sort` criteria. For example, `@e[sort=nearest,limit=1]` would select the nearest entity of any type. |
-| `[nbt={key:value}]`      | **Entity Data** - This criteria will select entities if their NBT (entity data) matches a pattern. (note: if you do this loads of times, it might start to be a bit laggy!)                                                                                      |
+| Criteria                 | Description                                                                                                                                                                                                                                                    |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `[type=minecraft:arrow]` | _Entity Type_ - This criteria will narrow down the selection to only include entities of a certain type. For good pack optimization, you should use this often.                                                                                                |
+| `[distance=..5]`         | _Distance to entity_ - This criteria will only include entities based on their distance to their distance to the current position. `..` can be used to represent a greater/less than symbol - for example, `..5` means less than 5 blocks away.                |
+| `[limit=2]`              | _Limit selection_ - Using the `limit` criteria, you can make specify a max amount of entities to be selected. This is often used in conjunction with the `sort` criteria. For example, `@e[sort=nearest,limit=1]` would select the nearest entity of any type. |
+| `[nbt={key:value}]`      | _Entity Data_ - This criteria will select entities if their NBT (entity data) matches a pattern. (note: if you do this loads of times, it might start to be a bit laggy!)                                                                                      |
 
 ### How are we going to use them?
 
@@ -331,13 +331,13 @@ the air. To select arrows in the ground, we can check if they have the data
 This target selector can be used in an `execute` command to run a command as the
 entity. Try putting this in your `loop.mcfunction`:
 
-```mcfunction:loop.mcfunction
+```mcfunction title=loop.mcfunction
 execute as @e[type=arrow,nbt={inGround:1b}] run say I'm an arrow, I'm in the ground!
 ```
 
-`/reload` your datapack and fire an arrow at a block. You should see that
-your chat is spammed with messages, meaning that we successfully selected arrows
-in the ground, and executed a command as them!
+`/reload` your datapack and fire an arrow at a block. You should see that your
+chat is spammed with messages, meaning that we successfully selected arrows in
+the ground, and executed a command as them!
 
 ## Make it go boom
 
@@ -367,7 +367,7 @@ Then, we just need to copy this command and make it kill the arrow after the
 explosion has happened. This is as simple as it sounds - we can use `/kill` to
 remove the arrow. Your finished `loop.mcfunction` should look like this:
 
-```mcfunction:loop.mcfunction
+```mcfunction title="loop.mcfunction"
 execute as @e[type=arrow,nbt={inGround:1b}] at @s run summon tnt ~ ~ ~ {fuse:0}
 kill @e[type=arrow,nbt={inGround:1b}]
 ```
@@ -376,10 +376,10 @@ kill @e[type=arrow,nbt={inGround:1b}]
 
 In reality, this method might be a bit laggy if there are a lot of `arrow`s in
 the world. A better system would involve creating a function which referenced
-`@s` (the "current" entity) instead of `@e[...]`, and then running that
-function as all `arrow`s in the ground. This way, we only use `@e[...]` once,
-which is a lot more efficient. However, for the purposes of this tutorial, it
-doesn't matter at all.
+`@s` (the "current" entity) instead of `@e[...]`, and then running that function
+as all `arrow`s in the ground. This way, we only use `@e[...]` once, which is a
+lot more efficient. However, for the purposes of this tutorial, it doesn't
+matter at all.
 
 :::
 

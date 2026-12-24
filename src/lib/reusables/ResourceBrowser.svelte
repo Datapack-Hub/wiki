@@ -30,13 +30,25 @@
    */
   const topics = [
     { id: "commands", label: "Commands", match: /\bcommands?\b|(^|\s)\/\w+|tellraw|summon|suggestions?/i },
-    { id: "datapacks", label: "Datapacks", match: /data ?packs?|functions?|advancements?|predicates?|recipes?|tag files?/i },
+    {
+      id: "datapacks",
+      label: "Datapacks",
+      match: /data ?packs?|functions?|advancements?|predicates?|recipes?|tag files?/i,
+    },
     { id: "resourcepacks", label: "Resource Packs", match: /resource ?packs?|textures?|assets?|shaders?/i },
     { id: "text", label: "Text & JSON", match: /\bjson\b|text components?|\btext\b|tellraw/i },
     { id: "worldgen", label: "Worldgen & Structures", match: /world ?gen|world generation|structures?/i },
-    { id: "models", label: "Models & Animation", match: /models?\b|animat|blockbench|display entit|armor ?stands?|\bpose/i },
+    {
+      id: "models",
+      label: "Models & Animation",
+      match: /models?\b|animat|blockbench|display entit|armor ?stands?|\bpose/i,
+    },
     { id: "shaders", label: "Shaders", match: /shaders?/i },
-    { id: "debugging", label: "Debugging & Profiling", match: /debug|breakpoints?|profil|benchmark|logg(ing|er)|\btick\b/i },
+    {
+      id: "debugging",
+      label: "Debugging & Profiling",
+      match: /debug|breakpoints?|profil|benchmark|logg(ing|er)|\btick\b/i,
+    },
     { id: "vanilla", label: "Vanilla Files", match: /vanilla|mcmeta/i },
     { id: "updates", label: "Version Changes", match: /versions?\b|snapshots?|differences/i },
     { id: "learning", label: "Tutorials & Guides", match: /tutorials?|guides?|questions|\bwiki\b|youtube/i },
@@ -61,7 +73,7 @@
           haystack: text.toLowerCase(),
         };
       }),
-    })),
+    }))
   );
 
   let query = $state("");
@@ -76,10 +88,10 @@
       .map(section => ({
         ...section,
         resources: section.resources.filter(
-          r => (!activeTopic || r.topics.has(activeTopic)) && matchesSearch(r.haystack),
+          r => (!activeTopic || r.topics.has(activeTopic)) && matchesSearch(r.haystack)
         ),
       }))
-      .filter(section => section.resources.length > 0),
+      .filter(section => section.resources.length > 0)
   );
 
   const total = $derived(indexed.reduce((n, s) => n + s.resources.length, 0));
@@ -93,10 +105,10 @@
         ...topic,
         count: indexed.reduce(
           (n, s) => n + s.resources.filter(r => r.topics.has(topic.id) && matchesSearch(r.haystack)).length,
-          0,
+          0
         ),
       }))
-      .filter(topic => topic.count > 0 || topic.id === activeTopic),
+      .filter(topic => topic.count > 0 || topic.id === activeTopic)
   );
 
   function toggleTopic(id: TopicId) {
@@ -146,7 +158,11 @@
 
 {#each filtered as section (section.id)}
   <h2 id={section.id}>
-    {section.title}<a href="#{section.id}" title="Copy Link" tabindex="-1" aria-hidden="true"
+    {section.title}<a
+      href="#{section.id}"
+      title="Copy Link"
+      tabindex="-1"
+      aria-hidden="true"
       onclick={e => navigator.clipboard.writeText(e.currentTarget.href)}>
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -157,9 +173,10 @@
         stroke-linecap="round"
         stroke-linejoin="round"
         stroke-width="2"
-        class="inline-block"
-        ><path stroke="none" d="M0 0h24v24H0z" /><path
-          d="m9 15 6-6m-4-3 .46-.54a5 5 0 0 1 7.07 7.08L18 13m-5 5-.4.53a5.07 5.07 0 0 1-7.12 0 4.97 4.97 0 0 1 0-7.07L6 11" /></svg>
+        class="inline-block">
+        <path stroke="none" d="M0 0h24v24H0z" /><path
+          d="m9 15 6-6m-4-3 .46-.54a5 5 0 0 1 7.07 7.08L18 13m-5 5-.4.53a5.07 5.07 0 0 1-7.12 0 4.97 4.97 0 0 1 0-7.07L6 11" />
+      </svg>
     </a>
   </h2>
 

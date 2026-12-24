@@ -6,7 +6,7 @@ description:
   functions are run independently and one after another - for example, if you
   run `function1` and then `function2`, then `function2` will only run once
   `function1` has finished."
-version: 26.2
+version: 26.4.1
 ---
 
 # /function command
@@ -19,12 +19,12 @@ are run independently and one after another - for example, if you run
 
 ## Syntax
 
-- **`function <namespace>:<function>`**: Runs the `.mcfunction` file at
+- _`function <namespace>:<function>`_: Runs the `.mcfunction` file at
   `data/<namespace>/function/<function>`
-- **`function <namespace>:<function> {key:value}`**: Runs the `.mcfunction` file
+- _`function <namespace>:<function> {key:value}`_: Runs the `.mcfunction` file
   at `data/<namespace>/function/<function>`, and uses the `{key:value}` if the
   function is a macro function.
-- **`function <namespace>:<function> with (block <targetPos>|entity <target>|storage <id>) <path>`**:
+- _`function <namespace>:<function> with (block <targetPos>|entity <target>|storage <id>) <path>`_:
   Runs the `.mcfunction` file at `data/<namespace>/function/<function>`, and
   uses the NBT source if the function is a macro function.
 

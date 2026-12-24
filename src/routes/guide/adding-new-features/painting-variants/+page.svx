@@ -3,7 +3,7 @@ title: Adding Paintings
 description:
   "Learn how to add custom paintings to Minecraft just with a datapack and a
   resourcepack!"
-version: 26.2
+version: 26.4.1
 ---
 
 # How to add custom paintings
@@ -14,7 +14,7 @@ paintings, which will show up in the creative inventory.
 This will only work in 1.21+, as custom painting variants were added in the
 snapshot 24w18a.
 
-:::info
+:::note
 
 This guide requires you to have at least a small understanding of datapacks. If
 you don't understand this guide, you can read the
@@ -33,7 +33,7 @@ but it has to be in the `.json` file format. For the purposes of this tutorial,
 we're going to call it `example_painting.json`. Inside, we will put and
 configure these settings:
 
-```json:example_painting.json
+```json title="example_painting.json"
 {
   "asset_id": "<namespace>:example_painting-texture",
   "title": "Example Painting",
@@ -65,7 +65,7 @@ creative inventory. To do this, create a new file called `placeable.json` under
 `data/minecraft/tags/painting_variant/placeable.json`. Please note that the
 exact spelling and the use of the Minecraft namespace is required here!
 
-```json:placeable.json
+```json title="placeable.json"
 {
   "values": [
     "<namespace>:example_painting"
@@ -88,7 +88,7 @@ use a resourcepack translation file. Which can be added into
 ## See it in action
 
 Once you save the above files, you need to reload the resource pack with the
-keybind **F3 + T** in-game. You will also need to leave and rejoin the world to
+keybind _F3 + T_ in-game. You will also need to leave and rejoin the world to
 update the datapack.
 
 :::warning

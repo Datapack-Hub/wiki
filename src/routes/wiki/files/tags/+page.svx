@@ -4,7 +4,7 @@ description:
   "Registry tags, not to be confused with [entity tags](/wiki/command/tag), are
   essentially lists of groups such as blocks, items, entity types, etc. They use
   JSON format and are located in the `data/<namespace>/tags/<category>` folder."
-version: 26.2
+version: 26.4.1
 ---
 
 # Tags
@@ -73,7 +73,7 @@ Tag files follow a very simple format, with two fields.
     `{"required": false, "id":"minecraft:stick"}`). If `required` is `false`,
     the tag will still skip nonexistent ids.
 
-:::info
+:::note
 
 Tags can also reference other tags. For example, if a tag file contains
 `#minecraft:logs`, it will also contain the entire contents of the

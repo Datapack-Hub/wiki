@@ -43,7 +43,7 @@ For local development you need:
 
 - a [GitHub account](https://github.com/signup);
 - [Git](https://git-scm.com/downloads);
-- Node.js `^20.19.0` or `>=22.12.0`; and
+- Node.js `^26.15.1`; and
 - npm, which is included with Node.js.
 
 The Node.js range comes from the version of Vite used by the project. The repository enables strict engine checks, so
@@ -102,12 +102,12 @@ Open the local URL printed in the terminal. Vite reloads the page as files chang
 
 Available scripts are:
 
-| Command               | Purpose                                           |
-| --------------------- | ------------------------------------------------- |
-| `npm run dev`         | Start the development server.                     |
-| `npm run check`       | Run Svelte and TypeScript diagnostics.            |
-| `npm run check:watch` | Run diagnostics continuously while editing.       |
-| `npm run build`       | Create a production build.                        |
+| Command               | Purpose                                     |
+| --------------------- | ------------------------------------------- |
+| `npm run dev`         | Start the development server.               |
+| `npm run check`       | Run Svelte and TypeScript diagnostics.      |
+| `npm run check:watch` | Run diagnostics continuously while editing. |
+| `npm run build`       | Create a production build.                  |
 
 There is currently no separate unit-test, end-to-end-test, or lint script. `check`, `build`, and manual review are
 therefore important before every pull request.
@@ -128,7 +128,7 @@ therefore important before every pull request.
 | `svelte.config.js`                  | MDsveX, syntax highlighting, and Svelte setup. |
 | `vite.config.ts`                    | Vite, SvelteKit, and Tailwind configuration.   |
 
-The site uses SvelteKit 2, Svelte 5, MDsveX, Tailwind CSS 4, and TypeScript. Most article contributions require only
+The site uses SvelteKit 3, Svelte 5, MDsveX, Tailwind CSS 4, and TypeScript. Most article contributions require only
 Markdown.
 
 ## Editing or Creating Article Pages
@@ -168,7 +168,7 @@ Start a new page with:
 title: "Example Page"
 description: "A short, plain-language summary of what readers will learn on this page."
 tags: guide, beginner
-version: "26.2"
+version: "26.4.1"
 ---
 
 # Example Page
@@ -244,7 +244,7 @@ only when an image needs additional attributes such as a controlled width:
 
 ```md
 <script lang="ts">
-  import ArticleImage from "$lib/reusables/ArticleImage.svelte";
+  import ArticleImage from "#lib/reusables/ArticleImage.svelte";
 </script>
 
 <ArticleImage
@@ -272,11 +272,11 @@ case-sensitive, even if your local filesystem is not.
 
 ### MDsveX Formatting
 
-Supported highlighted code-block languages are `mcfunction`, `json`, `md`, and `javascript`. Add a filename after the
+Supported highlighted code-block languages are `mcfunction`, `json`, `md`, and `javascript` (similar to SNBT). Add a filename after the
 language to title a block:
 
 ````md
-```json:pack.mcmeta
+```json title="pack.mcmeta"
 {
   "pack": {
     "pack_format": 107,
@@ -288,18 +288,54 @@ language to title a block:
 
 Use an unlabelled code fence for unsupported languages.
 
-Available admonition types are `note`, `tip`, `warning`, and `info`:
+You can also use transformer syntax such as `// [!code highlight]` to highlight lines of code:
+
+````md
+```mcfunction title="example.mcfunction"
+execute as @a run say hello world # [!code highlight]
+```
+````
+
+> [!NOTE]
+> Use the comment syntax of the language when using transformers, for example, mcfunction's would be `# [!code highlight]`
+
+Optionally, you can also use the "meta syntax" by adding curly braces and a list of ranges of lines to highlight:
+
+````md
+```mcfunction title="example.mcfunction" {1,3-4}
+execute as @a run say 1 
+execute as @a run say 2 # this line would NOT be highlighted
+execute as @a run say 3 
+execute as @a run say 4 
+```
+````
+
+Or highlight every word with `[!code word:<word here>]`
+
+````md
+```mcfunction title="example.mcfunction"
+# [!code word:run]
+execute as @a run say 1 
+execute as @a run say 2 # this line would NOT be highlighted
+execute as @a run say 3 
+execute as @a run say 4 
+```
+````
+
+Other transformers that are included with this repo include: `[!code focus]` (blurs lines not listed as focus)
+
+Available admonition types are `note`, `tip`, `warning`, `caution` and `important`:
 
 ```md
-:::info
+:::note
 
 Supporting information goes here.
 
 :::
 ```
 
-Reusable article components are exported from `$lib/reusables`. Follow an existing page that uses the component and
-avoid creating custom markup when a shared component already solves the problem.
+Reusable article components are exported from `#lib/reusables/index.ts`. Follow an existing page that uses the component
+and avoid creating custom markup when a shared component already solves the problem.
 
 ### Add the Page to Navigation
 

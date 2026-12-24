@@ -3,14 +3,14 @@ title: Scoreboards
 description:
   Scoreboards are a way of storing numerical data attributed to a player or
   entity in a Minecraft Datapack.
-version: 26.2
+version: 26.4.1
 ---
 
 # Scoreboards
 
 Scoreboards are a key/value system for storing numbers bound to a player in
 Minecraft. On a scoreboard objective, each player can have a score, which is an
-integer value. This player does not need to exist - **fake players** can be used
+integer value. This player does not need to exist - _fake players_ can be used
 to store a number without attaching it to a player but rather an arbitrary name.
 
 You can modify objectives with the `/scoreboard` or `/execute store` commands.
@@ -48,7 +48,7 @@ This would create the following scoreboard:
 | Player2  | 100            |
 | Silabear | 20             |
 
-You can also put **fake players** on a dummy objective. These work just like
+You can also put _fake players_ on a dummy objective. These work just like
 normal players on an objective, except they don't exist. You can specify a fake
 player by using a special character such as a `#`, `$`, `.`, etc. before the
 name. For example:

@@ -4,7 +4,7 @@ description:
   "Commands tell the game to do things. [Functions](/wiki/files/functions) are
   files which are made up of many commands. They form the basic building blocks
   for any function datapack."
-version: 26.2
+version: 26.4.1
 ---
 
 # Commands
@@ -15,7 +15,7 @@ made primarily of [functions](/wiki/files/functions) - functions are just lists
 of commands ran in order.
 
 There are too many commands for this wiki to go over each one individually.
-However, important commands can be found in the **Command Reference** section of
+However, important commands can be found in the _Command Reference_ section of
 the sidebar.
 
 ## Command Context

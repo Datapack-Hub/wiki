@@ -19,14 +19,14 @@ methods for debugging datapacks.
 Bugs are a fancy programmer term for an error in your code. There are two main
 types of bugs:
 
-- **Syntax error**: This is a bug in the actual written code. This is caused by
+- _Syntax error_: This is a bug in the actual written code. This is caused by
   the code you write being incorrectly written so that the computer literally
   can't read it. For example, writing `executr as @a` would be a syntax error
   because `executr` isn't a command.
-- **Logic error**: This is a bug where the written code is correctly written,
-  but the code doesn't do what you want it to. This is caused by a mistake in
-  the code logic. In the simplest example, if you want to give a player 32
-  diamonds, but you accidentally wrote 322.
+- _Logic error_: This is a bug where the written code is correctly written, but
+  the code doesn't do what you want it to. This is caused by a mistake in the
+  code logic. In the simplest example, if you want to give a player 32 diamonds,
+  but you accidentally wrote 322.
 
 ## Finding and debugging syntax errors
 
@@ -39,14 +39,14 @@ Edition starts", then just starting the game.
 
 ![A guide on how to open the Minecraft launchers output logs](/images/guides/debugging/open-launcher-output-logs.png)
 
-Syntax errors will show up in **red text** when you `/reload` your datapack. But
-sometimes other errors can also show in **yellow text** instead.
+Syntax errors will show up in _red text_ when you `/reload` your datapack. But
+sometimes other errors can also show in _yellow text_ instead.
 
 Let's take this image as an example:
-![Output log with an error.](/images/guides/debugging/output-log-error.png) Here, the
-error tells you exactly where the error is - in this case it's in the function
-"be:give" at line 1 after ".... give @s". And indeed I did spell "loot" as
-"lot", which caused the error.
+![Output log with an error.](/images/guides/debugging/output-log-error.png)
+Here, the error tells you exactly where the error is - in this case it's in the
+function "be:give" at line 1 after ".... give @s". And indeed I did spell "loot"
+as "lot", which caused the error.
 ![Code with a syntax error](/images/guides/debugging/code-syntax-error.png)
 
 ## Finding logic errors
@@ -56,12 +56,12 @@ incorrect with the code you wrote, it just does something other than what you
 want it to do.
 
 An easy way to find where a logic error is in the code is to make use of the
-`say` or `tellraw` command. These commands will send **any message** to the
-chat, making it easy for you to know when and if your code actually runs **as
-you expect it to**. You can easily put a
+`say` or `tellraw` command. These commands will send _any message_ to the chat,
+making it easy for you to know when and if your code actually runs _as
+you expect it to_. You can easily put a
 `say Function <function_name> ran correctly` command in your function - If the
 function runs, then it will send a message to the chat. It will also send the
-**name of the entity that ran the function** to the chat, so you can see if your
+_name of the entity that ran the function_ to the chat, so you can see if your
 function is executed by the correct entity.
 
 Similarly, you can use the `tellraw` command for more advanced debugging. The

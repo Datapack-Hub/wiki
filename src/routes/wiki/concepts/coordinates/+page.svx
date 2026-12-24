@@ -5,7 +5,7 @@ description:
   are used to represent positions of entities, blocks, particles, sounds and
   more. In commands, they are represented as simply `x y z`, where `x`, `y`, and
   `z` are decimal numbers representing the coordinates on each axis."
-version: 26.2
+version: 26.4.1
 ---
 
 # Coordinates
@@ -24,10 +24,11 @@ locked to the grid - they can be at decimal positions (and usually are).
 
 The center of a block would be represented by the coordinates `x.5 y.5 z.5`.
 
-When using integer coordinates it won't be `x.0 y.0 z.0` but rather `x.5 y.0 z.5`.
-For example, the command `summon creeper 0 0 0` will actually spawn the creeper at `0.5 0.0 0.5`.
+When using integer coordinates it won't be `x.0 y.0 z.0` but rather
+`x.5 y.0 z.5`. For example, the command `summon creeper 0 0 0` will actually
+spawn the creeper at `0.5 0.0 0.5`.
 
-:::info
+:::note
 
 Every command and function in Minecraft is always executed at a position. This
 is usually the world spawn. You can change this using the commands "execute at"

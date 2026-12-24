@@ -3,7 +3,7 @@ title: Recipes for your Custom Items
 description:
   "Learn how to make custom crafting recipes for custom items in Minecraft
   Datapacks."
-version: 26.2
+version: 26.4.1
 ---
 
 # Creating Recipes for your Custom Items
@@ -19,7 +19,7 @@ The second method is for all version before 1.20.5.
 This is the easier method of the two, only requiring you to put the item id and
 components into the recipe output.
 
-:::info
+:::note
 
 Note that there is currently no way to specify item components in the recipe's
 input items, only in the result. Meaning your custom item can't (easily) be
@@ -33,7 +33,7 @@ whatever, but has to end in the `.json` file format.
 
 Here is an example of a recipe with the output of a custom item:
 
-```json:scuteaxe.json
+```json title="scuteaxe.json"
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
@@ -73,12 +73,12 @@ Here is an example of a recipe with the output of a custom item:
 In the example, you can see that the result has a `"components"` field, where
 you can list the components that your custom item should have. I can also
 recommend a useful site for generating recipes with specified components:
-https://misode.github.io/recipe/
+<https://misode.github.io/recipe/>
 
 ## 1.20.4 and below
 
-**This part of the guide assumes that you already knowledge some basic commands
-and how crafting recipes and advancements work.**
+_This part of the guide assumes that you already knowledge some basic commands
+and how crafting recipes and advancements work._
 
 To create a crafting recipe for one of your custom items, you need just a little
 bit more than for a normal recipe. This is because of the fact that you couldn't
@@ -87,7 +87,7 @@ workaround.
 
 Let's create the recipe first:
 
-```json:scuteaxe.json
+```json title="scuteaxe.json"
 {
     "type": "minecraft:crafting_shaped",
     "pattern": [
@@ -117,7 +117,7 @@ react when we craft the recipe. For this we use the `recipe_crafted` trigger.
 _With some trickery, here it is also possible to make the ingredients require
 certain nbt._
 
-```json:craft_scuteaxe.json
+```json title="craft_scuteaxe.json"
 {
     "criteria": {
         "requirement": {
@@ -137,7 +137,7 @@ Lastly we have to make the actual function that handles the item switching. You
 can either use a `give` command or, what I recommend more, define the item in a
 separate loot table and then use the `loot` command.
 
-```mcfunction:craft_scuteaxe.mcfunction
+```mcfunction title="craft_scuteaxe.mcfunction"
 clear @s knowledge_book
 advancement revoke @s only <namespace>:craft_scuteaxe
 # Any code can go here, this will run when the player crafts the item.

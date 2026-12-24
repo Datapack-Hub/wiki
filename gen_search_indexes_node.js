@@ -1,34 +1,25 @@
 // Compatibility for Node.js
 // Use the Bun script if you are using Bun
 
-import { createConsola } from "consola";
-import fg from "fast-glob";
-import matter from "gray-matter";
+import matter from "@11ty/gray-matter";
 import { readFile, writeFile } from "node:fs/promises";
 import { stripHtml } from "string-strip-html";
 import RemoveMarkdown from "remove-markdown";
+import { glob } from "node:fs/promises";
+import path from "path";
 
-const log = createConsola({
-  formatOptions: {
-    date: true,
-  },
-});
+const start = performance.now();
 
 const posts = [];
-const matchingFiles = fg.stream("**/+page.svx", { dot: true });
+const matchingFiles = glob("**/+page.svx", { dot: true, cwd: "./src/routes" });
 
 // read all routes
 for await (const file of matchingFiles) {
-  const rawContent = await readFile(file);
+  const rawContent = await readFile(`./src/routes/${file}`);
 
-  log.info("Transforming", file);
+  const filePath = path.posix.parse(file.replaceAll(path.sep, path.posix.sep)).dir; // get file path without extension
+  console.log("Transforming", filePath);
   const frontmatter = matter(rawContent); // parse markdown front matter
-
-  const filePath = file
-    .replaceAll("\\\\", "/")
-    .replace(/^\.\/?/, "")
-    .replace(/^src\/routes\/?/, "")
-    .replace(/\/?\+page\.svx$/, "");
 
   // add to posts
   const contentNoHtml = stripHtml(frontmatter.content).result;
@@ -46,7 +37,7 @@ for await (const file of matchingFiles) {
 }
 
 // write to file
-log.start("Writing to file...");
+console.log("Writing to file...");
 await writeFile("./src/routes/search.json/meta.json", JSON.stringify(posts));
 
-log.success("Done!");
+console.log(`Done! Completed in ${(performance.now() - start).toFixed(2)}ms`);

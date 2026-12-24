@@ -6,7 +6,6 @@
 
 <script lang="ts">
   import { page } from "$app/state";
-  import Seo from "sk-seo";
   import type { Snippet } from "svelte";
   import Version from "./reusables/Version.svelte";
 
@@ -21,22 +20,25 @@
   const { children, title, description, version }: Props = $props();
 </script>
 
-<Seo
-  title="{title ? title + ' - ' : ''} Datapack Wiki"
-  {description}
-  author="Datapack Wiki"
-  siteName="Datapack Wiki"
-  keywords="datapacks, datapack wiki, datapack docs, minecraft datapacks, datapack help, datapack creation, dph"
-  name="Datapack Wiki"
-  schemaOrg={true}
-  canonical="https://datapack.wiki{page.url.pathname}"
-  socials={[
-    "https://discord.datapackhub.net",
-    "https://planetminecraft.com/group/datapack_hub/",
-    "https://github.com/Datapack-Hub",
-    "https://x.com/DatapackHub",
-    "https://instagram.com/datapackhub",
-  ]} />
+<svelte:head>
+  <title>{title ? title + " - " : ""} Datapack Wiki</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content="{title ? title + ' - ' : ''} Datapack Wiki" />
+  <meta property="og:site_name" content="Datapack Wiki" />
+  <meta property="og:url" content="datapack.wiki" />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://datapack.wiki{page.url.pathname}" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:author" content="Datapack Hub" />
+  <meta
+    name="keywords"
+    content="datapacks, datapack wiki, datapack docs, minecraft datapacks, datapack help, datapack creation, dph" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://datapack.wiki{page.url.pathname}" />
+</svelte:head>
 
 <main class="md article-shell" class:home-page={page.url.pathname === "/"} id="main_content">
   {#if version}

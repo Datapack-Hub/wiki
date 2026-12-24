@@ -1,11 +1,11 @@
 {
-  "plugins": ["prettier-plugin-svelte"],
+  "plugins": ["prettier-plugin-svelte", "@mdsvex/prettier-plugin"],
   "overrides": [
     { "files": "*.svelte", "options": { "parser": "svelte" } },
     {
       "files": "*.svx",
       "options": {
-        "parser": "markdown",
+        "parser": "mdsvex",
         "printWidth": 80
       }
     }

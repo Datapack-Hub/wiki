@@ -4,7 +4,7 @@
   import SearchBox from "./SearchBox.svelte";
 
   // ! IMPORTANT: If you want to add pages or categories, this is not the place to do it!
-  import { windowInfo } from "$lib/stores.svelte";
+  import { windowInfo } from "#lib/stores.svelte.ts";
 
   import IconCredits from "~icons/tabler/address-book";
   import IconResources from "~icons/tabler/book";

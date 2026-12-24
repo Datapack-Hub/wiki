@@ -15,7 +15,7 @@ which exists, a new world.
 ## Installing a datapack to an existing world
 
 1. In your world menu, find the world which you want to install the datapack on.
-   Click **Edit**.
+   Click _Edit_.
    ![The singleplayer menu](/images/guides/installing-a-datapack/singleplayer-menu.png)
 2. Open the world folder.
    ![The edit menu](/images/guides/installing-a-datapack/edit-world-menu.png)
@@ -25,8 +25,8 @@ which exists, a new world.
    ![zip folder in datapacks folder](/images/guides/installing-a-datapack/datapack-zip-in-folder.png)
    > If the zip folder contains a folder which contains `data` and
    > `pack.mcmeta`, then put that folder in the datapacks folder instead of the
-   > full zip. Putting the zip in the datapacks folder **only works** when
-   > `data` and `pack.mcmeta` are directly in the root folder of the zip.
+   > full zip. Putting the zip in the datapacks folder _only works_ when `data`
+   > and `pack.mcmeta` are directly in the root folder of the zip.
 5. Rejoin the world and run /reload.
    ![Reload command in chat](/images/guides/installing-a-datapack/reload-command-chat.png)
 
@@ -53,6 +53,6 @@ which exists, a new world.
 To install a datapack to a realm, you need to basically do this:
 
 1. Download the world from the realm into your singleplayer worlds.
-2. Follow the steps in "**Installing a datapack to an existing world**" to
-   install a datapack on that world.
+2. Follow the steps in "_Installing a datapack to an existing world_" to install
+   a datapack on that world.
 3. Upload that world to your realm.

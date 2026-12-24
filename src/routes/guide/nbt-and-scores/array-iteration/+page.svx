@@ -3,7 +3,7 @@ title: Array Iteration
 description:
   This guide explains how to loop through an array's items in a Minecraft
   datapack
-version: 26.2
+version: 26.4.1
 ---
 
 # Array Iteration
@@ -34,7 +34,7 @@ The steps to iterate through the array are:
 First, we need a function which will begin the process. This is where we do step
 1 and then run the loop function:
 
-```mcfunction:array_start.mcfunction
+```mcfunction title="array_start.mcfunction"
 # Get the length of the array, and store it in a fake player in a scoreboard
 # (we assume you already have created a scoreboard - do this in your load function)
 execute store result $length <objective> run data get storage minecraft:example ExampleArray
@@ -47,7 +47,7 @@ In the `array_loop` function, you can do whatever you want to the array item,
 including modifying it. In this example, we will send the array item to chat,
 and then replace it with `"Iterated"`.
 
-```mcfunction:array_loop.mcfunction
+```mcfunction title="array_loop.mcfunction"
 # We can access the current array item with "storage minecraft:example ExampleArray[0]"
 
 # Send the current array element to chat

@@ -25,17 +25,17 @@ are Java executable files that run the Minecraft server.
 
 There are a few common types of Minecraft servers:
 
-- **Vanilla**: The vanilla server is the most basic server software, it's just
-  the vanilla game.
-- **Bukkit-based**: Bukkit is a plugin-based server software that is used by
-  most Minecraft servers. It is the most popular of the server softwares as it
+- _Vanilla_: The vanilla server is the most basic server software, it's just the
+  vanilla game.
+- _Bukkit-based_: Bukkit is a plugin-based server software that is used by most
+  Minecraft servers. It is the most popular of the server softwares as it
   provides a wide range of plugins and features.
-- **Modded**: Modded servers are based on the Fabric or Forge, which are
-  mod-based server softwares. They are more customizable than Bukkit-based
-  servers, but are not as popular. The use of modded servers is still very
-  limited, making it hard to find a mod for some purposes.
-- **Sponge-based**: Sponge is a plugin-based server software that is used by
-  many Minecraft servers. It is similar to Bukkit-based servers, but is more
+- _Modded_: Modded servers are based on the Fabric or Forge, which are mod-based
+  server softwares. They are more customizable than Bukkit-based servers, but
+  are not as popular. The use of modded servers is still very limited, making it
+  hard to find a mod for some purposes.
+- _Sponge-based_: Sponge is a plugin-based server software that is used by many
+  Minecraft servers. It is similar to Bukkit-based servers, but is more
   customizable and has support for mods with SpongeForge.
 
 ## Vanilla
@@ -53,29 +53,30 @@ all.
 | Designed with exclusively datapacks in mind     | Limited customizations  |
 | No additional bug fixes                         | No additional bug fixes |
 
-:::info
+:::note
 For some, a lack of bug fixes can be both positive and negative. Mileage may
 vary!
 :::
 
-:::info
-Even though the list mentions bad performance, the vanilla server still performs well. 
-For small servers on decent hardware, it doesn't really matter what you choose.
+:::note
+Even though the list mentions bad performance, the vanilla server still performs
+well. For small servers on decent hardware, it doesn't really matter what you
+choose.
 :::
 
 ## Spigot
 
 [Spigot](https://www.spigotmc.org/) is another popular server software, it comes
-with some basic performance optimizations, Bukkit plugin support, and some customization.
-It *can* cause some issues with datapacks but mitigating datapack-related bugs is
-significantly easier when compared to Paper. If you want plugins _and_
-datapacks, this is likely the one you want.
+with some basic performance optimizations, Bukkit plugin support, and some
+customization. It _can_ cause some issues with datapacks but mitigating
+datapack-related bugs is significantly easier when compared to Paper. If you
+want plugins _and_ datapacks, this is likely the one you want.
 
-| Pros                                       | Cons                                                |
-| ------------------------------------------ | --------------------------------------------------- |
-| Popular and well-supported                 | Bad datapack support by default (but fixable)       |
-| Comes with some performance optimizations  | May be lacking Bukkit APIs other servers have       |
-| Datapack bugs are less common              | Not as customizable as other server softwares       |
+| Pros                                      | Cons                                          |
+| ----------------------------------------- | --------------------------------------------- |
+| Popular and well-supported                | Bad datapack support by default (but fixable) |
+| Comes with some performance optimizations | May be lacking Bukkit APIs other servers have |
+| Datapack bugs are less common             | Not as customizable as other server softwares |
 
 ## Paper
 
@@ -94,18 +95,20 @@ performance, modernity and bug fixes.
 | Comes with extensive documentation and configuration options |                                                                       |
 
 :::note
-Until recently, Paper was based Spigot, but recently, the devs converted the project
-into a hard fork (no longer based on Spigot), allowing for quicker update times, 
-however, stable releases can still be slow to release.
+Until recently, Paper was based Spigot, but recently, the devs converted the
+project into a hard fork (no longer based on Spigot), allowing for quicker
+update times, however, stable releases can still be slow to release.
+
 :::
 
 ## Forge
 
 [Forge](https://minecraftforge.net/) is a mod-based server software used
 primarily by older Minecraft servers. Forge is the gold standard for mods for
-versions >1.13 while still offering support for latest versions. Many mods and modpacks
-such as RLCraft, Pixelmon, ATM (All The Mods) will **only** run on Forge. Forge
-is still updated to latest versions, however, newer loaders are recommended.
+versions >1.13 while still offering support for latest versions. Many mods and
+modpacks such as RLCraft, Pixelmon, ATM (All The Mods) will _only_ run on Forge.
+Forge is still updated to latest versions, however, newer loaders are
+recommended.
 
 | Pros                                  | Cons                                                          |
 | ------------------------------------- | ------------------------------------------------------------- |
@@ -115,8 +118,7 @@ is still updated to latest versions, however, newer loaders are recommended.
 
 :::note
 It's recommended to use [NeoForge](#neoforge) on the latest version when
-possible. This will offer the best of Datapack features and the most modern
-mods
+possible. This will offer the best of Datapack features and the most modern mods
 :::
 
 ## NeoForge
@@ -124,7 +126,7 @@ mods
 [NeoForge](https://neoforged.net) is a mod-based server software used by many
 Minecraft servers. It is a fork of Forge designed to be cleaner and more modern,
 with significant reworks to many bloated parts of Forge. It is designed to be
-used with new versions of Minecraft and many mods that *did* target the latest
+used with new versions of Minecraft and many mods that _did_ target the latest
 version of Forge will now target both or exclusively NeoForge!
 
 | Pros                                | Cons                                                             |
@@ -146,12 +148,13 @@ due to how it injects its code.
 | Mods rarely affect datapacks       | Hard to troubleshoot mod errors sometimes       |
 | Great for newer Minecraft versions | Support for older Minecraft versions is limited |
 
-:::tip
+:::note
 You may see people talk about Cardboard. It's a mod that can add the Paper API
 to your Fabric server, however the actual functionality is limited and it's slow
 to update.
 
 We do not recommend you use it! Instead, try to find native Fabric alternatives!
+
 :::
 
 ## SpongeVanilla
@@ -201,14 +204,15 @@ have been warned!
 
 ### Proxies (BungeeCord, Velocity, Waterfall, etc.)
 
-These "servers" are different from the rest, as they themselves are not Minecraft servers,
-but rather [proxies](https://simple.wikipedia.org/wiki/Proxy_server).
+These "servers" are different from the rest, as they themselves are not
+Minecraft servers, but rather
+[proxies](https://simple.wikipedia.org/wiki/Proxy_server).
 
 Most Minecraft servers can't handle more than a hundred-or-so people at once, so
 how do giant servers like Hypixel have tens of thousands of people on at one
 time? Imagine a large server with many mini games. Every time you teleport to a
 game, a proxy is sending you to a completely different server, usually dedicated
-to running **just** that game. Larger servers can have thousands of people
-online at a time because not everyone is in one server, they are split between
-tens or hundreds of servers. Simply put, the proxy is like glue, sticking
-servers together and allowing people to "teleport" between them.
+to running _just_ that game. Larger servers can have thousands of people online
+at a time because not everyone is in one server, they are split between tens or
+hundreds of servers. Simply put, the proxy is like glue, sticking servers
+together and allowing people to "teleport" between them.

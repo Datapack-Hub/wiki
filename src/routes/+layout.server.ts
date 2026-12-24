@@ -9,7 +9,7 @@ type PackFormatEntry = {
   id: string;
 };
 
-export const load = (async () => {
+export const load = (async ({ fetch }) => {
   const url = "https://raw.githubusercontent.com/misode/mcmeta/summary/versions/data.min.json";
 
   const data: PackFormatEntry[] = await fetch(url).then(r => r.json());

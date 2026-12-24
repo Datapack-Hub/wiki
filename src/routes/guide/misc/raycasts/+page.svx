@@ -4,7 +4,7 @@ description:
   "Raycasting is when we shoot a line from the player's eyes in the direction
   they are looking. We use this to get what the player is looking at, and do
   something to it, such as spawning an explosion."
-version: 26.2
+version: 26.4.1
 ---
 
 # Raycasting
@@ -13,17 +13,17 @@ Raycasting is when we shoot a line from the player's eyes in the direction they
 are looking. We use this to get what the player is looking at and do something
 to it, such as spawning an explosion.
 
-:::info
+:::note
 
-This tutorial uses a neat thing called a **_recursive function_**. A recursive
+This tutorial uses a neat thing called a __recursive function__. A recursive
 function is a function that runs itself over and over again.
 
 :::
 
 This method works due to a special behavior of Minecraft functions - functions
 are always run at a position and rotation. This means that we can run a function
-at a position, move it forward in the direction, and run it again, over and
-over again. This is how we can make a raycast.
+at a position, move it forward in the direction, and run it again, over and over
+again. This is how we can make a raycast.
 
 ## Method
 
@@ -32,14 +32,14 @@ This is useful for many reasons - if you wanted to make a gun datapack, you'd
 need to damage the entity that a player is looking at in order to damage them.
 
 To do this, you have to run a recursive function which will start at the eyes of
-the player and keep running itself **0.1 blocks forward** until it hits an
-entity. When it does hit an entity, you can easily get the entity and do
-something to it.
+the player and keep running itself _0.1 blocks forward_ until it hits an entity.
+When it does hit an entity, you can easily get the entity and do something to
+it.
 
-Firstly, we'll make the function which, when you run it, will **start** the
+Firstly, we'll make the function which, when you run it, will _start_ the
 raycast. In this function, we'll want to:
 
-- Set the **maximum distance** for the raycast, so it won't go on forever if it
+- Set the _maximum distance_ for the raycast, so it won't go on forever if it
   never hits an entity.
 - Run the function at the eyes of the player.
 
@@ -51,7 +51,7 @@ than 0.
 First, you need to create a scoreboard in your load function. This scoreboard
 will store the maximum amount of times the raycast function can run:
 
-```mcfunction:load.mcfunction
+```mcfunction title="load.mcfunction"
 # Create the scoreboard
 scoreboard objectives add raycast dummy
 ```
@@ -64,7 +64,7 @@ Then, when we want to start the raycast, we just do the following:
 - Call the raycast function in the facing direction.
 - Remove the tag at the end, so it doesn't interfere with other raycasts.
 
-```mcfunction:start.mcfunction
+```mcfunction title="start.mcfunction"
 # Tag the raycaster
 tag @s add raycaster
 
@@ -95,7 +95,7 @@ end. If it doesn't, it will then check if the limit is reached, again ending if
 it is. Should the limit not be reached yet, it will move `0.1` blocks forward
 and call the raycast function again _(recursion)_.
 
-```mcfunction:raycast.mcfunction
+```mcfunction title="raycast.mcfunction"
 # Remove one from the raycast limit
 scoreboard players remove .raycastLimit raycast 1
 
@@ -109,8 +109,9 @@ execute positioned ~-.99 ~-.99 ~-.99 as @e[dx=0,tag=!raycaster] positioned ~.99 
 execute if block ~ ~ ~ #minecraft:replaceable if score .raycastLimit raycast matches 1.. positioned ^ ^ ^0.1 run function <namespace>:raycast
 ```
 
-To detect if the ray hit a block (and stop the raycast) you can use `execute if block`.
+To detect if the ray hit a block (and stop the raycast) you can use
+`execute if block`.
 
-```mcfunction:raycast.mcfunction
+```mcfunction title="raycast.mcfunction"
 execute if block ~ ~ ~ stone run return run function <namespace>:hit_block
 ```

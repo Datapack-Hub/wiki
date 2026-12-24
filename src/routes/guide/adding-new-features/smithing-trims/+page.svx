@@ -3,11 +3,11 @@ title: Adding Smithing Trims
 description:
   "Learn how to add custom smithing trims patterns to Minecraft just with a
   datapack and a resourcepack!"
-version: 26.2
+version: 26.4.1
 ---
 
 <script lang="ts">
-  import ArticleImage from "$lib/reusables/ArticleImage.svelte";
+  import ArticleImage from "#lib/reusables/ArticleImage.svelte";
 </script>
 
 # How to add custom Smithing Trims
@@ -16,7 +16,7 @@ This guide is split into three parts, adding a custom smithing trim pattern,
 adding a custom smithing trim color palette and adding a custom trimmable item.
 These parts can be done separately without following each other.
 
-:::info
+:::note
 
 This guide requires you to have at least a small understanding of datapacks. If
 you don't understand this guide, you can read the
@@ -37,7 +37,7 @@ it has to be in the `.json` file format. For the purposes of this tutorial,
 we're going to call it `example_pattern.json`. Inside, we will put and configure
 these settings:
 
-```json:example_pattern.json
+```json title="example_pattern.json"
 {
   "asset_id": "<namespace>:example_template",
   "description": "Example Trim",
@@ -59,7 +59,7 @@ Now, we are going to add the recipe file into `data/<namespace>/recipe/`. You
 can see more about the recipe's format
 [here](/wiki/files/recipes#smithing-fields).
 
-```json:example_armor_trim.json
+```json title="example_armor_trim.json"
 {
   "type": "minecraft:smithing_trim",
   "addition": "#minecraft:trim_materials",
@@ -80,7 +80,7 @@ file. This file can be found in `assets/minecraft/atlases/armor_trims.json`.
 Please note that the exact spelling and the use of the Minecraft namespace is
 required here!
 
-```json:armor_trims.json
+```json title="armor_trims.json"
 {
   "sources": [
     {
@@ -116,7 +116,11 @@ And now to finish, we'll need the actual trim textures. These should be
 grayscale images using the same colors as
 `textures/trims/color_palettes/trim_palette` (can be seen below).
 
-<ArticleImage src="/images/guides/smithing-trims/trim-palette.png" alt="Vanilla default trim material file" width="300" style="image-rendering: pixelated; image-rendering: crisp-edges;" />
+<ArticleImage
+  src="/images/guides/smithing-trims/trim-palette.png"
+  alt="Vanilla default trim material file"
+  width="300"
+  style="image-rendering: pixelated; image-rendering: crisp-edges;" />
 
 These black-and-white colors will be automatically replaced by the game when a
 trim color palette is applied. An example file of
@@ -124,11 +128,19 @@ trim color palette is applied. An example file of
 `<namespace>/textures/trims/entity/humanoid_leggings/example_template` can also
 be found below.
 
-<ArticleImage src="/images/guides/smithing-trims/example-template.png" alt="Example template" width="300" style="image-rendering: pixelated; image-rendering: crisp-edges;" />
-<ArticleImage src="/images/guides/smithing-trims/example-leggings-template.png" alt="Example leggings template" width="300" style="image-rendering: pixelated; image-rendering: crisp-edges;" />
+<ArticleImage
+  src="/images/guides/smithing-trims/example-template.png"
+  alt="Example template"
+  width="300"
+  style="image-rendering: pixelated; image-rendering: crisp-edges;" />
+<ArticleImage
+  src="/images/guides/smithing-trims/example-leggings-template.png"
+  alt="Example leggings template"
+  width="300"
+  style="image-rendering: pixelated; image-rendering: crisp-edges;" />
 
 Once you save the above files, you need to reload the resource pack with the
-keybind **F3 + T** in-game. You will also need to leave and rejoin the world to
+keybind _F3 + T_ in-game. You will also need to leave and rejoin the world to
 update the datapack.
 
 :::warning
@@ -149,7 +161,7 @@ you want, but it has to be in the `.json` file format. For the purposes of this
 tutorial, we're going to call it `matexample.json`. Inside, we will put and
 configure these settings:
 
-```json:matexample.json
+```json title="matexample.json"
 {
   "asset_name": "matexample",
   "description": {
@@ -174,7 +186,7 @@ ingredient in the smithing table. This file is located in
 `data/minecraft/tags/item/`. Please note that the exact spelling and the use of
 the Minecraft namespace is required here!
 
-```json:trim_materials.json
+```json title="trim_materials.json"
 {
   "values": [
     "minecraft:barrier"
@@ -198,7 +210,7 @@ This can be done by changing the armor trim's atlas file. This file can be found
 in `assets/minecraft/atlases/armor_trims.json`. Please note that the exact
 spelling and the use of the Minecraft namespace is required here!
 
-```json:armor_trims.json
+```json title="armor_trims.json"
 {
   "sources": [
     {
@@ -252,7 +264,7 @@ spelling and the use of the Minecraft namespace is required here!
 
 And next, we are going to modify `assets/minecraft/atlases/blocks.json`:
 
-```json:blocks.json
+```json title="blocks.json"
 {
   "sources": [
     {
@@ -281,17 +293,21 @@ and a height of 1. You can see an example palette below. This image should be
 saved in `assets/<namespace>/textures/trims/color_palettes/` as
 `matexample.png`.
 
-<ArticleImage src="/images/guides/smithing-trims/example-color-palette.png" alt="Example color palette" width="300" style="image-rendering: pixelated; image-rendering: crisp-edges;" />
+<ArticleImage
+  src="/images/guides/smithing-trims/example-color-palette.png"
+  alt="Example color palette"
+  width="300"
+  style="image-rendering: pixelated; image-rendering: crisp-edges;" />
 
 Now comes the last and also the hardest part, adding the item models and their
 definition for all the armor pieces. I will only show this on the diamond
-chestplate but **you will have to create a file for every single armor pieces!**
+chestplate but _you will have to create a file for every single armor pieces!_
 
 To do this, create a new file in `assets/minecraft/models/item/` called
 `diamond_chestplate_matexample_trim.json`, where `matexample` is the name of
 your trim material. Inside that file, put this:
 
-```json:diamond_chestplate_matexample_trim.json
+```json title="diamond_chestplate_matexample_trim.json"
 {
   "parent": "minecraft:item/generated",
   "textures": {
@@ -304,7 +320,7 @@ your trim material. Inside that file, put this:
 And inside `assets/minecraft/items/diamond_chestplate.json` put and configure
 this:
 
-```json:diamond_chestplate_matexample_trim.json
+```json title="diamond_chestplate_matexample_trim.json"
 {
   "model": {
     "type": "minecraft:select",
@@ -407,7 +423,7 @@ Here, the majority of the file remains the same as default, only the last trim
 model definition was added.
 
 Once you save the above files, you need to reload the resource pack with the
-keybind **F3 + T** in-game. You will also need to leave and rejoin the world to
+keybind _F3 + T_ in-game. You will also need to leave and rejoin the world to
 update the datapack.
 
 :::warning
@@ -427,7 +443,7 @@ datapack side of things is very simple. We only need to add the
 in `data/minecraft/tags/item/`. Once again, the Minecraft directory is required
 here.
 
-```json:trimmable_armor.json
+```json title="trimmable_armor.json"
 {
   "values": [
     "minecraft:diamond_pickaxe"
@@ -440,7 +456,7 @@ here.
 In the resourcepack, we'll need to customize the diamond pickaxe's item model
 definition. This is located inside of `assets/minecraft/items/`.
 
-```json:diamond_pickaxe.json
+```json title="diamond_pickaxe.json"
 {
   "model": {
     "type": "minecraft:select",
@@ -532,12 +548,12 @@ definition. This is located inside of `assets/minecraft/items/`.
 }
 ```
 
-Next we will need to **create the following file for every single material
-listed in the file above**. All of the files need to be located inside
+Next we will need to _create the following file for every single material
+listed in the file above_. All of the files need to be located inside
 `assets/minecraft/models/item/` directory. For the purpose of this guide, I will
 only create one for the resin material.
 
-```json:diamond_pickaxe_resin_trim.json
+```json title="diamond_pickaxe_resin_trim.json"
 {
   "parent": "minecraft:item/generated",
   "textures": {
@@ -552,7 +568,7 @@ texture. Fortunately, we do not need to create this texture file as it is
 generated automatically by the game. But for it to work, we need to create the
 atlas file inside `assets/minecraft/atlases/blocks.json`.
 
-```json:blocks.json
+```json title="blocks.json"
 {
   "sources": [
     {
@@ -589,10 +605,14 @@ chapter.) This image has to be located in
 `assets/minecraft/textures/trims/items/` with the name `pickaxe_trim.png` The
 texture I used can be found below:
 
-<ArticleImage src="/images/guides/smithing-trims/pickaxe-trim.png" alt="Black-and-white pickaxe trim mask" width="100" style="image-rendering: pixelated; image-rendering: crisp-edges;" />
+<ArticleImage
+  src="/images/guides/smithing-trims/pickaxe-trim.png"
+  alt="Black-and-white pickaxe trim mask"
+  width="100"
+  style="image-rendering: pixelated; image-rendering: crisp-edges;" />
 
 Once you save the above files, you need to reload the resource pack with the
-keybind **F3 + T** in-game. You will also need to leave and rejoin the world to
+keybind _F3 + T_ in-game. You will also need to leave and rejoin the world to
 update the datapack.
 
 :::warning

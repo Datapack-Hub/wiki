@@ -3,7 +3,7 @@ title: Generating Random Numbers
 description:
   Generate a random number in a datapack using the /random command, or
   alternatively, a loot table.
-version: 26.2
+version: 26.4.1
 ---
 
 # Generating Random Numbers using Datapacks!
@@ -39,7 +39,7 @@ and storing the result of that summon.
 This template loot table can be used to generate a random number between `1` and
 `10`:
 
-```json:rng.json
+```json title="rng.json"
 {
   "pools": [
     {

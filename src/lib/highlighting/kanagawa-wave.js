@@ -1,5 +1,5 @@
 export const theme = {
-  name: "kanagawa-wave",
+  name: "kanagawa-wave2",
   colors: {
     "activityBar.background": "#2A2A37",
     "activityBar.foreground": "#DCD7BA",
@@ -157,7 +157,6 @@ export const theme = {
     "walkThrough.embeddedEditorBackground": "#1F1F28",
   },
   displayName: "Kanagawa Wave",
-  name: "kanagawa-wave",
   semanticHighlighting: true,
   semanticTokenColors: {
     arithmetic: "#C0A36E",
@@ -746,7 +745,7 @@ const darkCodePalette = {
 };
 
 /** @param {any} value */
-const retintTheme = (value) => {
+const retintTheme = value => {
   if (typeof value === "string") return darkCodePalette[value] ?? value;
   if (!value || typeof value !== "object") return value;
 
